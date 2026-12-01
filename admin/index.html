@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
-<link rel="stylesheet" href="../assets/darb.css?v=2">
+<link rel="stylesheet" href="../assets/darb.css?v=3">
 <style>
   body { font-size: 16px; background: var(--mist); }
   .atop { position: sticky; top: 0; z-index: 30; background: var(--ink); color: #fff; }
@@ -24,9 +24,24 @@
   .quickb .light { width: 8px; height: 8px; }
   @media (max-width: 700px) { .quickb { gap: 8px; padding: 7px 10px; } .quickb .nm { display: none; } .atop .who span { display: none; } }
   .wrap { width: min(1240px, 100% - 32px); }
-  .login { max-width: 440px; margin: 12vh auto; text-align: center; display: grid; gap: 14px; justify-items: center; }
-  .login h1 { margin: 0; font: 900 38px/1.2 var(--display); }
-  .login p { margin: 0; color: var(--text-2); }
+  /* the way in: a control room at night, the three crossings live above the door */
+  .login { position: relative; overflow: hidden; min-height: calc(100vh - 62px); min-height: calc(100dvh - 62px); display: grid; place-items: center; padding: 48px 18px 70px;
+    background: radial-gradient(110% 70% at 50% 0%, #174248 0%, #0B2023 55%, var(--night) 100%); color: #fff; }
+  .login::after { content: ''; position: absolute; inset: auto 0 26px 0; height: 6px; background: repeating-linear-gradient(-90deg, var(--lane) 0 52px, transparent 52px 104px); animation: gate-lane 1.4s linear infinite; opacity: .85; }
+  @keyframes gate-lane { to { background-position: -104px 0; } }
+  .login .gate { position: relative; z-index: 1; width: min(470px, 100%); display: grid; gap: 18px; justify-items: center; text-align: center; }
+  .login .gate img { width: 76px; height: 76px; filter: drop-shadow(0 10px 30px rgba(255, 198, 41, .28)); }
+  .login h1 { margin: 0; font: 900 clamp(42px, 9vw, 62px)/1.05 var(--display); letter-spacing: -.01em; }
+  .login p { margin: 0; color: #B9CCC6; font-size: 17px; }
+  .login .xl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .login .xl a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .07); color: #fff; text-decoration: none; font-size: 14px; }
+  .login .xl b { font-weight: 600; }
+  .login #inBtn { min-height: 60px; padding: 12px 30px; font-size: 18px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6), 0 6px 0 -2px #C9D6D2; }
+  .login #inBtn:hover { background: #F2F5F1; }
+  .login #inBtn svg { width: 22px; height: 22px; }
+  .login .alt { font-size: 14.5px; color: #93AAA3; }
+  .login .alt a { color: #fff; }
+  .login .note.stop { background: rgba(229, 67, 46, .16); color: #FFD9D2; border: 0; }
   .atabs { display: flex; gap: 4px; padding: 14px 0 0; overflow-x: auto; border-bottom: 1.5px solid var(--line); }
   .atabs button { border: 0; background: transparent; padding: 10px 16px; font-size: 15px; color: var(--text-2); white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -1.5px; }
   .atabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--sign); }
@@ -108,13 +123,13 @@
   .bstates button[aria-pressed="true"].busy { border-color: var(--busy); background: rgba(244, 162, 11, .12); }
   .bstates button[aria-pressed="true"].closed { border-color: var(--closed); background: rgba(229, 67, 46, .1); }
   .ptwrap { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
-  .ptable { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .ptable { width: 100%; border-collapse: collapse; min-width: 720px; }
   .ptable th, .ptable td { padding: 8px; text-align: start; border-bottom: 1px solid var(--line-soft); font-size: 15px; }
   .ptable thead th { color: var(--muted); font-weight: 500; font-size: 14px; }
   .ptable tr.grp th { padding-top: 16px; font: 800 15px/1.3 var(--display); color: var(--ink); border-bottom: 0; }
   .ptable td.rt { font-weight: 600; white-space: nowrap; }
   .ptable td.rt i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 8px; vertical-align: middle; }
-  .ptable input { width: 96px; min-height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 10px; font: 700 20px/1 var(--led); text-align: center; }
+  .ptable input { width: 88px; min-height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 10px; font: 700 20px/1 var(--led); text-align: center; }
   .ptable input:focus { outline: none; border-color: var(--sign); box-shadow: 0 0 0 3px rgba(0, 112, 74, .14); }
   .ptable input.changed { border-color: var(--lane); background: #FFF8DE; }
   /* on a phone every route is a small block: its name, then seat, car and bus side by side */
@@ -123,7 +138,9 @@
     .ptable { min-width: 0; }
     .ptable thead { display: none; }
     .ptable tbody { display: block; }
-    .ptable tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+    .ptable tr { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px 8px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+    .ptable td[data-l] { grid-column: span 2; }
+    .ptable td[data-l]:nth-child(n+5) { grid-column: span 3; }
     .ptable tr.grp { display: block; padding: 16px 0 0; border: 0; }
     .ptable th, .ptable td { border: 0; padding: 0; }
     .ptable td.rt { grid-column: 1 / -1; }
@@ -136,6 +153,46 @@
   .savebar .btn { min-height: 46px; }
   .savebar span { font-size: 14px; color: #B9CCC6; }
   .saved { color: var(--open) !important; }
+  .ocards, .qcols { display: grid; gap: 12px; }
+  .ocards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .ocard { background: var(--paper); border: 1.5px solid var(--line-soft); border-radius: var(--r-m); padding: 16px; display: grid; gap: 8px; align-content: start; border-inline-start: 5px solid var(--lane); }
+  .ocard.off { opacity: .6; border-inline-start-color: var(--line); }
+  .ocard h3 { margin: 0; display: flex; align-items: center; gap: 8px; font: 800 19px/1.3 var(--display); }
+  .ocard h3 i { width: 10px; height: 10px; border-radius: 50%; }
+  .ocard .meta { color: var(--text-2); font-size: 14px; }
+  .ocard .big { display: flex; align-items: baseline; gap: 10px; }
+  .ocard .big b { font: 800 34px/1 var(--led); }
+  .ocard .big s { font: 600 20px/1 var(--led); color: var(--muted); }
+  .ocard .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ocard .acts .btn { min-height: 36px; padding: 4px 12px; font-size: 13.5px; }
+  .qcols { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  @media (max-width: 1000px) { .qcols { grid-template-columns: 1fr; } }
+  .qcol { background: var(--paper); border: 1.5px solid var(--line-soft); border-radius: var(--r-l); padding: 16px; display: grid; gap: 10px; }
+  .qcol > h3 { margin: 0; display: flex; align-items: center; gap: 10px; font: 900 22px/1.3 var(--display); }
+  .qcol > h3 svg { width: 54px; height: 25px; }
+  .qcol .empty { padding: 18px 0; }
+  .drv { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--mist); }
+  .drv.next { background: #FFF4CF; box-shadow: inset 0 0 0 2px var(--lane); }
+  .drv.off { opacity: .55; }
+  .drv .pos { grid-row: span 2; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--lane); display: grid; place-items: center; font: 800 20px/1 var(--led); }
+  .drv .who b { font-weight: 600; }
+  .drv .who span, .drv .stats { color: var(--muted); font-size: 12.5px; }
+  .drv .ctl { grid-row: span 2; display: flex; gap: 4px; }
+  .drv .ctl button { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); font-size: 15px; }
+  .drv .chips2 { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip2 { padding: 1px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12px; color: var(--text-2); }
+  .chip2.warn { background: #FFF1E0; border-color: #F4C27A; color: #8A4B00; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--line-soft); color: var(--text-2); margin-top: 4px; }
+  .tag.sent { background: #FFF1C7; color: #7A5600; }
+  .tag.ok { background: var(--sign-soft); color: var(--sign-deep); }
+  .tag.none { background: #FCE7E3; color: #8E2617; }
+  .drvbox .state { font-size: 15px; line-height: 1.7; }
+  .drvbox .state b { font-weight: 700; }
+  .drvbox .tried { color: var(--muted); font-size: 13.5px; }
+  .drvbox select { min-height: 40px; border-radius: 10px; border: 1.5px solid var(--line); padding: 4px 8px; background: var(--paper); }
+  .lines { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lines label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 14px; }
+  .lines input { width: 18px; height: 18px; accent-color: var(--sign); }
   .prow { display: grid; grid-template-columns: 1.4fr 1fr 1.4fr auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--paper); border: 1.5px solid var(--line-soft); border-radius: var(--r-m); }
   .prow b { display: block; }
   .prow span { color: var(--muted); font-size: 13px; }
@@ -157,16 +214,26 @@
 </header>
 
 <section class="login" id="login">
-  <img src="../assets/mark.svg" alt="" width="64" height="64">
-  <h1>لوحة درب</h1>
-  <p>ادخل بحساب Google تبع درب لتشوف الحجوزات وتدير المعابر والأسعار.</p>
-  <button class="btn btn-sign" type="button" id="inBtn">ادخل بحساب Google</button>
-  <p class="note stop" id="loginErr" hidden></p>
+  <div class="gate">
+    <img src="../assets/mark.svg" alt="" width="76" height="76">
+    <h1>لوحة درب</h1>
+    <p>الحجوزات والسائقين والعروض والمعابر والأسعار، من مكان واحد. للإدارة بس.</p>
+    <div class="xl" aria-label="حالة المعابر هلّق">
+      <a href="../#routes" data-cross="jaber"><i class="light" data-cross-light></i><b>جابر</b><span data-cross-text>مفتوح</span></a>
+      <a href="../#routes" data-cross="masnaa"><i class="light" data-cross-light></i><b>المصنع</b><span data-cross-text>مفتوح</span></a>
+      <a href="../#routes" data-cross="omari"><i class="light" data-cross-light></i><b>العمري</b><span data-cross-text>مفتوح</span></a>
+    </div>
+    <button class="btn" type="button" id="inBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3zm0 9a2 2 0 0 0-1 3.7V19h2v-2.3A2 2 0 0 0 12 13z"/></svg>ادخل بحساب Google تبع درب</button>
+    <p class="note stop" id="loginErr" hidden></p>
+    <p class="alt">سائق؟ <a href="../driver.html">صفحتك هون</a> · مسافر؟ <a href="../">احجز من الموقع</a></p>
+  </div>
 </section>
 
 <main id="app" class="wrap" hidden>
   <nav class="atabs" role="tablist">
     <button role="tab" data-tab="bookings" aria-selected="true">الحجوزات<span class="cnt" id="newCnt" hidden></span></button>
+    <button role="tab" data-tab="offers" aria-selected="false">العروض<span class="cnt" id="oCnt" hidden></span></button>
+    <button role="tab" data-tab="drivers" aria-selected="false">السائقين</button>
     <button role="tab" data-tab="road" aria-selected="false">المعابر والأسعار</button>
     <button role="tab" data-tab="partners" aria-selected="false">المكاتب<span class="cnt" id="pCnt" hidden></span></button>
     <button role="tab" data-tab="alerts" aria-selected="false">التنبيهات</button>
@@ -201,6 +268,22 @@
     <div class="list" id="list"></div>
   </section>
 
+  <section class="pane" data-pane="offers" hidden>
+    <div class="bar">
+      <p class="help" style="flex:1;margin:0">العروض بتطلع عالموقع فوق، مع عدّاد للوقت والمقاعد الباقية، وبتختفي لحالها لما تخلص المقاعد أو يمرق موعد الطلعة. المقاعد بتنقص لما تأكد حجز من العرض.</p>
+      <button class="btn btn-sign" type="button" id="offerNew" style="min-height:42px">عرض جديد</button>
+    </div>
+    <div class="ocards" id="oList"></div>
+  </section>
+
+  <section class="pane" data-pane="drivers" hidden>
+    <div class="bar">
+      <p class="help" style="flex:1;margin:0">كل حجز بيروح للسائق اللي عليه الدور حسب نوع السيارة والخط. إذا قبل، بيصير دوره بالآخر. وإذا اعتذر، الدور بينتقل للي بعدو وهو بيرجع عالآخر. فيك تغيّر الترتيب بالأسهم.</p>
+      <button class="btn btn-sign" type="button" id="drvNew" style="min-height:42px">سائق جديد</button>
+    </div>
+    <div class="qcols" id="queues"></div>
+  </section>
+
   <section class="pane" data-pane="road" hidden>
     <div class="scard">
       <h2>حالة المعابر</h2>
@@ -210,12 +293,15 @@
 
     <div class="scard" style="margin-top:16px">
       <h2>الأسعار (تبدأ من)</h2>
-      <p class="help">بالدينار، ونفس السعر بالاتجاهين. هي الأسعار اللي بتطلع عالموقع بكلمة «من»، والسعر النهائي بتحطه إنت بكل حجز. حط 0 إذا ما في هالنوع عهالخط (مثلاً ما في باص).</p>
+      <p class="help">بالدينار، ونفس السعر بالاتجاهين. المقعد للشخص، والجمس أو السيارة كلها للسيارة. هي الأسعار اللي بتطلع عالموقع بكلمة «من»، والسعر النهائي بتحطه إنت بكل حجز. حط 0 إذا ما في هالنوع عهالخط (مثلاً ما في باص).</p>
       <div class="ptwrap">
         <table class="ptable" id="pTable">
-          <thead><tr><th>الخط</th><th>مقعد (للشخص)</th><th>سيارة كاملة</th><th>باص (للشخص)</th></tr></thead>
+          <thead><tr><th>الخط</th><th>مقعد بجمس</th><th>الجمس كلّو</th><th>مقعد بسيارة</th><th>السيارة كلها</th><th>باص (مقعد)</th></tr></thead>
           <tbody></tbody>
         </table>
+      </div>
+      <div class="grid2" style="margin-top:14px;max-width:640px">
+        <label class="f"><span>من باب البيت للباب: قديش بيزيد عالحجزة؟ (د.أ، 0 يعني بدون زيادة)</span><input id="doorFee" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></label>
       </div>
     </div>
 
@@ -241,7 +327,10 @@
   </section>
 
   <section class="pane" data-pane="partners" hidden>
-    <p class="help" style="margin-top:0">المكاتب اللي سجّلت من صفحة «للمكاتب». المكاتب الموافق عليها بتطلع كاقتراحات لما تأكد حجز.</p>
+    <div class="bar" style="justify-content:space-between">
+      <p class="help" style="margin:0">المكاتب اللي سجّلت من صفحة «للمكاتب» أو ضفتها إنت. الموافق عليها بتطلع أساميها عالصفحة الرئيسية، وكاقتراحات لما تأكد حجز أو تضيف سائق.</p>
+      <button class="btn btn-sign" type="button" id="offNew">ضيف مكتب</button>
+    </div>
     <div class="list" id="pList"></div>
   </section>
 
@@ -264,6 +353,12 @@
       <div class="box"><h3>الزبون</h3><div class="kv" id="bkWho"></div></div>
       <div class="box"><h3 id="bkWhatH">الرحلة</h3><div class="kv" id="bkWhat"></div></div>
     </div>
+    <div class="box drvbox" id="drvBox" data-trip>
+      <h3>السائق بالدور</h3>
+      <div class="state" id="drvState"></div>
+      <div class="flow" id="drvActs" style="margin-top:10px"></div>
+      <p class="tried" id="drvTried" hidden></p>
+    </div>
     <div class="box sform">
       <h3>التأكيد</h3>
       <div class="grid2">
@@ -271,7 +366,10 @@
         <label class="f" data-trip><span>موعد الانطلاق</span><input id="fDepart" maxlength="40" placeholder="مثلاً: 6:30 الصبح"></label>
       </div>
       <label class="f" data-trip><span>نقطة الانطلاق بالضبط</span><input id="fMeet" maxlength="120"></label>
-      <label class="f" data-trip><span>السائق ورقمه (بيطلع للزبون بعد التأكيد)</span><input id="fDriver" maxlength="80" placeholder="أبو خالد +962 79 555 1234"></label>
+      <div class="grid2" data-trip>
+        <label class="f"><span>السائق ورقمه (بيطلع للزبون بعد التأكيد)</span><input id="fDriver" maxlength="80" placeholder="أبو خالد +962 79 555 1234"></label>
+        <label class="f"><span>السيارة ورقم اللوحة</span><input id="fPlate" maxlength="40" placeholder="جمس أبيض 12-34567"></label>
+      </div>
       <div class="grid2">
         <label class="f"><span id="priceLbl">السعر النهائي (د.أ)</span><input id="fPrice" type="number" min="0" step="0.5"></label>
         <label class="f"><span id="commLbl">عمولة درب (د.أ)</span><input id="fComm" type="number" min="0" step="0.5"></label>
@@ -304,7 +402,7 @@
       <label class="f"><span>لـ</span><select id="nToCity"></select></label>
     </div>
     <div class="grid2">
-      <label class="f" data-ntrip><span>الطريقة</span><select id="nType"><option value="seat">مقعد</option><option value="car">سيارة كاملة</option><option value="bus">باص</option></select></label>
+      <label class="f" data-ntrip><span>الطريقة</span><select id="nType"><option value="gmcSeat">مقعد بجمس</option><option value="gmc">الجمس كلّو</option><option value="carSeat">مقعد بسيارة عادية</option><option value="car">سيارة عادية كاملة</option><option value="bus">مقعد بالباص</option></select></label>
       <label class="f" data-nhotel hidden><span>المدينة</span><select id="nHotelCity"><option value="dam">الشام</option><option value="bey">بيروت</option></select></label>
       <label class="f"><span>كم شخص</span><input id="nPax" type="number" min="1" max="50" value="1"></label>
     </div>
@@ -321,15 +419,77 @@
       <label class="f"><span>وين بينزل</span><input id="nTo" maxlength="80"></label>
     </div>
     <label class="f" data-nhotel hidden><span>المنطقة والميزانية</span><input id="nArea" maxlength="80" placeholder="الشام القديمة، بين 30 و60 $"></label>
+    <label class="f" data-ntrip><span>رقم واتساب لأهله (اختياري، ليتابعوا الرحلة)</span><input id="nFamily" maxlength="24" style="direction:ltr;text-align:right"></label>
     <label class="f"><span>ملاحظات</span><textarea id="nNotes" maxlength="400"></textarea></label>
   </div>
   <div class="sheet-foot"><button class="btn btn-quiet" type="button" data-close>سكّر</button><button class="btn btn-sign" type="button" id="nbSave">أضف الحجز</button></div>
 </dialog>
 
+<dialog class="sheet" id="od" aria-labelledby="odTitle">
+  <div class="sheet-head"><h2 id="odTitle">عرض جديد</h2><button class="x" type="button" data-close aria-label="سكّر">×</button></div>
+  <div class="sheet-body sform">
+    <div class="grid2">
+      <label class="f"><span>من</span><select id="oFrom"></select></label>
+      <label class="f"><span>لـ</span><select id="oTo"></select></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>اليوم</span><input id="oDate" type="date"></label>
+      <label class="f"><span>ساعة الطلعة</span><input id="oTime" type="time" value="18:00"></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>الطريقة</span><select id="oType"></select></label>
+      <label class="f"><span id="oSeatsLbl">كم مقعد فاضي؟</span><input id="oSeats" type="number" min="1" max="50" value="3"></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span id="oPriceLbl">سعر العرض (د.أ للشخص)</span><input id="oPrice" type="text" inputmode="decimal" maxlength="6"></label>
+      <label class="f"><span>السعر العادي (بيطلع مشطوب)</span><input id="oWas" type="text" inputmode="decimal" maxlength="6"></label>
+    </div>
+    <label class="f"><span>ملاحظة للزبون (اختياري)</span><input id="oNote" maxlength="120" placeholder="مثلاً: الطلعة من مركز النقل الدولي"></label>
+    <p class="note stop" id="oErr" hidden></p>
+  </div>
+  <div class="sheet-foot"><button class="btn btn-quiet" type="button" data-close>سكّر</button><button class="btn btn-sign" type="button" id="oSave">احفظ العرض</button></div>
+</dialog>
+
+<dialog class="sheet" id="pd" aria-labelledby="pdTitle">
+  <div class="sheet-head"><h2 id="pdTitle" style="font-size:19px">مكتب جديد</h2><button class="x" type="button" data-close aria-label="سكّر">×</button></div>
+  <div class="sheet-body" style="display:grid;gap:12px">
+    <label class="f"><span>اسم المكتب مثل ما بدك يطلع عالموقع</span><input id="pOffice" maxlength="60" placeholder="مكتب الشام للسفريات"></label>
+    <div class="grid2">
+      <label class="f"><span>المدينة</span><input id="pCity" maxlength="30" placeholder="عمّان، العبدلي"></label>
+      <label class="f"><span>رقم الواتساب (ما بيطلع عالموقع)</span><input id="pPhone" maxlength="24" style="direction:ltr;text-align:right"></label>
+    </div>
+    <label class="f"><span>صاحب المكتب أو المسؤول</span><input id="pPerson" maxlength="60"></label>
+    <div class="f"><span>شو عندهم؟</span><div class="lines" id="pFleet"></div></div>
+    <p class="note stop" id="pErr" hidden></p>
+    <button class="btn btn-sign" type="button" id="pSave">ضيفه وطلّعه عالموقع</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="dd" aria-labelledby="ddTitle">
+  <div class="sheet-head"><h2 id="ddTitle">سائق جديد</h2><button class="x" type="button" data-close aria-label="سكّر">×</button></div>
+  <div class="sheet-body sform">
+    <div class="grid2">
+      <label class="f"><span>الاسم</span><input id="dName" maxlength="60" placeholder="أبو خالد"></label>
+      <label class="f"><span>رقم الواتساب مع مفتاح البلد</span><input id="dPhone" maxlength="24" placeholder="+962 79 555 1234" style="direction:ltr;text-align:right"></label>
+      <label class="f"><span>إيميل Google تبعه (بيفوت فيه على صفحة السائق)</span><input id="dEmail" type="email" maxlength="120" autocomplete="off" placeholder="abu.khaled@gmail.com" style="direction:ltr;text-align:right"></label>
+      <label class="f"><span>المكتب <small style="color:var(--muted)">(اختياري، فاضي يعني سائق عمومي لحاله)</small></span><input id="dOffice" maxlength="80" list="offList" placeholder="سائق عمومي لحاله"><datalist id="offList"></datalist></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>السيارة</span><select id="dVeh"><option value="gmc">جمس</option><option value="car">سيارة عادية</option><option value="bus">باص</option></select></label>
+      <label class="f"><span>اللون ورقم اللوحة</span><input id="dPlate" maxlength="40" placeholder="أبيض 12-34567"></label>
+    </div>
+    <div class="f"><span>على أي خطوط بيشتغل؟</span><div class="lines" id="dLines"></div></div>
+    <label class="chk"><input type="checkbox" id="dOn" checked>شغّال وبياخد دور</label>
+    <label class="f"><span>ملاحظات (ما بتطلع لحدا)</span><input id="dNotes" maxlength="200"></label>
+    <p class="note stop" id="dErr" hidden></p>
+  </div>
+  <div class="sheet-foot"><button class="btn btn-quiet" type="button" data-close>سكّر</button><button class="btn btn-quiet" type="button" id="dDel" hidden style="color:var(--closed)">احذف</button><button class="btn btn-sign" type="button" id="dSave">احفظ</button></div>
+</dialog>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="../assets/darb.js?v=2"></script>
+<script src="../assets/darb.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -338,16 +498,22 @@
   var ALERT_TOPIC = 'wassel-v2cdbg9arrgbghdqnaww';
   var SITE = D.SITE_URL;
 
-  var TYPE = { seat: 'مقعد', car: 'سيارة كاملة', bus: 'باص', hotel: 'فندق' };
+  function typeName(t) { return D.TYPES[t] ? D.TYPES[t].name : { seat: 'مقعد', car: 'سيارة كاملة', bus: 'باص', hotel: 'فندق' }[t] || ''; }
+  function isWhole(t) { return D.TYPES[t] ? D.TYPES[t].whole : t === 'car'; }
+  function vehName(v) { return (D.VEHICLES[v] || {}).name || ''; }
+  var VEH_ICON = { gmc: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21.5v-7c0-1.7 1.1-3.1 2.8-3.5l6.6-1.5L17 3.6C18 2.6 19.3 2 20.7 2H57c2.8 0 5 2.2 5 5v14.5c0 1.4-1.1 2.5-2.5 2.5h-55C3.1 24 2 22.9 2 21.5z"/><path fill="#fff" opacity=".85" d="M13.6 9.8l5.6-5.4h8.6v5.4zM30 4.4h12.5v5.4H30zM44.8 4.4h12.4v5.4H44.8z"/><circle cx="15" cy="24" r="5" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="49" cy="24" r="5" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>',
+    car: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="#E7B10A" d="M2 21v-3.6c0-1.5 1-2.8 2.5-3.2l9-2.3 6.6-6C21.3 4.7 22.8 4 24.5 4H40c1.6 0 3.1.6 4.2 1.8l5.6 5.9 8.6 1.6c2 .4 3.6 2.2 3.6 4.3V21c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".85" d="M16.6 11.6l5.4-5h7.6v5zM31.8 6.6h7.8c1 0 1.9.4 2.6 1.1l3.6 3.9H31.8z"/><circle cx="14" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>',
+    bus: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21V5.5C2 3.6 3.6 2 5.5 2H59c1.7 0 3 1.3 3 3v16c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".85" d="M3.8 4.6h4.6v8.6H3.8zM10.4 4.6h6v6.2h-6zM18.2 4.6h6v6.2h-6zM26 4.6h6v6.2h-6zM33.8 4.6h6v6.2h-6zM41.6 4.6h6v6.2h-6zM49.4 4.6h6v6.2h-6z"/><rect x="2" y="13.6" width="60" height="2.4" fill="#FFC629"/><circle cx="13" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="51" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>' };
   var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'ما بتفرق' };
   var NAT = { jo: 'أردني', sy: 'سوري', lb: 'لبناني', sa: 'سعودي', other: 'جنسية تانية' };
   var APPROVAL = { yes: 'معه موافقة', exempt: 'من الفئات المعفاة', no: 'ما معه موافقة' };
   var BUDGET = { '<30': 'أقل من 30 $', '30-60': 'بين 30 و60 $', '60-120': 'بين 60 و120 $', '120+': 'أكتر من 120 $' };
   var ST = { new: 'جديد', confirmed: 'مؤكد', paid: 'مدفوع', onway: 'عالطريق', done: 'خلص', cancelled: 'ملغي' };
   var ACTIVE = { new: 1, confirmed: 1, paid: 1, onway: 1 };
+  var PTYPES = ['gmcSeat', 'gmc', 'carSeat', 'car', 'bus'], PSHORT = { gmcSeat: 'مقعد بجمس', gmc: 'الجمس كلّو', carSeat: 'مقعد بسيارة', car: 'السيارة كلها', bus: 'باص' };
   var GROUPS = [['من الأردن للشام', ['amm-dam', 'zrq-dam', 'irb-dam']], ['من الأردن لبيروت', ['amm-bey', 'zrq-bey', 'irb-bey']], ['من الأردن للقريات', ['amm-qry', 'zrq-qry', 'irb-qry']], ['بين الشام وبيروت', ['dam-bey']], ['للقريات عبر الأردن', ['dam-qry', 'bey-qry']]];
 
-  var fs = null, auth = null, bookings = [], partners = [], settings = null, unsub = [];
+  var fs = null, auth = null, bookings = [], partners = [], settings = null, unsub = [], drivers = [], jobs = [];
   var filt = { st: 'active', q: '', kind: '', route: '' }, openCode = null;
 
   /* ---------- sign in ---------- */
@@ -386,12 +552,21 @@
       bookings = snap.docs.map(function (d) { var x = d.data() || {}; x.code = x.code || d.id; return x; });
       if (first) { first = false; $('#login').hidden = true; $('#app').hidden = false; }
       paintList(); if (openCode && $('#bk').open) paintSheet(true);
+      paintOffersAdmin(); syncOffers(); applyJobs();
     }, function (e) { if (e && e.code === 'permission-denied') denied(); }));
+    unsub.push(fs.collection('drivers').orderBy('createdAt', 'asc').limit(500).onSnapshot(function (snap) {
+      drivers = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; });
+      paintDrivers(); paintList(); paintPartners(); if (openCode && $('#bk').open) paintDriverBox(); applyJobs();
+    }, function () { }));
+    unsub.push(fs.collection('jobs').orderBy('createdAt', 'desc').limit(400).onSnapshot(function (snap) {
+      jobs = snap.docs.map(function (d) { var x = d.data() || {}; x.tk = x.tk || d.id; return x; });
+      applyJobs(); if (openCode && $('#bk').open) paintDriverBox();
+    }, function () { }));
     unsub.push(fs.collection('partners').orderBy('createdAt', 'desc').limit(500).onSnapshot(function (snap) {
-      partners = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }); paintPartners();
+      partners = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }); paintPartners(); syncOffices();
     }, function () { }));
     unsub.push(fs.doc('settings/public').onSnapshot(function (d) {
-      settings = d.exists ? d.data() : {}; paintSettings();
+      settings = d.exists ? d.data() : {}; paintSettings(); paintOffersAdmin(); syncOffers(); syncOffices();
     }, function () { }));
   }
 
@@ -417,7 +592,7 @@
   /* ---------- the list ---------- */
   function stOf(b) { return ST[b.status] ? b.status : 'new'; }
   function money(n, cur) { return n || n === 0 ? D.money(+n, cur) : ''; }
-  function whatTxt(b) { return b.kind === 'hotel' ? (b.nights || '') + ' ليالي، ' + (b.pax || '') + ' أشخاص، ' + (b.area || '') : TYPE[b.type] + (b.type === 'car' ? '، ' + b.pax + ' ركاب' : ' × ' + b.pax); }
+  function whatTxt(b) { return b.kind === 'hotel' ? (b.nights || '') + ' ليالي، ' + (b.pax || '') + ' أشخاص، ' + (b.area || '') : typeName(b.type) + (isWhole(b.type) ? '، ' + b.pax + ' ركاب' : ' × ' + b.pax); }
   function matches(b) {
     var s = stOf(b);
     if (filt.st === 'active' && !ACTIVE[s]) return false;
@@ -460,7 +635,7 @@
         '<span class="code">' + D.esc(b.code) + '</span>' +
         '<span class="nm"><b>' + D.esc(b.name || '—') + '</b><span class="num">' + D.esc(b.phone || '') + '</span></span>' +
         '<span class="tr"><b><i style="background:' + routeColor(b) + '"></i>' + D.esc(routeTxt(b)) + '</b><span>' + D.esc(D.fmtDate(b.date, { weekday: 'short', day: 'numeric', month: 'short' })) + (b.when && b.kind !== 'hotel' ? '، ' + D.esc(b.depart || WHEN[b.when] || '') : '') + '، ' + D.esc(whatTxt(b)) + '</span></span>' +
-        '<span class="when-c" style="color:var(--muted);font-size:13px">' + D.esc(b.operator || (b.source === 'darb' ? 'من اللوحة' : '')) + '</span>' +
+        '<span class="when-c" style="color:var(--muted);font-size:13px">' + D.esc(b.operator || (b.source === 'darb' ? 'من اللوحة' : '')) + drvTag(b) + (b.offer ? '<br><span class="tag sent">عرض</span>' : '') + '</span>' +
         '<span class="amt">' + D.esc(amt) + '<span>' + (b.price ? (b.paid ? 'مدفوع' : b.pay === 'cash' ? 'كاش' : 'لسا') : (b.est ? 'تقريبي' : '')) + '</span></span>' +
         '<span><span class="st ' + s + '">' + ST[s] + '</span></span></button>';
     }).join('') : '<p class="empty">ما في حجوزات هون.</p>';
@@ -486,11 +661,14 @@
       kv('الرقم', ph ? '<a class="num" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">' + D.esc(b.phone) + '</a> · <a href="tel:+' + ph + '">اتصل</a>' : D.esc(b.phone || ''), true) +
       (hotel ? '' : kv('الجواز', b.nat === 'other' ? (b.natOther || NAT.other) : NAT[b.nat])) +
       kv('الموافقة', APPROVAL[b.approval]) +
+      (waNum(b.family) ? kv('أهله', '<a class="num" href="https://wa.me/' + waNum(b.family) + '" target="_blank" rel="noopener">' + D.esc(b.family) + '</a>' + (b.live ? ' · <a href="' + SITE + 'follow.html#' + D.esc(b.live) + '" target="_blank" rel="noopener">رابط المتابعة</a>' : ''), true) : '') +
       kv('وصل', D.fmtWhen(b.createdAt) + (b.source === 'darb' ? ' (من اللوحة)' : ''));
     $('#bkWhatH').textContent = hotel ? 'الفندق' : 'الرحلة';
     $('#bkWhat').innerHTML = hotel
       ? kv('المدينة', C[b.toCity] ? C[b.toCity].name : 'الشام') + kv('الوصول', D.fmtDate(b.date)) + kv('الليالي', b.nights) + kv('الأشخاص', b.pax) + kv('المنطقة', b.area) + kv('الميزانية', BUDGET[b.budget] || b.budget) + kv('ملاحظات', b.notes)
-      : kv('الخط', routeTxt(b)) + kv('عبر', viaTxt(b)) + kv('اليوم', D.fmtDate(b.date)) + kv('الوقت', WHEN[b.when]) + kv('الطريقة', whatTxt(b)) + kv('من', b.from) + kv('لـ', b.to) + kv('الشنط', b.bags) + kv('التقريبي', b.est ? money(b.est) : '') + kv('ملاحظات', b.notes);
+      : kv('الخط', routeTxt(b)) + kv('عبر', viaTxt(b)) + kv('اليوم', D.fmtDate(b.date)) + kv('الوقت', WHEN[b.when]) + kv('الطريقة', whatTxt(b)) +
+        (b.door ? kv('الاستلام', '<b>من باب البيت للباب</b>' + (b.pin ? ' · <a href="https://maps.google.com/?q=' + D.esc(b.pin) + '" target="_blank" rel="noopener">موقع البيت</a>' : ''), true) : '') +
+        kv(b.door ? 'البيت' : 'من', b.from) + kv(b.door ? 'لباب' : 'لـ', b.to) + kv('الشنط', b.bags) + kv('التقريبي', b.est ? money(b.est) : '') + kv('ملاحظات', b.notes);
     /* the status buttons that make sense from here */
     var next = { new: [['confirmed', 'أكّد الحجز', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], confirmed: [['paid', 'وصل الدفع', 'btn-sign'], ['onway', 'انطلقوا', 'btn-quiet'], ['cancelled', 'ألغي', 'btn-quiet']], paid: [['onway', 'انطلقوا', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], onway: [['done', 'وصلوا', 'btn-sign']], done: [['onway', 'رجّعه عالطريق', 'btn-quiet']], cancelled: [['new', 'رجّعه جديد', 'btn-quiet']] };
     if (hotel) next = { new: [['confirmed', 'بعتنا الخيارات', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], confirmed: [['paid', 'تأكد الفندق ودفع', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], paid: [['done', 'خلصت الإقامة', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], onway: [['done', 'خلصت', 'btn-sign']], done: [['paid', 'رجّعه', 'btn-quiet']], cancelled: [['new', 'رجّعه جديد', 'btn-quiet']] };
@@ -501,17 +679,17 @@
     $('#commLbl').textContent = hotel ? 'عمولة درب ($)' : 'عمولة درب (د.أ)';
     if (!live) {
       $('#fOperator').value = b.operator || ''; $('#fDepart').value = b.depart || ''; $('#fMeet').value = b.meet || b.from || '';
-      $('#fDriver').value = b.driver || ''; $('#fPrice').value = b.price || (b.est || ''); $('#fComm').value = b.commission || '';
+      $('#fDriver').value = b.driver || ''; $('#fPlate').value = b.plate || ''; $('#fPrice').value = b.price || (b.est || ''); $('#fComm').value = b.commission || '';
       $('#fPay').value = b.pay === 'cash' ? 'cash' : 'cliq'; $('#fPaid').checked = !!b.paid; $('#fNote').value = b.note || ''; $('#fInternal').value = b.internal || '';
       $('#opList').innerHTML = partners.filter(function (p) { return p.status === 'approved'; }).map(function (p) { return '<option value="' + D.esc(p.office) + '">'; }).join('');
     }
-    paintWa();
+    paintWa(); paintDriverBox();
   }
   /* what the form says right now, on top of the stored booking */
   function edited(b) {
     var price = parseFloat(D.digitsLatin($('#fPrice').value)), comm = parseFloat(D.digitsLatin($('#fComm').value));
     return Object.assign({}, b, {
-      operator: $('#fOperator').value.trim(), depart: $('#fDepart').value.trim(), meet: $('#fMeet').value.trim(), driver: $('#fDriver').value.trim(),
+      operator: $('#fOperator').value.trim(), depart: $('#fDepart').value.trim(), meet: $('#fMeet').value.trim(), driver: $('#fDriver').value.trim(), plate: $('#fPlate').value.trim(),
       price: price > 0 ? price : null, commission: comm >= 0 ? comm : null, pay: b.kind === 'hotel' ? (b.pay || '') : $('#fPay').value, paid: $('#fPaid').checked,
       note: $('#fNote').value.trim(), internal: $('#fInternal').value.trim()
     });
@@ -526,6 +704,7 @@
       if (b.meet) L.push('نقطة الانطلاق: ' + b.meet);
       if (b.operator) L.push('المكتب: ' + b.operator);
       if (b.driver) L.push('السائق: ' + b.driver);
+      if (b.plate) L.push('السيارة: ' + b.plate);
       if (b.price) L.push('السعر: ' + money(b.price));
       if (b.price && !b.paid) L.push(b.pay === 'cash' ? 'الدفع كاش عند الانطلاق.' : (cliq ? 'حوّل ' + money(b.price) + ' CliQ على ' + cliq + ' وابعتلنا صورة الإيصال لنثبّت الحجز.' : 'منبعتلك تفاصيل الدفع.'));
       L.push('خلّي جوازك وأوراقك معك، وكون بنقطة الانطلاق قبل الموعد بربع ساعة.');
@@ -564,16 +743,19 @@
       date: b.date || '', type: b.type || '', pax: +b.pax || 0, when: b.when || '',
       from: b.from || '', to: b.to || '', nights: +b.nights || 0, area: b.area || '', budget: b.budget || '', est: +b.est || 0, currency: b.currency || 'JOD', pay: b.pay || '',
       price: b.price || null, operator: b.operator || '', depart: b.depart || '', meet: b.meet || '', driver: ACTIVE[stOf(b)] && stOf(b) !== 'new' ? (b.driver || '') : '',
+      plate: ACTIVE[stOf(b)] && stOf(b) !== 'new' ? (b.plate || '') : '', offer: b.offer || '', live: b.live || '', door: !!b.door,
       paid: !!b.paid, cliq: cliqText(), note: b.note || '', createdAt: b.createdAt || '', updatedAt: new Date().toISOString(), by: 'darb'
     };
   }
   function save(b, extra) {
-    var now = new Date().toISOString(), rec = Object.assign(edited(b), extra || {}, { updatedAt: now });
+    var open = openCode === b.code && $('#bk').open;
+    var now = new Date().toISOString(), rec = Object.assign(open ? edited(b) : Object.assign({}, b), extra || {}, { updatedAt: now });
     if (extra && extra.status && extra.status !== b.status) rec.history = (b.history || []).concat([{ at: now, status: extra.status, by: 'darb' }]);
     if (rec.paid && rec.status === 'confirmed') { rec.status = 'paid'; rec.history = (rec.history || b.history || []).concat([{ at: now, status: 'paid', by: 'darb' }]); }
     delete rec.id;
     var jobs = [fs.doc('bookings/' + b.code).set(rec, { merge: true })];
     if (rec.track) jobs.push(fs.doc('track/' + rec.track).set(pub(rec)));
+    if (rec.live && rec.kind !== 'hotel') jobs.push(fs.doc('live/' + rec.live).set(liveBase(rec, rec.live), { merge: true }));
     return Promise.all(jobs).then(function () { D.toast('انحفظ ' + b.code); }).catch(function () { D.toast('ما انحفظ. تأكد من النت وجرّب كمان مرة.'); });
   }
   $('#bkSave').addEventListener('click', function () { var b = find(openCode); if (b) save(b).then(function () { $('#bk').close(); }); });
@@ -604,19 +786,342 @@
       when: kind === 'trip' ? 'any' : '', from: kind === 'trip' ? $('#nFrom').value.trim() : '', to: kind === 'trip' ? $('#nTo').value.trim() : '', bags: 0,
       nights: kind === 'hotel' ? Math.max(1, +$('#nNights').value || 1) : 0, area: kind === 'hotel' ? $('#nArea').value.trim() : '', budget: '',
       nat: kind === 'trip' ? $('#nNat').value : '', natOther: '', approval: '', name: name, phone: $('#nPhone').value.trim(), notes: $('#nNotes').value.trim(),
-      pay: kind === 'trip' ? 'cliq' : '', est: 0, unit: 0, currency: kind === 'hotel' ? 'USD' : 'JOD', track: tk };
-    if (kind === 'trip') { var u = D.price(b.route, b.type); b.unit = u || 0; b.est = u ? (b.type === 'car' ? u : u * b.pax) : 0; }
-    Promise.all([fs.doc('bookings/' + code).set(b), fs.doc('track/' + tk).set(pub(b))]).then(function () {
-      $('#nb').close(); D.toast('انضاف ' + code); ['#nName', '#nPhone', '#nFrom', '#nTo', '#nArea', '#nNotes'].forEach(function (s) { $(s).value = ''; });
+      pay: kind === 'trip' ? 'cliq' : '', est: 0, unit: 0, currency: kind === 'hotel' ? 'USD' : 'JOD', track: tk,
+      family: kind === 'trip' ? $('#nFamily').value.trim().slice(0, 24) : '', live: kind === 'trip' ? D.newToken() : '' };
+    if (kind === 'trip') { var u = D.price(b.route, b.type); b.unit = u || 0; b.est = D.costOf(u, b.type, b.pax) || 0; }
+    b.offer = '';
+    var made = [fs.doc('bookings/' + code).set(b), fs.doc('track/' + tk).set(pub(b))];
+    if (b.live) made.push(fs.doc('live/' + b.live).set(Object.assign(liveBase(b, b.live), { createdAt: now })));
+    Promise.all(made).then(function () {
+      $('#nb').close(); D.toast('انضاف ' + code); ['#nName', '#nPhone', '#nFamily', '#nFrom', '#nTo', '#nArea', '#nNotes'].forEach(function (s) { $(s).value = ''; });
       setTimeout(function () { openSheet(code); }, 300);
     }).catch(function () { D.toast('ما انحفظ. جرّب كمان مرة.'); });
+  });
+
+  /* ---------- drivers: whose turn it is, sending the trip, the answer ---------- */
+  var tkFor = {}, choice = {}, applied = {};
+  function lineOfB(b) { var e = endsOf(b); return e ? D.lineOf(e[0], e[1]) : ''; }
+  function byTurn(a, b) { return String(a.turnAt || '').localeCompare(String(b.turnAt || '')) || (a.order || 0) - (b.order || 0); }
+  function queue(veh, line) {
+    return drivers.filter(function (d) { return d.on !== false && d.veh === veh && (!line || !(d.lines || []).length || d.lines.indexOf(line) >= 0); }).sort(byTurn);
+  }
+  function drvById(id) { return drivers.filter(function (d) { return d.id === id; })[0] || null; }
+  function drvLabel(d) { return d.name + ' (' + vehName(d.veh) + (d.plate ? '، ' + d.plate : '') + ')'; }
+  /* waiting for an answer on another trip: not offered a second one until he answers */
+  function busyIds(code) { return bookings.filter(function (x) { return x.code !== code && x.assign && x.assign.status === 'sent' && ACTIVE[stOf(x)]; }).map(function (x) { return x.assign.id; }); }
+  function candidate(b) {
+    if (choice[b.code]) { var c = drvById(choice[b.code]); if (c) return c; }
+    var skip = (b.declinedBy || []).concat(busyIds(b.code));
+    return queue(D.vehOf(b.type), lineOfB(b)).filter(function (d) { return skip.indexOf(d.id) < 0; })[0] || null;
+  }
+  function drvTag(b) {
+    if (b.kind === 'hotel' || !ACTIVE[stOf(b)]) return '';
+    var a = b.assign || {};
+    if (a.status === 'accepted') return '<br><span class="tag ok">✓ ' + D.esc(a.name) + '</span>';
+    if (a.status === 'sent') return '<br><span class="tag sent">بانتظار ' + D.esc(a.name) + '</span>';
+    return '<br><span class="tag none">بلا سائق</span>';
+  }
+  function jobText(b, d, tk) {
+    var first = (d.name || '').split(' ')[0];
+    return ['مرحبا ' + first + '، عندك رحلة من درب إذا بتقدر:', 'الرحلة: ' + routeTxt(b) + ' (عبر ' + viaTxt(b) + ')',
+      'اليوم: ' + D.fmtDate(b.date) + '، ' + ($('#fDepart').value.trim() || b.depart || WHEN[b.when] || ''), 'الطريقة: ' + whatTxt(b) + (b.door ? '، من باب البيت للباب' : ''), 'الشنط: ' + (b.bags || 0),
+      'من: ' + ($('#fMeet').value.trim() || b.meet || b.from || '') + (b.to ? '، لـ: ' + b.to : ''), '', 'ردّ بكبسة (بقبل أو بعتذر) من صفحتك، بحساب Google اللي سجّلناه إلك: ' + SITE + 'driver.html#' + tk].join('\n');
+  }
+  function detailsText(b, a) {
+    return ['تأكيد رحلة ' + b.code + ' من درب', 'الرحلة: ' + routeTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، الانطلاق ' + b.depart : ''),
+      'المسافر: ' + (b.name || '') + ' ' + (b.phone || ''), 'الطريقة: ' + whatTxt(b) + (b.door ? '، من باب البيت للباب' : ''), 'الشنط: ' + (b.bags || 0), 'من: ' + (b.meet || b.from || ''), 'لـ: ' + (b.to || '')]
+      .concat(b.door && b.pin ? ['موقع البيت: https://maps.google.com/?q=' + b.pin] : []).concat(b.notes ? ['ملاحظات: ' + b.notes] : []).join('\n');
+  }
+  function paintDriverBox() {
+    var b = find(openCode), box = $('#drvBox');
+    if (!b || b.kind === 'hotel') { box.hidden = true; return; }
+    box.hidden = false;
+    var a = b.assign || {}, cur = a.id ? drvById(a.id) : null, st = $('#drvState'), acts = $('#drvActs');
+    var tried = (b.declinedBy || []).map(function (id) { var d = drvById(id); return d ? d.name : ''; }).filter(Boolean);
+    $('#drvTried').hidden = !tried.length; $('#drvTried').textContent = tried.length ? 'اعتذروا عن هالرحلة: ' + tried.join('، ') : '';
+    if (a.status === 'accepted') {
+      var ph = waNum(a.phone), jb = jobs.filter(function (j) { return j.tk === a.tk; })[0];
+      var road = jb && jb.trip === 'moving' ? ' <span class="tag sent">عالطريق</span>' : jb && jb.trip === 'arrived' ? ' <span class="tag ok">وصل</span>' : '';
+      st.innerHTML = '<span class="tag ok">✓ قبل الرحلة</span> <b>' + D.esc(a.name) + '</b>، ' + D.esc(vehName(a.veh)) + (a.plate ? ' ' + D.esc(a.plate) : '') + (ph ? ' · <a class="num" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">' + D.esc(a.phone) + '</a>' : '') + road;
+      acts.innerHTML = (ph ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + ph + '?text=' + encodeURIComponent(detailsText(b, a)) + '">ابعتله تفاصيل الزبون</a>' : '') +
+        (b.live ? '<a class="btn btn-quiet" target="_blank" rel="noopener" href="' + SITE + 'follow.html#' + D.esc(b.live) + '">وين صاروا؟</a>' : '') + '<button class="btn btn-quiet" type="button" data-dact="drop">شيله عن الرحلة</button>';
+      return;
+    }
+    var d = a.status === 'sent' && cur ? cur : candidate(b);
+    if (!d) {
+      var any = drivers.filter(function (x) { return x.veh === D.vehOf(b.type) && x.on !== false; }).length;
+      st.innerHTML = '<span class="tag none">ما في سائق</span> ' + (any ? 'كل سائقين ال' + D.esc(vehName(D.vehOf(b.type))) + ' اعتذروا أو مشغولين أو مش على هالخط.' : 'ما في سائقين ' + D.esc(vehName(D.vehOf(b.type))) + ' بالقائمة. ضيفهم من تبويب السائقين.');
+      acts.innerHTML = ''; return;
+    }
+    var tk = a.status === 'sent' && a.tk ? a.tk : (tkFor[b.code + d.id] = tkFor[b.code + d.id] || D.newToken()), dph = waNum(d.phone);
+    $('#drvTried').hidden = $('#drvTried').hidden && d.email;
+    if (!d.email) $('#drvTried').textContent = (tried.length ? $('#drvTried').textContent + ' · ' : '') + d.name + ' ما إله إيميل مسجّل، فما رح يقدر يفتح صفحة السائق. ضيف إيميله من تبويب السائقين، أو خلّيه يرد عالواتساب واكبس «قبل» أو «اعتذر».';
+    st.innerHTML = a.status === 'sent'
+      ? '<span class="tag sent">بانتظار الرد</span> بعتنا الرحلة لـ<b>' + D.esc(d.name) + '</b> ' + D.esc(D.fmtWhen(a.at))
+      : (a.status === 'declined' ? '<span class="tag none">' + D.esc(a.name) + ' اعتذر</span> الدور هلّق لـ' : 'عليه الدور: ') + '<b>' + D.esc(drvLabel(d)) + '</b>' + (d.trips ? ' · ' + d.trips + ' رحلات' : '');
+    var others = queue(D.vehOf(b.type), lineOfB(b)).filter(function (x) { return x.id !== d.id && (b.declinedBy || []).indexOf(x.id) < 0; });
+    acts.innerHTML = '<a class="btn btn-wa" target="_blank" rel="noopener" data-dact="send" data-tk="' + tk + '" data-id="' + D.esc(d.id) + '" href="https://wa.me/' + dph + '?text=' + encodeURIComponent(jobText(b, d, tk)) + '">' + (a.status === 'sent' ? 'ابعتله كمان مرة' : 'ابعتله الرحلة') + '</a>' +
+      '<button class="btn btn-sign" type="button" data-dact="accept" data-id="' + D.esc(d.id) + '">قبل</button>' +
+      '<button class="btn btn-quiet" type="button" data-dact="decline" data-id="' + D.esc(d.id) + '">اعتذر</button>' +
+      (others.length && a.status !== 'sent' ? '<select data-dact="pick" aria-label="اختار سائق تاني"><option value="">أو اختار غيره…</option>' + others.map(function (x) { return '<option value="' + D.esc(x.id) + '">' + D.esc(drvLabel(x)) + '</option>'; }).join('') + '</select>' : '');
+  }
+  /* the booking as the form shows it when its sheet is open, as stored otherwise */
+  function current(b) { return openCode === b.code && $('#bk').open ? edited(b) : b; }
+  /* what the traveller and his family see while the trip is on: the live record, by its own secret key */
+  function liveBase(b, lv) {
+    var e = endsOf(b);
+    return { code: b.code, fromCity: e ? e[0] : '', toCity: e ? e[1] : '', date: b.date || '', when: b.when || '', depart: b.depart || '', status: stOf(b), by: 'darb' };
+  }
+  function liveDriver(d, tk, ok) {
+    return { job: tk, ok: !!ok, driverName: d ? d.name : '', veh: d ? d.veh : '', plate: d ? d.plate || '' : '', office: d ? d.office || '' : '' };
+  }
+  function writeJob(b, d, tk, response) {
+    var c = current(b), e = endsOf(c), now = new Date().toISOString(), lv = c.live || D.newToken();
+    var job = { tk: tk, code: c.code, driverId: d.id, driverEmail: d.email || '', driverName: d.name, veh: d.veh, plate: d.plate || '', office: d.office || '', live: lv,
+      type: c.type || '', fromCity: e ? e[0] : '', toCity: e ? e[1] : '', route: e ? D.routeKey(e[0], e[1]) : '',
+      date: c.date || '', when: c.when || '', depart: c.depart || '', from: c.meet || c.from || '', to: c.to || '', nat: c.nat || '', door: !!c.door,
+      pax: +c.pax || 1, bags: +c.bags || 0, notes: c.notes || '', response: response, respondedAt: response === 'pending' ? '' : now, reason: '', by: response === 'pending' ? '' : 'darb',
+      trip: '', tripAt: '', createdAt: now };
+    var live = Object.assign(liveBase(c, lv), liveDriver(d, tk, response === 'accepted'), { state: 'waiting', lat: null, lng: null, heading: null, speed: null, acc: null, at: null });
+    return Promise.all([
+      fs.doc('jobs/' + tk).set(job),
+      fs.doc('jobs/' + tk + '/private/contact').set({ code: c.code, name: c.name || '', phone: c.phone || '', family: c.family || '', pin: c.door ? c.pin || '' : '' }),
+      fs.doc('live/' + lv).set(live, { merge: true })
+    ]).then(function () { return lv; });
+  }
+  function sendJob(b, d, tk) {
+    var now = new Date().toISOString();
+    delete choice[b.code];
+    return writeJob(b, d, tk, 'pending').then(function (lv) {
+      return save(b, { live: lv, assign: { id: d.id, name: d.name, phone: d.phone || '', plate: d.plate || '', veh: d.veh, status: 'sent', tk: tk, at: now } });
+    }).catch(function (e) { D.toast(e && e.code === 'permission-denied' ? 'Firebase رفض: لازم تنشر قواعد درب الجديدة (darb-firestore.rules) أول، وبعدها ابعت الرحلة.' : 'ما انبعتت الرحلة. جرّب كمان مرة.', 9000); });
+  }
+  function acceptDriver(b, d, fromJob) {
+    var now = new Date().toISOString(), tk = (b.assign && b.assign.id === d.id && b.assign.tk) || '';
+    var extra = { assign: { id: d.id, name: d.name, phone: d.phone || '', plate: d.plate || '', veh: d.veh, status: 'accepted', tk: tk, at: now }, driverId: d.id,
+      driver: (d.name + ' ' + (d.phone || '')).trim(), plate: (vehName(d.veh) + ' ' + (d.plate || '')).trim() };
+    if (d.office && !current(b).operator) extra.operator = d.office;
+    if (openCode === b.code && $('#bk').open) { $('#fDriver').value = extra.driver; $('#fPlate').value = extra.plate; if (extra.operator) $('#fOperator').value = extra.operator; }
+    delete choice[b.code];
+    /* taken by phone, without the link: the trip still goes on his page, so he can share where he is on the road */
+    var ready = tk ? Promise.resolve(b.live) : writeJob(b, d, tk = D.newToken(), 'accepted');
+    return ready.then(function (lv) {
+      extra.assign.tk = tk; if (lv) extra.live = lv;
+      var work = [save(b, extra), fs.doc('drivers/' + d.id).set({ turnAt: now, trips: (+d.trips || 0) + 1, lastAt: now }, { merge: true })];
+      if (lv) work.push(fs.doc('live/' + lv).set(liveDriver(d, tk, true), { merge: true }));
+      if (!fromJob && tk && b.assign && b.assign.tk === tk) work.push(fs.doc('jobs/' + tk).set({ response: 'accepted', respondedAt: now, by: 'darb' }, { merge: true }));
+      return Promise.all(work);
+    });
+  }
+  function declineDriver(b, d, fromJob) {
+    var now = new Date().toISOString(), wasSent = b.assign && b.assign.id === d.id && b.assign.status === 'sent', tk = wasSent ? b.assign.tk : '';
+    var declined = (b.declinedBy || []).filter(function (x) { return x !== d.id; }).concat([d.id]);
+    delete choice[b.code];
+    var work = [save(b, { assign: { id: d.id, name: d.name, status: 'declined', tk: tk, at: now }, declinedBy: declined }),
+      fs.doc('drivers/' + d.id).set({ turnAt: now, declines: (+d.declines || 0) + 1 }, { merge: true })];
+    if (tk && !fromJob) work.push(fs.doc('jobs/' + tk).set({ response: 'declined', respondedAt: now, by: 'darb' }, { merge: true }));
+    if (b.live) work.push(fs.doc('live/' + b.live).set(liveDriver(null, '', false), { merge: true }));
+    return Promise.all(work).then(function () {
+      /* he had the trip and said no: it goes straight to whoever is next in line */
+      if (!wasSent) return null;
+      var nb = Object.assign({}, b, { declinedBy: declined, assign: { id: d.id, name: d.name, status: 'declined', tk: tk, at: now } }), nx = candidate(nb);
+      if (!nx) return null;
+      return sendJob(nb, nx, D.newToken()).then(function () { return nx; });
+    });
+  }
+  /* a driver answered from his page: take it in, once. Then the trip itself: on the road, arrived */
+  function applyJobs() {
+    jobs.forEach(function (j) {
+      var b = bookings.filter(function (x) { return x.assign && x.assign.tk === j.tk; })[0];
+      if (!b) return;
+      if (!applied[j.tk] && (j.response === 'accepted' || j.response === 'declined') && j.by !== 'darb' && b.assign.status === 'sent') {
+        var d = drvById(j.driverId); if (!d) return;
+        applied[j.tk] = true;
+        if (j.response === 'accepted') acceptDriver(b, d, true).then(function () { D.toast(d.name + ' قبل ' + b.code, 5000); });
+        else declineDriver(b, d, true).then(function (nx) { D.toast(d.name + ' اعتذر عن ' + b.code + (nx ? '، وراحت لـ' + nx.name + '. ابعتله واتساب ليشوفها' : '، وما في حدا تاني بالدور'), 7000); });
+        return;
+      }
+      var st = stOf(b), key = j.tk + j.trip;
+      if (!j.trip || applied[key] || b.assign.status !== 'accepted') return;
+      if (j.trip === 'moving' && (st === 'new' || st === 'confirmed' || st === 'paid')) { applied[key] = true; save(b, { status: 'onway' }).then(function () { D.toast(b.code + ' انطلقت مع ' + j.driverName, 5000); }); }
+      else if (j.trip === 'arrived' && st !== 'done' && st !== 'cancelled') { applied[key] = true; save(b, { status: 'done' }).then(function () { D.toast(b.code + ' وصلت', 5000); }); }
+      else applied[key] = true;
+    });
+  }
+  $('#drvActs').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-dact]'); if (!el || el.tagName === 'SELECT') return;
+    var b = find(openCode); if (!b) return;
+    var act = el.dataset.dact, d = el.dataset.id ? drvById(el.dataset.id) : null;
+    if (act === 'send' && d) { sendJob(b, d, el.dataset.tk); return; }       /* the link itself opens WhatsApp */
+    if (act === 'accept' && d) acceptDriver(b, d, false);
+    if (act === 'decline' && d) declineDriver(b, d, false);
+    if (act === 'drop') {
+      if (openCode === b.code) { $('#fDriver').value = ''; $('#fPlate').value = ''; }
+      save(b, { assign: null, driverId: '', driver: '', plate: '' });
+      if (b.live) fs.doc('live/' + b.live).set(liveDriver(null, '', false), { merge: true }).catch(function () { });
+    }
+  });
+  $('#drvActs').addEventListener('change', function (e) {
+    var sel = e.target.closest('select[data-dact="pick"]'); if (!sel || !sel.value) return;
+    choice[openCode] = sel.value; paintDriverBox();
+  });
+
+  /* ---------- the drivers tab: a queue for each vehicle ---------- */
+  var LINE_KEYS = Object.keys(D.LINES);
+  function paintDrivers() {
+    $('#queues').innerHTML = ['gmc', 'car', 'bus'].map(function (v) {
+      var on = queue(v, ''), off = drivers.filter(function (d) { return d.veh === v && d.on === false; });
+      var rows = on.concat(off).map(function (d, i) {
+        var isOff = d.on === false, ph = waNum(d.phone);
+        var lines = (d.lines || []).length && d.lines.length < LINE_KEYS.length ? d.lines.map(function (l) { return '<span class="chip2">' + D.esc(D.LINES[l] || l) + '</span>'; }).join('') : '<span class="chip2">كل الخطوط</span>';
+        return '<div class="drv' + (i === 0 && !isOff ? ' next' : '') + (isOff ? ' off' : '') + '" data-drv="' + D.esc(d.id) + '">' +
+          '<span class="pos">' + (isOff ? '–' : i + 1) + '</span>' +
+          '<span class="who"><b>' + D.esc(d.name) + '</b> <span>' + D.esc(d.plate || '') + '</span>' + (d.office ? '<br><span>' + D.esc(d.office) + '</span>' : '') + (ph ? '<br><a class="num" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">' + D.esc(d.phone) + '</a>' : '') + '</span>' +
+          '<span class="ctl">' + (isOff ? '' : '<button type="button" data-move="-1" aria-label="قدّم دوره">▲</button><button type="button" data-move="1" aria-label="أخّر دوره">▼</button>') + '<button type="button" data-edit aria-label="عدّل">✎</button></span>' +
+          '<span class="chips2">' + (i === 0 && !isOff ? '<span class="chip2" style="background:var(--lane);border-color:var(--lane)">عليه الدور</span>' : '') + (isOff ? '<span class="chip2">موقّف</span>' : '') + lines +
+          '<span class="chip2">' + (+d.trips || 0) + ' رحلات</span>' + (+d.declines ? '<span class="chip2">اعتذر ' + d.declines + '</span>' : '') +
+          (d.email ? '' : '<span class="chip2 warn">ما في إيميل، ما بيقدر يفوت</span>') + '</span></div>';
+      }).join('');
+      return '<div class="qcol"><h3>' + VEH_ICON[v] + vehName(v) + '</h3>' + (rows || '<p class="empty">لسا ما في سائقين ' + vehName(v) + '.</p>') + '</div>';
+    }).join('');
+  }
+  $('#queues').addEventListener('click', function (e) {
+    var row = e.target.closest('[data-drv]'); if (!row) return;
+    var d = drvById(row.dataset.drv); if (!d) return;
+    if (e.target.closest('[data-edit]')) { openDriver(d); return; }
+    var mv = e.target.closest('[data-move]'); if (!mv) return;
+    var q = queue(d.veh, ''), i = q.indexOf(d), j = i + +mv.dataset.move;
+    if (j < 0 || j >= q.length) return;
+    var o = q[j], ta = d.turnAt || '', oa = d.order || 0;
+    if (ta === (o.turnAt || '') && oa === (o.order || 0)) oa = oa + (j > i ? 1 : -1);
+    Promise.all([fs.doc('drivers/' + d.id).set({ turnAt: o.turnAt || '', order: o.order || 0 }, { merge: true }), fs.doc('drivers/' + o.id).set({ turnAt: ta, order: oa }, { merge: true })])
+      .catch(function () { D.toast('ما زبط. جرّب كمان مرة.'); });
+  });
+  var editingDrv = null;
+  $('#dLines').innerHTML = LINE_KEYS.map(function (l) { return '<label><input type="checkbox" value="' + l + '" checked>' + D.LINES[l] + '</label>'; }).join('');
+  function openDriver(d) {
+    editingDrv = d || null;
+    $('#ddTitle').textContent = d ? 'عدّل ' + d.name : 'سائق جديد';
+    $('#dName').value = d ? d.name || '' : ''; $('#dPhone').value = d ? d.phone || '' : ''; $('#dVeh').value = d ? d.veh || 'gmc' : 'gmc';
+    $('#dPlate').value = d ? d.plate || '' : ''; $('#dOn').checked = !d || d.on !== false; $('#dNotes').value = d ? d.notes || '' : '';
+    $('#dEmail').value = d ? d.email || '' : ''; $('#dOffice').value = d ? d.office || '' : '';
+    $('#offList').innerHTML = officeNames().map(function (n) { return '<option value="' + D.esc(n) + '">'; }).join('');
+    var ls = d && (d.lines || []).length ? d.lines : LINE_KEYS;
+    $$('#dLines input').forEach(function (i) { i.checked = ls.indexOf(i.value) >= 0; });
+    $('#dDel').hidden = !d; $('#dDel').textContent = 'احذف'; $('#dErr').hidden = true;
+    $('#dd').showModal();
+  }
+  $('#drvNew').addEventListener('click', function () { openDriver(null); });
+  $('#dSave').addEventListener('click', function () {
+    var name = $('#dName').value.trim(), phone = $('#dPhone').value.trim(), lines = $$('#dLines input:checked').map(function (i) { return i.value; });
+    var email = D.lower($('#dEmail').value), taken = drivers.filter(function (x) { return x.email === email && (!editingDrv || x.id !== editingDrv.id); })[0];
+    var err = name.length < 2 ? 'اكتب اسم السائق' : !waNum(phone) ? 'اكتب رقم الواتساب مع مفتاح البلد'
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'اكتب إيميل Google تبع السائق، بدونه ما بيقدر يفوت على صفحته'
+      : taken ? 'هالإيميل مسجّل لـ' + taken.name : !lines.length ? 'اختار خط واحد عالأقل' : '';
+    if (err) { $('#dErr').hidden = false; $('#dErr').textContent = err; return; }
+    var now = new Date().toISOString(), data = { name: name, phone: phone, email: email, office: $('#dOffice').value.trim().slice(0, 80), veh: $('#dVeh').value, plate: $('#dPlate').value.trim(), lines: lines.length === LINE_KEYS.length ? [] : lines, on: $('#dOn').checked, notes: $('#dNotes').value.trim() };
+    var job = editingDrv ? fs.doc('drivers/' + editingDrv.id).set(data, { merge: true })
+      : fs.doc('drivers/d' + D.newToken().slice(0, 10)).set(Object.assign(data, { order: Date.now(), turnAt: now, trips: 0, declines: 0, createdAt: now }));
+    job.then(function () { $('#dd').close(); D.toast(editingDrv ? 'انحفظ' : 'انضاف ' + name + ' عآخر الدور'); }).catch(function () { D.toast('ما انحفظ. جرّب كمان مرة.'); });
+  });
+  $('#dDel').addEventListener('click', function () {
+    if (!editingDrv) return;
+    if (this.textContent !== 'متأكد؟ احذف') { this.textContent = 'متأكد؟ احذف'; return; }
+    fs.doc('drivers/' + editingDrv.id).delete().then(function () { $('#dd').close(); D.toast('انحذف'); }).catch(function () { D.toast('ما انحذف'); });
+  });
+
+  /* ---------- last-minute offers ---------- */
+  var SOLD = { confirmed: 1, paid: 1, onway: 1, done: 1 };
+  function offersList() { return (((settings || {}).offers) || []).slice(); }
+  function offerTaken(o) { return bookings.filter(function (b) { return b.offer === o.id && SOLD[stOf(b)]; }).reduce(function (t, b) { return t + (isWhole(o.type) ? 1 : (+b.pax || 1)); }, 0); }
+  function offerAsked(o) { return bookings.filter(function (b) { return b.offer === o.id && stOf(b) !== 'cancelled'; }).length; }
+  function offerState(o) { return o.on === false ? 'موقّف' : D.ammanTime(o.date, o.time) <= Date.now() ? 'مرق وقته' : (+o.left || 0) <= 0 ? 'خلصت المقاعد' : 'عالموقع هلّق'; }
+  function offerLink(o) { return SITE + '?offer=' + encodeURIComponent(o.id); }
+  function paintOffersAdmin() {
+    var list = offersList().sort(function (a, b) { return D.ammanTime(b.date, b.time) - D.ammanTime(a.date, a.time); });
+    var live = list.filter(function (o) { return offerState(o) === 'عالموقع هلّق'; }).length;
+    $('#oCnt').hidden = !live; $('#oCnt').textContent = live;
+    $('#oList').innerHTML = list.length ? list.map(function (o) {
+      var st = offerState(o), on = st === 'عالموقع هلّق', t = D.TYPES[o.type] || {};
+      var share = 'عرض لحظة أخيرة من درب: ' + D.routeName(o.from, o.to) + '، ' + D.fmtDate(o.date) + ' ' + D.fmtClock(o.time) + '، ' + (t.name || '') + ' بـ' + o.price + ' د.أ ' + (t.per || '') + '. احجز من هون: ' + offerLink(o);
+      return '<article class="ocard' + (on ? '' : ' off') + '" data-oid="' + D.esc(o.id) + '"><h3><i style="background:' + D.tripColor(o.from, o.to) + '"></i>' + D.esc(D.routeName(o.from, o.to)) + '</h3>' +
+        '<span class="meta">' + D.esc(D.fmtDate(o.date)) + '، ' + D.esc(D.fmtClock(o.time)) + ' · ' + D.esc(t.name || '') + '</span>' +
+        '<div class="big"><b>' + D.esc(String(o.price)) + '</b><span class="meta">د.أ ' + D.esc(t.per || '') + '</span>' + (+o.was > +o.price ? '<s>' + D.esc(String(o.was)) + '</s>' : '') + '</div>' +
+        '<span class="meta">باقي ' + (+o.left || 0) + ' من ' + (+o.seats || 0) + (isWhole(o.type) ? ' سيارة' : ' مقاعد') + ' · ' + offerAsked(o) + ' طلبات · <b>' + st + '</b></span>' +
+        (o.note ? '<span class="meta">' + D.esc(o.note) + '</span>' : '') +
+        '<div class="acts"><button class="btn btn-quiet" type="button" data-oact="edit">عدّل</button><button class="btn btn-quiet" type="button" data-oact="toggle">' + (o.on === false ? 'شغّله' : 'وقّفه') + '</button>' +
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '">شارك عالواتساب</a><button class="btn btn-quiet" type="button" data-oact="del">احذف</button></div></article>';
+    }).join('') : '<p class="empty">ما في عروض. اكبس «عرض جديد» لما يكون عندك مقاعد فاضية بسيارة طالعة قريب.</p>';
+  }
+  function writeOffers(list) { return fs.doc('settings/public').set({ offers: list }, { merge: true }); }
+  /* seats left = seats minus the confirmed bookings from the offer */
+  var syncT = 0;
+  function syncOffers() {
+    clearTimeout(syncT);
+    syncT = setTimeout(function () {
+      if (!settings) return;
+      var list = offersList(), changed = false;
+      list.forEach(function (o) { var left = Math.max(0, (+o.seats || 0) - offerTaken(o)); if (left !== +o.left) { o.left = left; changed = true; } });
+      if (changed) writeOffers(list).catch(function () { });
+    }, 400);
+  }
+  $('#oList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-oact]'); if (!btn) return;
+    var id = btn.closest('[data-oid]').dataset.oid, list = offersList(), o = list.filter(function (x) { return x.id === id; })[0]; if (!o) return;
+    var act = btn.dataset.oact;
+    if (act === 'edit') { openOffer(o); return; }
+    if (act === 'toggle') { o.on = o.on === false; writeOffers(list).then(function () { D.toast(o.on ? 'رجع العرض عالموقع' : 'وقّفنا العرض'); }); return; }
+    if (act === 'del') {
+      if (btn.textContent !== 'متأكد؟') { btn.textContent = 'متأكد؟'; return; }
+      writeOffers(list.filter(function (x) { return x.id !== id; })).then(function () { D.toast('انحذف العرض'); });
+    }
+  });
+  var editingOffer = null;
+  function offerCities(from, to) {
+    $('#oFrom').innerHTML = cityOpts(D.ORDER, from);
+    var ds = D.destinations(from); if (ds.indexOf(to) < 0) to = ds[0];
+    $('#oTo').innerHTML = cityOpts(ds, to);
+  }
+  function offerLabels() {
+    var t = $('#oType').value, whole = isWhole(t), normal = D.price(D.routeKey($('#oFrom').value, $('#oTo').value), t);
+    $('#oSeatsLbl').textContent = whole ? 'كم ' + (D.vehOf(t) === 'gmc' ? 'جمس' : 'سيارة') + '؟' : 'كم مقعد فاضي؟';
+    $('#oPriceLbl').textContent = 'سعر العرض (د.أ ' + (D.TYPES[t] || {}).per + ')';
+    $('#oPrice').placeholder = normal ? 'العادي ' + normal : '';
+    if (!editingOffer && !$('#oWas').dataset.touched) $('#oWas').value = normal || '';
+  }
+  $('#oType').innerHTML = D.TYPE_ORDER.map(function (t) { return '<option value="' + t + '">' + D.TYPES[t].name + '</option>'; }).join('');
+  $('#oFrom').addEventListener('change', function () { offerCities(this.value, $('#oTo').value); offerLabels(); });
+  $('#oTo').addEventListener('change', offerLabels);
+  $('#oType').addEventListener('change', function () { if (isWhole(this.value)) $('#oSeats').value = 1; offerLabels(); });
+  $('#oWas').addEventListener('input', function () { this.dataset.touched = '1'; });
+  function openOffer(o) {
+    editingOffer = o || null; delete $('#oWas').dataset.touched;
+    $('#odTitle').textContent = o ? 'عدّل العرض' : 'عرض جديد';
+    offerCities(o ? o.from : 'amm', o ? o.to : 'dam');
+    $('#oDate').value = o ? o.date : D.todayYMD(0); $('#oTime').value = o ? o.time : '18:00';
+    $('#oType').value = o ? o.type : 'gmcSeat'; $('#oSeats').value = o ? o.seats : 3;
+    $('#oPrice').value = o ? o.price : ''; $('#oWas').value = o ? (o.was || '') : ''; $('#oNote').value = o ? o.note || '' : '';
+    $('#oErr').hidden = true; offerLabels();
+    $('#od').showModal();
+  }
+  $('#offerNew').addEventListener('click', function () { openOffer(null); });
+  $('#oSave').addEventListener('click', function () {
+    var price = parseFloat(D.digitsLatin($('#oPrice').value)), was = parseFloat(D.digitsLatin($('#oWas').value)), seats = Math.round(+$('#oSeats').value);
+    var date = $('#oDate').value, time = $('#oTime').value || '00:00';
+    var err = !(price > 0) ? 'اكتب سعر العرض' : !(seats >= 1) ? 'كم مقعد أو سيارة؟' : !date || D.ammanTime(date, time) <= Date.now() ? 'الموعد لازم يكون لقدّام' : '';
+    if (err) { $('#oErr').hidden = false; $('#oErr').textContent = err; return; }
+    var list = offersList(), o = editingOffer ? list.filter(function (x) { return x.id === editingOffer.id; })[0] : null;
+    var data = { from: $('#oFrom').value, to: $('#oTo').value, date: date, time: time, type: $('#oType').value, seats: seats, price: price, was: was > 0 ? was : 0, note: $('#oNote').value.trim().slice(0, 120) };
+    if (o) Object.assign(o, data); else list.push(o = Object.assign({ id: 'o' + D.newToken().replace(/[-_]/g, '').slice(0, 9), on: true, createdAt: new Date().toISOString() }, data));
+    o.left = Math.max(0, seats - offerTaken(o));
+    writeOffers(list).then(function () { $('#od').close(); D.toast(editingOffer ? 'انحفظ العرض' : 'العرض صار عالموقع'); }).catch(function () { D.toast('ما انحفظ. جرّب كمان مرة.'); });
   });
 
   /* ---------- Excel (CSV that Excel opens in Arabic) ---------- */
   $('#csvBtn').addEventListener('click', function () {
     var head = ['رقم الحجز', 'الحالة', 'النوع', 'الخط', 'عبر', 'اليوم', 'الطريقة', 'الركاب', 'الاسم', 'الرقم', 'الجواز', 'من', 'لـ', 'المكتب', 'الانطلاق', 'السعر', 'العملة', 'العمولة', 'الدفع', 'مدفوع', 'وصل'];
     var rows = sorted(bookings.filter(matches)).map(function (b) {
-      return [b.code, ST[stOf(b)], b.kind === 'hotel' ? 'فندق' : 'رحلة', routeTxt(b), b.kind === 'hotel' ? '' : viaTxt(b), b.date, b.kind === 'hotel' ? (b.nights + ' ليالي') : TYPE[b.type], b.pax, b.name, b.phone, NAT[b.nat] || b.natOther || '', b.meet || b.from, b.to || b.area, b.operator, b.depart, b.price || b.est || '', b.currency || 'JOD', b.commission || '', b.pay === 'cash' ? 'كاش' : b.pay ? 'CliQ' : '', b.paid ? 'إي' : 'لأ', (b.createdAt || '').slice(0, 16).replace('T', ' ')];
+      return [b.code, ST[stOf(b)], b.kind === 'hotel' ? 'فندق' : 'رحلة', routeTxt(b), b.kind === 'hotel' ? '' : viaTxt(b), b.date, b.kind === 'hotel' ? (b.nights + ' ليالي') : typeName(b.type), b.pax, b.name, b.phone, NAT[b.nat] || b.natOther || '', b.meet || b.from, b.to || b.area, b.operator, b.depart, b.price || b.est || '', b.currency || 'JOD', b.commission || '', b.pay === 'cash' ? 'كاش' : b.pay ? 'CliQ' : '', b.paid ? 'إي' : 'لأ', (b.createdAt || '').slice(0, 16).replace('T', ' ')];
     });
     var csv = '\uFEFF' + [head].concat(rows).map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'darb-bookings-' + D.todayYMD(0) + '.csv';
@@ -635,10 +1140,10 @@
         '<button class="btn btn-quiet" type="button" data-xsave>احفظ الملاحظة</button><p class="help" data-xwhen></p></div>';
     }).join('');
     $('#pTable tbody').innerHTML = GROUPS.map(function (g) {
-      return '<tr class="grp"><th colspan="4">' + g[0] + '</th></tr>' + g[1].map(function (k) {
+      return '<tr class="grp"><th colspan="6">' + g[0] + '</th></tr>' + g[1].map(function (k) {
         var p = k.split('-');
         return '<tr><td class="rt"><i style="background:' + D.tripColor(p[0], p[1]) + '"></i>' + C[p[0]].name + ' ⇄ ' + C[p[1]].name + '</td>' +
-          ['seat', 'car', 'bus'].map(function (t) { return '<td data-l="' + TYPE[t] + '"><input type="text" inputmode="decimal" maxlength="6" autocomplete="off" data-p="' + k + '.' + t + '" aria-label="' + C[p[0]].name + ' ' + C[p[1]].name + ' ' + TYPE[t] + '"></td>'; }).join('') + '</tr>';
+          PTYPES.map(function (t) { return '<td data-l="' + PSHORT[t] + '"><input type="text" inputmode="decimal" maxlength="6" autocomplete="off" data-p="' + k + '.' + t + '" aria-label="' + C[p[0]].name + ' ' + C[p[1]].name + ' ' + PSHORT[t] + '"></td>'; }).join('') + '</tr>';
       }).join('');
     }).join('');
     $('#pkGrid').innerHTML = D.ORDER.map(function (c) { return '<label class="f"><span>من ' + C[c].name + '</span><textarea data-pk="' + c + '" rows="5"></textarea></label>'; }).join('');
@@ -659,6 +1164,7 @@
       $('#notice').value = s.notice || '';
       $('#waNum').value = s.wa || D.DEFAULTS.wa;
       $('#cliqAlias').value = (s.cliq && s.cliq.alias) || ''; $('#cliqName').value = (s.cliq && s.cliq.name) || '';
+      $('#doorFee').value = String(+s.doorFee > 0 ? +s.doorFee : 0);
       $$('[data-p]').forEach(function (i) { var k = i.dataset.p.split('.'), v = (s.prices[k[0]] || {})[k[1]]; i.value = v == null ? '' : v; i.dataset.was = i.value; });
       $$('[data-pk]').forEach(function (t) { t.value = (s.pickups[t.dataset.pk] || []).join('\n'); });
     }
@@ -683,7 +1189,8 @@
     function lines(t) { return t.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12); }
     $$('[data-pk]').forEach(function (t) { pickups[t.dataset.pk] = lines(t.value); });
     var wa = D.digitsLatin($('#waNum').value).replace(/\D/g, '');
-    var data = { crossings: s.crossings, prices: prices, pickups: pickups, notice: $('#notice').value.trim().slice(0, 240), wa: wa.length >= 8 ? wa : D.DEFAULTS.wa, cliq: { alias: $('#cliqAlias').value.trim(), name: $('#cliqName').value.trim() } };
+    var door = parseFloat(D.digitsLatin($('#doorFee').value));
+    var data = { offers: (settings && settings.offers) || [], offices: (settings && settings.offices) || [], doorFee: door > 0 ? Math.min(door, 500) : 0, crossings: s.crossings, prices: prices, pickups: pickups, notice: $('#notice').value.trim().slice(0, 240), wa: wa.length >= 8 ? wa : D.DEFAULTS.wa, cliq: { alias: $('#cliqAlias').value.trim(), name: $('#cliqName').value.trim() } };
     fs.doc('settings/public').set(data).then(function () {
       $$('[data-p]').forEach(function (i) { var k = i.dataset.p.split('.'); i.value = String(prices[k[0]][k[1]]); i.dataset.was = i.value; i.classList.remove('changed'); });
       $('#setSaved').textContent = 'انحفظت، وصارت عالموقع.'; $('#setSaved').classList.add('saved');
@@ -693,6 +1200,23 @@
   });
 
   /* ---------- offices ---------- */
+  function officeNames() {
+    var n = partners.filter(function (p) { return p.status === 'approved' && p.office && p.kind !== 'driver'; }).map(function (p) { return p.office.trim(); });
+    drivers.forEach(function (d) { if (d.office && n.indexOf(d.office) < 0) n.push(d.office); });
+    return n;
+  }
+  /* the approved offices go on the site's front page: name, city and what they drive, nothing else */
+  var offT = 0;
+  function syncOffices() {
+    clearTimeout(offT);
+    offT = setTimeout(function () {
+      if (!settings) return;
+      var list = partners.filter(function (p) { return p.status === 'approved' && p.office && p.kind !== 'driver'; })
+        .map(function (p) { return { name: p.office.trim().slice(0, 60), city: (p.city || '').slice(0, 30), fleet: (p.fleet || []).filter(function (f) { return FLEET[f]; }).slice(0, 4) }; })
+        .sort(function (a, b) { return a.name.localeCompare(b.name, 'ar'); });
+      if (JSON.stringify(list) !== JSON.stringify(settings.offices || [])) fs.doc('settings/public').set({ offices: list }, { merge: true }).catch(function () { });
+    }, 600);
+  }
   var PST = { new: 'جديد', approved: 'موافق', paused: 'موقّف' };
   var FLEET = { gmc: 'جمسات', sedan: 'صالون', van: 'فانات', bus: 'باصات' };
   function paintPartners() {
@@ -700,12 +1224,33 @@
     $('#pCnt').hidden = !n; $('#pCnt').textContent = n;
     $('#pList').innerHTML = partners.length ? partners.map(function (p) {
       var ph = waNum(p.phone);
-      return '<div class="prow"><div><b>' + D.esc(p.office) + '</b><span>' + D.esc(p.person || '') + '، ' + D.esc(p.city || '') + (p.license ? '، ترخيص ' + D.esc(p.license) : '') + '</span></div>' +
+      var drv = p.kind === 'driver', inQ = drv && drivers.filter(function (d) { return (p.email && d.email === p.email) || (waNum(d.phone) && waNum(d.phone) === ph); }).length;
+      return '<div class="prow"><div><b>' + D.esc(p.office) + '</b>' + (drv ? ' <span class="chip2">سائق عمومي</span>' : '') + '<span>' + (drv ? '' : D.esc(p.person || '') + '، ') + D.esc(p.city || '') + (p.license ? '، ' + (drv ? 'رخصة ' : 'ترخيص ') + D.esc(p.license) : '') + (p.email ? '<br><span class="num">' + D.esc(p.email) + '</span>' : '') + '</span>' +
+        (drv && !inQ ? '<button class="btn btn-quiet" type="button" data-padd="' + D.esc(p.id) + '" style="min-height:38px;padding:6px 12px;margin-top:6px">ضيفه عالسائقين</button>' : drv ? '<span class="chip2" style="margin-top:6px">عالدور</span>' : '') + '</div>' +
         '<div><span>' + D.esc((p.fleet || []).map(function (f) { return FLEET[f] || f; }).join('، ')) + (p.count ? ' (' + p.count + ')' : '') + '</span><br><span>' + D.esc((p.routes || []).join('، ')) + '</span></div>' +
         '<div><span>' + D.esc(p.notes || '') + '</span>' + (ph ? '<br><a class="num" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">' + D.esc(p.phone) + '</a>' : '') + '</div>' +
         '<select data-pid="' + D.esc(p.id) + '" aria-label="حالة المكتب">' + Object.keys(PST).map(function (k) { return '<option value="' + k + '"' + ((p.status || 'new') === k ? ' selected' : '') + '>' + PST[k] + '</option>'; }).join('') + '</select></div>';
     }).join('') : '<p class="empty">لسا ما سجّل حدا.</p>';
   }
+  $('#pFleet').innerHTML = Object.keys(FLEET).map(function (f) { return '<label><input type="checkbox" value="' + f + '">' + FLEET[f] + '</label>'; }).join('');
+  $('#offNew').addEventListener('click', function () { ['#pOffice', '#pCity', '#pPhone', '#pPerson'].forEach(function (x) { $(x).value = ''; }); $$('#pFleet input').forEach(function (i) { i.checked = false; }); $('#pErr').hidden = true; $('#pd').showModal(); });
+  $('#pSave').addEventListener('click', function () {
+    var name = $('#pOffice').value.trim();
+    if (name.length < 2) { $('#pErr').hidden = false; $('#pErr').textContent = 'اكتب اسم المكتب'; return; }
+    var rec = { office: name, person: $('#pPerson').value.trim(), phone: $('#pPhone').value.trim(), city: $('#pCity').value.trim(), count: 0,
+      fleet: $$('#pFleet input:checked').map(function (i) { return i.value; }), routes: [], license: '', notes: '', status: 'approved', source: 'darb', createdAt: new Date().toISOString() };
+    fs.doc('partners/p' + D.newToken().replace(/[^A-Za-z0-9]/g, '').slice(0, 12)).set(rec).then(function () { $('#pd').close(); D.toast('انضاف ' + name + ' وطلع عالموقع'); }).catch(function () { D.toast('ما انحفظ. جرّب كمان مرة.'); });
+  });
+  /* a driver who signed up on his own: into the drivers' queue with what he wrote, ready to check and save */
+  var FLEET_VEH = { gmc: 'gmc', van: 'gmc', sedan: 'car', bus: 'bus' };
+  $('#pList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-padd]'); if (!b) return;
+    var p = partners.filter(function (x) { return x.id === b.dataset.padd; })[0]; if (!p) return;
+    openDriver(null);
+    $('#dName').value = p.person || p.office || ''; $('#dPhone').value = p.phone || ''; $('#dEmail').value = p.email || ''; $('#dOffice').value = '';
+    $('#dVeh').value = FLEET_VEH[(p.fleet || [])[0]] || 'gmc'; $('#dNotes').value = p.license ? 'رخصة العمومي ' + p.license : '';
+    $$('.atabs [role="tab"]').forEach(function (t) { if (t.dataset.tab === 'drivers') t.click(); });
+  });
   $('#pList').addEventListener('change', function (e) {
     var sel = e.target.closest('[data-pid]'); if (!sel) return;
     fs.doc('partners/' + sel.dataset.pid).set({ status: sel.value }, { merge: true }).then(function () { D.toast('انحفظ'); }).catch(function () { D.toast('ما انحفظ'); });
