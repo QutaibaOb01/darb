@@ -8,8 +8,12 @@ service cloud.firestore {
         && request.auth.token.email == 'DARB_GOOGLE_EMAIL'
         && request.auth.token.email_verified == true;
     }
+    // anyone else signed in with a verified Google account: a driver, or a traveller who chose to sign in
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function myEmail() { return request.auth.token.email.lower(); }
     function str(v, n) { return v is string && v.size() <= n; }
     function num(v, lo, hi) { return (v is int || v is float) && v >= lo && v <= hi; }
+    function tok(v) { return v is string && v.matches('^[A-Za-z0-9_-]{22}$'); }
 
     // six cities, and every route that crosses a border; Jordan sits in the middle of all of them
     function trip(a, b, r) {
@@ -20,12 +24,13 @@ service cloud.firestore {
 
     // a booking exactly as the site sends it, the moment the customer taps send
     function siteBooking(d, id) {
-      return d.keys().hasOnly(['code', 'kind', 'status', 'source', 'createdAt', 'updatedAt', 'history', 'fromCity', 'toCity', 'route', 'date', 'type', 'pax', 'when',
+      return d.keys().hasOnly(['code', 'kind', 'status', 'source', 'createdAt', 'updatedAt', 'history', 'fromCity', 'toCity', 'route', 'offer', 'date', 'type', 'pax', 'when',
                                'from', 'to', 'bags', 'nights', 'area', 'budget', 'nat', 'natOther', 'approval', 'name', 'phone', 'notes',
-                               'pay', 'est', 'unit', 'currency', 'track'])
+                               'pay', 'est', 'unit', 'currency', 'track', 'live', 'family', 'door', 'pin'])
         && d.code == id && d.status == 'new' && d.source == 'site' && d.kind in ['trip', 'hotel']
         && (d.kind == 'hotel' ? (d.fromCity == '' && d.toCity in ['dam', 'bey'] && d.route == '' && d.type == 'hotel')
-                              : (trip(d.fromCity, d.toCity, d.route) && d.type in ['seat', 'car', 'bus']))
+                              : (trip(d.fromCity, d.toCity, d.route) && d.type in ['gmcSeat', 'gmc', 'carSeat', 'car', 'bus']))
+        && str(d.offer, 24)
         && d.date is string && d.date.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
         && num(d.pax, 1, 12) && num(d.bags, 0, 8) && num(d.nights, 0, 14)
         && d.when in ['dawn', 'morning', 'noon', 'evening', 'any', '']
@@ -33,7 +38,8 @@ service cloud.firestore {
         && d.nat in ['jo', 'sy', 'lb', 'sa', 'other', ''] && str(d.natOther, 40) && d.approval in ['yes', 'exempt', 'no', '']
         && str(d.name, 80) && d.name.size() >= 2 && str(d.phone, 24) && d.phone.size() >= 8 && str(d.notes, 400)
         && d.pay in ['cliq', 'cash', ''] && num(d.est, 0, 5000) && num(d.unit, 0, 1000) && d.currency in ['JOD', 'USD']
-        && d.track is string && d.track.matches('^[A-Za-z0-9_-]{22}$')
+        && tok(d.track) && (d.get('live', '') == '' || tok(d.live)) && str(d.get('family', ''), 24)
+        && d.get('door', false) is bool && str(d.get('pin', ''), 40)
         && str(d.createdAt, 40) && str(d.updatedAt, 40)
         && d.history is list && d.history.size() == 1;
     }
@@ -50,14 +56,14 @@ service cloud.firestore {
 
     // the customer's page: one small record per booking, found only by its secret key
     function siteTrack(d) {
-      return d.keys().hasOnly(['code', 'kind', 'status', 'fromCity', 'toCity', 'route', 'date', 'type', 'pax', 'when', 'from', 'to', 'nights', 'area', 'budget',
+      return d.keys().hasOnly(['code', 'kind', 'status', 'fromCity', 'toCity', 'route', 'offer', 'date', 'type', 'pax', 'when', 'from', 'to', 'nights', 'area', 'budget',
                                'est', 'currency', 'pay', 'price', 'operator', 'depart', 'meet', 'driver', 'paid', 'cliq', 'note',
-                               'createdAt', 'updatedAt', 'by'])
+                               'live', 'door', 'createdAt', 'updatedAt', 'by'])
         && d.by == 'site' && d.code is string && d.code.matches('^D-[A-Z0-9]{4}$') && d.status == 'new' && d.kind in ['trip', 'hotel']
         && d.price == null && d.operator == '' && d.depart == '' && d.meet == '' && d.driver == '' && d.paid == false && d.cliq == '' && d.note == ''
-        && str(d.fromCity, 3) && str(d.toCity, 3) && str(d.route, 7) && str(d.date, 10) && str(d.type, 10) && num(d.pax, 1, 12) && str(d.when, 10)
+        && str(d.fromCity, 3) && str(d.toCity, 3) && str(d.route, 7) && str(d.offer, 24) && str(d.date, 10) && str(d.type, 10) && num(d.pax, 1, 12) && str(d.when, 10)
         && str(d.from, 80) && str(d.to, 80) && num(d.nights, 0, 14) && str(d.area, 40) && str(d.budget, 10)
-        && num(d.est, 0, 5000) && d.currency in ['JOD', 'USD'] && str(d.pay, 10)
+        && num(d.est, 0, 5000) && d.currency in ['JOD', 'USD'] && str(d.pay, 10) && (d.get('live', '') == '' || tok(d.live)) && d.get('door', false) is bool
         && str(d.createdAt, 40) && str(d.updatedAt, 40);
     }
     match /track/{tk} {
@@ -69,17 +75,92 @@ service cloud.firestore {
       allow delete: if owner();
     }
 
-    // what every page shows: the three crossings, prices, pickup points, WhatsApp and CliQ
+    // a trip offered to a driver. He signs in with the Google account Darb registered for him and sees only his own trips;
+    // he answers once, yes or no, and once he has taken it he marks it moving and arrived
+    function mine(j) { return signedIn() && j.driverEmail == myEmail(); }
+    match /jobs/{tk} {
+      allow get, list: if owner() || mine(resource.data);
+      allow create, delete: if owner();
+      allow update: if owner() || (mine(resource.data) && (
+          (resource.data.response == 'pending'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['response', 'respondedAt', 'reason'])
+            && request.resource.data.response in ['accepted', 'declined']
+            && str(request.resource.data.respondedAt, 40) && str(request.resource.data.reason, 120))
+          || (resource.data.response == 'accepted'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trip', 'tripAt'])
+            && request.resource.data.trip in ['moving', 'arrived'] && str(request.resource.data.tripAt, 40))));
+      // the traveller's name and numbers: for the driver only after he has taken the trip
+      match /private/{doc} {
+        allow read: if owner() || (mine(get(/databases/$(database)/documents/jobs/$(tk)).data)
+                                   && get(/databases/$(database)/documents/jobs/$(tk)).data.response == 'accepted');
+        allow write: if owner();
+      }
+    }
+
+    // the drivers and whose turn it is: the dashboard; each driver can read his own card
+    match /drivers/{id} {
+      allow read: if owner() || (signedIn() && resource.data.email == myEmail());
+      allow write: if owner();
+    }
+
+    // the trip as the traveller and his family follow it, found only by its secret key:
+    // started with the booking, filled in by Darb when a driver takes it, moved by the driver's phone on the road
+    function siteLive(d) {
+      return d.keys().hasOnly(['code', 'fromCity', 'toCity', 'date', 'when', 'status', 'createdAt', 'by'])
+        && d.by == 'site' && d.status == 'new' && d.code is string && d.code.matches('^D-[A-Z0-9]{4}$')
+        && str(d.fromCity, 3) && str(d.toCity, 3) && str(d.date, 10) && str(d.when, 10) && str(d.createdAt, 40);
+    }
+    function liveMove(od, nd) {
+      return signedIn() && tok(od.get('job', ''))
+        && get(/databases/$(database)/documents/jobs/$(od.job)).data.driverEmail == myEmail()
+        && get(/databases/$(database)/documents/jobs/$(od.job)).data.response == 'accepted'
+        && nd.diff(od).affectedKeys().hasOnly(['ok', 'state', 'lat', 'lng', 'heading', 'speed', 'acc', 'at'])
+        && nd.get('ok', false) == true && nd.get('state', '') in ['waiting', 'moving', 'arrived']
+        && (nd.get('lat', null) == null || num(nd.lat, -90, 90)) && (nd.get('lng', null) == null || num(nd.lng, -180, 180))
+        && (nd.get('heading', null) == null || num(nd.heading, 0, 360)) && (nd.get('speed', null) == null || num(nd.speed, 0, 120))
+        && (nd.get('acc', null) == null || num(nd.acc, 0, 100000)) && (nd.get('at', null) == null || num(nd.at, 0, 9999999999999));
+    }
+    match /live/{tk} {
+      allow get: if tk.matches('^[A-Za-z0-9_-]{22}$');
+      allow list, delete: if owner();
+      allow create: if owner() || (tk.matches('^[A-Za-z0-9_-]{22}$') && siteLive(request.resource.data));
+      allow update: if owner()
+        || (resource.data.by == 'site' && siteLive(request.resource.data) && request.resource.data.code == resource.data.code)
+        || liveMove(resource.data, request.resource.data);
+    }
+
+    // a traveller who signs in (never required): his name and number for next time, and the trips he booked
+    match /users/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'cc', 'phone', 'nat', 'email', 'updatedAt'])
+        && str(request.resource.data.get('name', ''), 80) && str(request.resource.data.get('cc', ''), 4)
+        && str(request.resource.data.get('phone', ''), 24) && str(request.resource.data.get('nat', ''), 6)
+        && str(request.resource.data.get('email', ''), 120) && str(request.resource.data.get('updatedAt', ''), 40);
+      match /trips/{code} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid && code.matches('^D-[A-Z0-9]{4}$')
+          && request.resource.data.keys().hasOnly(['code', 'tk', 'lv', 'kind', 'from', 'to', 'date', 'type', 'pax', 'at'])
+          && request.resource.data.code == code && tok(request.resource.data.tk) && (request.resource.data.get('lv', '') == '' || tok(request.resource.data.lv))
+          && str(request.resource.data.get('kind', ''), 6) && str(request.resource.data.get('from', ''), 3) && str(request.resource.data.get('to', ''), 3)
+          && str(request.resource.data.get('date', ''), 10) && str(request.resource.data.get('type', ''), 10)
+          && num(request.resource.data.get('pax', 1), 0, 45) && str(request.resource.data.get('at', ''), 40);
+      }
+    }
+
+    // what every page shows: the three crossings, prices for each vehicle, pickup points, last-minute offers,
+    // the names of the offices Darb works with, WhatsApp and CliQ
     match /settings/{id} {
       allow read: if id == 'public' || owner();
       allow write: if owner();
     }
 
-    // transport offices signing up from the site
+    // transport offices, and public drivers on their own, signing up from the site
     match /partners/{id} {
       allow read, update, delete: if owner();
       allow create: if owner() || (id.matches('^p[A-Za-z0-9]{8,20}$')
-        && request.resource.data.keys().hasOnly(['office', 'person', 'phone', 'city', 'count', 'fleet', 'routes', 'license', 'notes', 'status', 'source', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['kind', 'office', 'person', 'phone', 'email', 'city', 'count', 'fleet', 'routes', 'license', 'notes', 'status', 'source', 'createdAt'])
+        && request.resource.data.get('kind', 'office') in ['office', 'driver'] && str(request.resource.data.get('email', ''), 120)
         && str(request.resource.data.office, 80) && request.resource.data.office.size() >= 2
         && str(request.resource.data.person, 80) && str(request.resource.data.phone, 24) && str(request.resource.data.city, 40)
         && num(request.resource.data.count, 0, 500)
