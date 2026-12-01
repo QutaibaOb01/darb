@@ -89,8 +89,17 @@
           <label class="f"><span id="pCityLbl">وين مكتبك؟</span><select id="pCity"><option>عمّان</option><option>الزرقاء</option><option>إربد</option><option>المفرق</option><option>الرمثا</option><option>الشام</option><option>درعا</option><option>بيروت</option><option>شتورة</option><option>القريات</option><option>مدينة تانية</option></select></label>
           <label class="f" id="fCount"><span>كم سيارة أو باص تقريباً؟</span><input id="pCount" type="number" inputmode="numeric" min="1" max="500" placeholder="مثلاً 5"></label>
         </div>
-        <label class="f" id="fEmail" hidden><span>إيميل Google تبعك <small style="color:var(--muted)">(فيه بتفوت على صفحة السائق)</small></span><input id="pEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@gmail.com" style="direction:ltr;text-align:right"><span class="err">الإيميل مش مكتوب صح</span></label>
-        <div class="f"><span id="pFleetLbl">شو عندك؟</span>
+        <label class="f" id="fEmail" hidden><span>إيميل Google تبعك <small style="color:var(--muted)">(فيه بتفوت على صفحة السائق)</small></span><input id="pEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@gmail.com" style="direction:ltr;text-align:right"><span class="err">اكتب إيميل Google تبعك، فيه بتفوت على صفحتك</span></label>
+        <div class="f" id="fVeh" hidden><span>شو سيارتك؟</span>
+          <div class="choice" id="pVeh">
+            <label><input type="radio" name="pveh" value="gmc" checked><span>جمس</span></label>
+            <label><input type="radio" name="pveh" value="car"><span>سيارة عادية أو تكسي</span></label>
+            <label><input type="radio" name="pveh" value="bus"><span>باص</span></label>
+          </div>
+        </div>
+        <label class="f" id="fPlate" hidden><span>لون السيارة ورقم اللوحة <small style="color:var(--muted)">(بيطلع لأهل المسافر)</small></span><input id="pPlate" maxlength="40" placeholder="أبيض 12-34567"><span class="err">اكتب لون السيارة ورقمها</span></label>
+        <label class="f" id="fFirm" hidden><span>بتشتغل مع مكتب؟ <small style="color:var(--muted)">(اختياري، فضّيه إذا لحالك)</small></span><input id="pFirm" maxlength="80" placeholder="اسم المكتب"></label>
+        <div class="f" id="fFleet"><span id="pFleetLbl">شو عندك؟</span>
           <div class="choice" id="pFleet">
             <label><input type="checkbox" value="gmc" checked><span>جمسات</span></label>
             <label><input type="checkbox" value="sedan"><span>سيارات صالون</span></label>
@@ -140,15 +149,19 @@
   function setKind(k) {
     kind = k; var drv = k === 'driver';
     $$('#pKind [data-kind]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kind === k ? 'true' : 'false'); });
-    $('#fOffice').hidden = drv; $('#fCount').hidden = drv; $('#fEmail').hidden = !drv;
+    $('#fOffice').hidden = drv; $('#fCount').hidden = drv; $('#fEmail').hidden = !drv; $('#fFleet').hidden = drv;
+    $('#fVeh').hidden = !drv; $('#fPlate').hidden = !drv; $('#fFirm').hidden = !drv;
     $('#pCityLbl').textContent = drv ? 'وين ساكن؟' : 'وين مكتبك؟';
     $('#pFleetLbl').textContent = drv ? 'شو سيارتك؟' : 'شو عندك؟';
     $('#pLicLbl').firstChild.textContent = drv ? 'رقم رخصة العمومي ' : 'رقم الترخيص ';
     $('#pTitle').textContent = drv ? 'سجّل كسائق' : 'سجّل مكتبك';
-    $('#sentTxt').textContent = drv ? 'منرجعلك عالواتساب لنتعرّف عليك، وبعدها منضيفك عالدور وبتفوت على صفحة السائق بإيميلك.' : 'منرجعلك عالواتساب لنتعرّف عمكتبك ونتفق عالتفاصيل.';
+    $('#sentTxt').textContent = drv ? 'طلبك وصل لدرب وبيستنى الموافقة. أول ما نوافق، بتنضاف عالدور وبتفوت على صفحة السائق بإيميلك.' : 'طلبك وصل لدرب وبيستنى الموافقة. أول ما نوافق، بيطلع اسم مكتبك عالموقع ومنرجعلك عالواتساب.';
   }
   $('#pKind').addEventListener('click', function (e) { var b = e.target.closest('[data-kind]'); if (b) setKind(b.dataset.kind); });
-  if (/driver/.test(location.hash)) setKind('driver');
+  /* from the drivers' page: his Google email comes along, so it is the one he signs in with */
+  var qEmail = D.lower(new URLSearchParams(location.search).get('email') || '');
+  if (/driver/.test(location.hash) || qEmail) setKind('driver');
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(qEmail)) $('#pEmail').value = qEmail;
 
   function phoneFull() {
     var cc = $('#pCc').value, d = D.digitsLatin($('#pPhone').value).replace(/[^\d]/g, '').replace(/^00/, '');
@@ -162,24 +175,28 @@
     return {
       kind: kind, office: (kind === 'driver' ? $('#pPerson').value : $('#pOffice').value).trim().slice(0, 80), person: $('#pPerson').value.trim().slice(0, 80), phone: phoneFull(),
       email: kind === 'driver' ? D.lower($('#pEmail').value).slice(0, 120) : '',
+      veh: kind === 'driver' ? (($('input[name="pveh"]:checked') || {}).value || 'gmc') : '', plate: kind === 'driver' ? $('#pPlate').value.trim().slice(0, 40) : '',
+      firm: kind === 'driver' ? $('#pFirm').value.trim().slice(0, 80) : '',
       city: $('#pCity').value, count: kind === 'driver' ? 1 : Math.max(0, Math.min(500, parseInt(D.digitsLatin($('#pCount').value), 10) || 0)),
-      fleet: checked('#pFleet'), routes: checked('#pRoutes'),
+      fleet: kind === 'driver' ? [{ gmc: 'gmc', car: 'sedan', bus: 'bus' }[(($('input[name="pveh"]:checked') || {}).value || 'gmc')]] : checked('#pFleet'), routes: checked('#pRoutes'),
       license: $('#pLicense').value.trim().slice(0, 40), notes: $('#pNotes').value.trim().slice(0, 400)
     };
   }
   function message(p) {
     if (p.kind === 'driver') return ['مرحبا درب، أنا سائق عمومي وبدي أشتغل معكم:', 'الاسم: ' + p.person, 'الواتساب: ' + p.phone, p.email ? 'إيميل Google: ' + p.email : '', 'ساكن: ' + p.city,
-      'السيارة: ' + (p.fleet.map(function (f) { return FLEET[f]; }).join('، ') || '—'), 'الخطوط: ' + (p.routes.join('، ') || '—'), p.license ? 'رخصة العمومي: ' + p.license : '', p.notes ? 'ملاحظات: ' + p.notes : ''].filter(Boolean).join('\n');
+      'السيارة: ' + ({ gmc: 'جمس', car: 'سيارة عادية', bus: 'باص' }[p.veh] || '') + (p.plate ? '، ' + p.plate : ''), p.firm ? 'بشتغل مع: ' + p.firm : 'سائق عمومي لحالي',
+      'الخطوط: ' + (p.routes.join('، ') || '—'), p.license ? 'رخصة العمومي: ' + p.license : '', p.notes ? 'ملاحظات: ' + p.notes : ''].filter(Boolean).join('\n');
     return ['مرحبا درب، بدي سجّل مكتبي:', 'المكتب: ' + p.office, 'الاسم: ' + p.person, 'الواتساب: ' + p.phone, 'المدينة: ' + p.city,
       'السيارات: ' + (p.fleet.map(function (f) { return FLEET[f]; }).join('، ') || '—') + (p.count ? ' (حوالي ' + p.count + ')' : ''),
       'الخطوط: ' + (p.routes.join('، ') || '—'), p.license ? 'الترخيص: ' + p.license : '', p.notes ? 'ملاحظات: ' + p.notes : ''].filter(Boolean).join('\n');
   }
   function mark(sel, bad) { $(sel).classList.toggle('bad', !!bad); return !bad; }
-  ['#pOffice', '#pPerson', '#pPhone', '#pEmail'].forEach(function (s) { $(s).addEventListener('input', function () { this.closest('.f').classList.remove('bad'); }); });
+  ['#pOffice', '#pPerson', '#pPhone', '#pEmail', '#pPlate'].forEach(function (s) { $(s).addEventListener('input', function () { this.closest('.f').classList.remove('bad'); }); });
   $('#pSend').addEventListener('click', function (e) {
     var p = collect(), ok = true;
     ok = mark('#fOffice', kind === 'office' && p.office.length < 2) && ok;
-    ok = mark('#fEmail', kind === 'driver' && p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) && ok;
+    ok = mark('#fEmail', kind === 'driver' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) && ok;
+    ok = mark('#fPlate', kind === 'driver' && p.plate.length < 3) && ok;
     ok = mark('#fPerson', p.person.length < 2) && ok;
     ok = mark('#fPhone', !p.phone) && ok;
     if (!ok) { e.preventDefault(); var b = document.querySelector('.f.bad input'); if (b) b.focus(); return; }

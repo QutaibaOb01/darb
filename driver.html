@@ -136,9 +136,10 @@
 
   <section class="state-msg" id="stranger" hidden>
     <h1>هالإيميل مش مسجّل عنا</h1>
-    <p id="strangerP">فايت بـ<b class="num" id="strangerEmail"></b>، وما في سائق بهالإيميل. إذا سجّلناك بإيميل تاني، اطلع وادخل فيه. وإذا لسا، سجّل أو ابعتلنا إيميلك.</p>
+    <p id="strangerP">فايت بـ<b class="num" id="strangerEmail"></b>، وما في سائق بهالإيميل. إذا سجّلناك بإيميل تاني، اطلع وادخل فيه. وإذا لسا، سجّل من هون، وأول ما نوافق بتطلعلك رحلاتك.</p>
     <p id="strangerBlocked" hidden>ما قدرنا نفتح رحلاتك هلّق. احكي درب ليتأكدوا من إعدادات الصفحة، وجرّب كمان شوي.</p>
-    <a class="btn btn-wa" id="strangerWa" href="https://wa.me/962798313778" target="_blank" rel="noopener">ابعت إيميلك لدرب</a>
+    <a class="btn btn-go" id="strangerJoin" href="partners.html#driver">سجّل كسائق بهالإيميل</a>
+    <a class="btn btn-wa" id="strangerWa" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكي درب</a>
     <button class="btn btn-ghost" type="button" id="strangerOut">اطلع وجرّب حساب تاني</button>
   </section>
 
@@ -230,7 +231,8 @@
     if (!profile && !jobs.length) {
       show('#stranger'); $('#strangerEmail').textContent = email;
       $('#stranger h1').textContent = blocked ? 'صفحة السائقين لسا عم تتجهّز' : 'هالإيميل مش مسجّل عنا';
-      $('#strangerP').hidden = blocked; $('#strangerBlocked').hidden = !blocked;
+      $('#strangerP').hidden = blocked; $('#strangerBlocked').hidden = !blocked; $('#strangerJoin').hidden = blocked;
+      $('#strangerJoin').href = 'partners.html?email=' + encodeURIComponent(email) + '#driver';
       $('#strangerWa').href = D.waLink(blocked ? 'مرحبا درب، صفحة السائق ما فتحت معي. إيميلي: ' + email : 'مرحبا درب، أنا سائق وبدي أشتغل معكم. إيميلي: ' + email);
       return;
     }
