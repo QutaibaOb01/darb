@@ -182,6 +182,23 @@
   .drv .chips2 { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; }
   .chip2 { padding: 1px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 12px; color: var(--text-2); }
   .chip2.warn { background: #FFF1E0; border-color: #F4C27A; color: #8A4B00; }
+  /* waiting for a yes: one card per arrival, everything it came with, the yes first */
+  .ingrp { margin-bottom: 26px; }
+  .ingrp h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 800 20px/1.3 var(--display); }
+  .ingrp h2 .n { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px; background: var(--lane); display: grid; place-items: center; font: 800 15px/1 var(--ui); }
+  .icards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .icard { display: grid; gap: 7px; align-content: start; padding: 16px; border-radius: var(--r-m); background: var(--paper); border: 1.5px solid var(--line-soft); border-inline-start: 6px solid var(--lane); }
+  .icard.fresh { animation: ifresh 2.4s ease-out; }
+  @keyframes ifresh { 0% { box-shadow: 0 0 0 6px rgba(255, 198, 41, .55); } 100% { box-shadow: 0 0 0 0 rgba(255, 198, 41, 0); } }
+  .icard header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+  .icard .code { font: 800 21px/1 var(--led); color: var(--sign-deep); direction: ltr; }
+  .icard .ago { margin-inline-start: auto; font-size: 13px; color: var(--muted); }
+  .icard h3 { margin: 0; font: 800 19px/1.35 var(--display); }
+  .icard p { margin: 0; font-size: 14.5px; color: var(--text-2); line-height: 1.6; }
+  .icard p b { color: var(--ink); font-weight: 600; }
+  .icard .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .icard .acts .btn { min-height: 44px; padding: 6px 14px; font-size: 15px; }
+  .inempty { padding: 44px 20px; text-align: center; color: var(--muted); background: var(--paper); border-radius: var(--r-m); border: 1.5px dashed var(--line); }
   .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--line-soft); color: var(--text-2); margin-top: 4px; }
   .tag.sent { background: #FFF1C7; color: #7A5600; }
   .tag.ok { background: var(--sign-soft); color: var(--sign-deep); }
@@ -231,6 +248,7 @@
 
 <main id="app" class="wrap" hidden>
   <nav class="atabs" role="tablist">
+    <button role="tab" data-tab="inbox" aria-selected="false">بانتظار الموافقة<span class="cnt" id="inCnt" hidden></span></button>
     <button role="tab" data-tab="bookings" aria-selected="true">الحجوزات<span class="cnt" id="newCnt" hidden></span></button>
     <button role="tab" data-tab="offers" aria-selected="false">العروض<span class="cnt" id="oCnt" hidden></span></button>
     <button role="tab" data-tab="drivers" aria-selected="false">السائقين</button>
@@ -266,6 +284,11 @@
       <button class="btn btn-quiet" type="button" id="csvBtn" style="min-height:42px">نزّل Excel</button>
     </div>
     <div class="list" id="list"></div>
+  </section>
+
+  <section class="pane" data-pane="inbox" hidden>
+    <p class="help" style="margin-top:0">كل شي بينبعت من الموقع بينزل هون لحاله، بكل معلوماته: حجز جديد، سائق بدو يشتغل معك، مكتب بدو ينضم. ما في شي تعبّيه، كبسة «وافق» وبس.</p>
+    <div id="inbox"></div>
   </section>
 
   <section class="pane" data-pane="offers" hidden>
@@ -552,18 +575,18 @@
       bookings = snap.docs.map(function (d) { var x = d.data() || {}; x.code = x.code || d.id; return x; });
       if (first) { first = false; $('#login').hidden = true; $('#app').hidden = false; }
       paintList(); if (openCode && $('#bk').open) paintSheet(true);
-      paintOffersAdmin(); syncOffers(); applyJobs();
+      paintOffersAdmin(); syncOffers(); applyJobs(); gotB = true; paintInbox();
     }, function (e) { if (e && e.code === 'permission-denied') denied(); }));
     unsub.push(fs.collection('drivers').orderBy('createdAt', 'asc').limit(500).onSnapshot(function (snap) {
       drivers = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; });
-      paintDrivers(); paintList(); paintPartners(); if (openCode && $('#bk').open) paintDriverBox(); applyJobs();
+      paintDrivers(); paintList(); paintPartners(); if (openCode && $('#bk').open) paintDriverBox(); applyJobs(); paintInbox();
     }, function () { }));
     unsub.push(fs.collection('jobs').orderBy('createdAt', 'desc').limit(400).onSnapshot(function (snap) {
       jobs = snap.docs.map(function (d) { var x = d.data() || {}; x.tk = x.tk || d.id; return x; });
       applyJobs(); if (openCode && $('#bk').open) paintDriverBox();
     }, function () { }));
     unsub.push(fs.collection('partners').orderBy('createdAt', 'desc').limit(500).onSnapshot(function (snap) {
-      partners = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }); paintPartners(); syncOffices();
+      partners = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }); paintPartners(); syncOffices(); gotP = true; paintInbox();
     }, function () { }));
     unsub.push(fs.doc('settings/public').onSnapshot(function (d) {
       settings = d.exists ? d.data() : {}; paintSettings(); paintOffersAdmin(); syncOffers(); syncOffices();
@@ -1199,6 +1222,107 @@
     }).catch(function () { D.toast('ما انحفظت. جرّب كمان مرة.'); });
   });
 
+  /* ---------- waiting for a yes: new bookings, drivers who want to join, offices ---------- */
+  var ROUTE_LINES = { 'الأردن–سوريا': ['jo-sy'], 'الأردن–لبنان': ['jo-lb'], 'الأردن–السعودية': ['jo-sa'], 'سوريا–لبنان': ['sy-lb'], 'سوريا ولبنان–السعودية عبر الأردن': ['sy-sa', 'lb-sa'] };
+  var NEED_VEH = { gmc: 'جمس', car: 'سيارة عادية', bus: 'باص' }, sure = {}, seenWaiting = null, gotB = false, gotP = false, inboxShown = false, lit = {};
+  function litCls(key) { return lit[key] > Date.now() ? ' fresh' : ''; }
+  function waitingBookings() { return bookings.filter(function (b) { return stOf(b) === 'new'; }).sort(function (a, b) { return String(a.createdAt || '').localeCompare(String(b.createdAt || '')); }); }
+  function waitingPartners(kind) { return partners.filter(function (p) { return (p.status || 'new') === 'new' && ((p.kind === 'driver') === (kind === 'driver')); }); }
+  function dayWord(ymd) { return ymd === D.todayYMD(0) ? 'اليوم' : ymd === D.todayYMD(1) ? 'بكرا' : D.fmtDate(ymd, { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function telLink(p) { var n = waNum(p); return n ? '<a class="num" href="https://wa.me/' + n + '" target="_blank" rel="noopener">' + D.esc(p) + '</a>' : D.esc(p || ''); }
+  function noBtn(key) { return '<button class="btn btn-quiet" type="button" data-iact="no">' + (sure[key] ? 'متأكد؟ ارفض' : 'ارفض') + '</button>'; }
+  function bookingCard(b) {
+    var hotel = b.kind === 'hotel', d = hotel ? null : candidate(Object.assign({}, b, { assign: null })), key = 'b' + b.code;
+    var what = hotel ? 'فندق ب' + (C[b.toCity] ? C[b.toCity].name : '') + '، ' + (b.nights || '') + ' ليالي، ' + (b.pax || '') + ' أشخاص' : whatTxt(b) + (b.door ? '، من الباب للباب' : '') + (b.offer ? '، من عرض' : '');
+    return '<article class="icard' + litCls(key) + '" data-ikey="' + key + '" data-code="' + D.esc(b.code) + '"><header><b class="code">' + D.esc(b.code) + '</b><span class="ago">' + D.esc(D.fmtWhen(b.createdAt)) + (b.source === 'darb' ? '، من اللوحة' : '') + '</span></header>' +
+      '<h3>' + D.esc(routeTxt(b)) + '</h3>' +
+      '<p><b>' + D.esc(dayWord(b.date)) + '</b>' + (hotel ? '' : '، ' + D.esc(WHEN[b.when] || '')) + ' · ' + D.esc(what) + '</p>' +
+      (hotel ? '' : '<p>' + (b.door ? 'من البيت: ' : 'من: ') + D.esc(b.from || '') + (b.to ? ' · لـ: ' + D.esc(b.to) : '') + '</p>') +
+      '<p><b>' + D.esc(b.name || '') + '</b> · ' + telLink(b.phone) + (b.nat ? ' · ' + D.esc(b.nat === 'other' ? (b.natOther || NAT.other) : NAT[b.nat]) : '') + (b.approval ? ' · ' + D.esc(APPROVAL[b.approval]) : '') + '</p>' +
+      (b.family ? '<p>أهله: ' + telLink(b.family) + '</p>' : '') + (b.notes ? '<p>«' + D.esc(b.notes) + '»</p>' : '') +
+      (b.est ? '<p>التقريبي <b>' + D.esc(money(b.est, b.currency)) + '</b></p>' : '') +
+      '<div class="acts"><button class="btn btn-sign" type="button" data-iact="ok">' + (d && d.email ? 'وافق وابعتها لـ' + D.esc(d.name) : 'وافق') + '</button>' +
+      '<button class="btn btn-quiet" type="button" data-iact="open">افتحه</button>' + noBtn(key) + '</div></article>';
+  }
+  function linesTxt(p) { return (p.routes || []).join('، '); }
+  function driverCard(p) {
+    var key = 'p' + p.id, email = D.lower(p.email), dup = email && drivers.filter(function (d) { return d.email === email; })[0];
+    var veh = p.veh || FLEET_VEH[(p.fleet || [])[0]] || 'gmc';
+    return '<article class="icard' + litCls(key) + '" data-ikey="' + key + '" data-pid="' + D.esc(p.id) + '"><header><b>سائق</b><span class="chip2">' + D.esc(p.firm ? 'مع ' + p.firm : 'سائق عمومي') + '</span><span class="ago">' + D.esc(D.fmtWhen(p.createdAt)) + '</span></header>' +
+      '<h3>' + D.esc(p.person || p.office || '') + '</h3>' +
+      '<p><b>' + D.esc(NEED_VEH[veh] || '') + '</b>' + (p.plate ? ' · ' + D.esc(p.plate) : '') + ' · ' + D.esc(p.city || '') + '</p>' +
+      '<p>' + telLink(p.phone) + (email ? ' · <span class="num">' + D.esc(email) + '</span>' : ' · <span class="chip2 warn">ما كتب إيميل</span>') + '</p>' +
+      (linesTxt(p) ? '<p>الخطوط: ' + D.esc(linesTxt(p)) + '</p>' : '') + (p.license ? '<p>رخصة العمومي: ' + D.esc(p.license) + '</p>' : '') + (p.notes ? '<p>«' + D.esc(p.notes) + '»</p>' : '') +
+      (dup ? '<p><span class="chip2">مسجّل عندك كسائق: ' + D.esc(dup.name) + '</span></p>' : '') +
+      '<div class="acts"><button class="btn btn-sign" type="button" data-iact="ok">' + (dup ? 'وافق' : 'وافق وضيفه عالدور') + '</button>' + noBtn(key) + '</div></article>';
+  }
+  function officeCard(p) {
+    var key = 'p' + p.id;
+    return '<article class="icard' + litCls(key) + '" data-ikey="' + key + '" data-pid="' + D.esc(p.id) + '"><header><b>مكتب</b><span class="ago">' + D.esc(D.fmtWhen(p.createdAt)) + '</span></header>' +
+      '<h3>' + D.esc(p.office || '') + '</h3>' +
+      '<p><b>' + D.esc(p.person || '') + '</b> · ' + telLink(p.phone) + ' · ' + D.esc(p.city || '') + '</p>' +
+      '<p>' + D.esc((p.fleet || []).map(function (f) { return FLEET[f] || f; }).join('، ')) + (p.count ? ' (' + p.count + ')' : '') + (linesTxt(p) ? ' · ' + D.esc(linesTxt(p)) : '') + '</p>' +
+      (p.license ? '<p>ترخيص ' + D.esc(p.license) + '</p>' : '') + (p.notes ? '<p>«' + D.esc(p.notes) + '»</p>' : '') +
+      '<div class="acts"><button class="btn btn-sign" type="button" data-iact="ok">وافق وطلّعه عالموقع</button>' + noBtn(key) + '</div></article>';
+  }
+  function paintInbox() {
+    var wb = waitingBookings(), wd = waitingPartners('driver'), wo = waitingPartners('office'), n = wb.length + wd.length + wo.length, fresh = [];
+    /* something new while the dashboard is open: light its card up for a moment, and say so */
+    if (gotB && gotP) {
+      var keys = wb.map(function (b) { return 'b' + b.code; }).concat(wd.concat(wo).map(function (p) { return 'p' + p.id; }));
+      if (seenWaiting) fresh = keys.filter(function (k) { return seenWaiting.indexOf(k) < 0; });
+      fresh.forEach(function (k) { lit[k] = Date.now() + 2400; });
+      seenWaiting = keys;
+    }
+    $('#inCnt').hidden = !n; $('#inCnt').textContent = n;
+    document.title = (n ? '(' + n + ') ' : '') + 'لوحة درب';
+    function grp(title, list, card) { return list.length ? '<section class="ingrp"><h2>' + title + '<span class="n">' + list.length + '</span></h2><div class="icards">' + list.map(card).join('') + '</div></section>' : ''; }
+    $('#inbox').innerHTML = n ? grp('حجوزات جديدة', wb, bookingCard) + grp('سائقين بدهم يشتغلوا معك', wd, driverCard) + grp('مكاتب بدها تنضم', wo, officeCard)
+      : '<p class="inempty">ما في شي بيستنى موافقتك هلّق. أول ما يوصل حجز أو سائق أو مكتب، بينزل هون لحاله.</p>';
+    if (fresh.length) D.toast(fresh.length === 1 ? 'وصل طلب جديد، بيستنى موافقتك' : 'وصلوا ' + fresh.length + ' طلبات جديدة، بيستنوا موافقتك', 6000);
+    if (gotB && gotP && !inboxShown) { inboxShown = true; if (n) $$('.atabs [role="tab"]').forEach(function (t) { if (t.dataset.tab === 'inbox') t.click(); }); }
+  }
+  function approveBooking(b) {
+    var price = +b.price || +b.est || 0, extra = { status: 'confirmed' };
+    if (price) extra.price = price;
+    return save(b, extra).then(function () {
+      if (b.kind === 'hotel') return null;
+      var nb = Object.assign({}, b, extra, { assign: null }), d = candidate(nb);
+      if (!d || !d.email) return null;
+      return sendJob(nb, d, D.newToken()).then(function () { return d; });
+    });
+  }
+  /* a driver who asked to join: straight into the queue, at the back, with what he wrote */
+  function approveDriver(p) {
+    var now = new Date().toISOString(), email = D.lower(p.email), lines = [];
+    (p.routes || []).forEach(function (r) { (ROUTE_LINES[r] || []).forEach(function (l) { if (lines.indexOf(l) < 0) lines.push(l); }); });
+    if (lines.length >= LINE_KEYS.length) lines = [];
+    var dup = email && drivers.filter(function (d) { return d.email === email; })[0];
+    var id = dup ? dup.id : 'd' + D.newToken().replace(/[^A-Za-z0-9]/g, '').slice(0, 10);
+    var data = { name: (p.person || p.office || '').trim(), phone: p.phone || '', email: email, office: p.firm || '', veh: p.veh || FLEET_VEH[(p.fleet || [])[0]] || 'gmc', plate: p.plate || '',
+      lines: lines, on: true, notes: p.license ? 'رخصة العمومي ' + p.license : '', from: p.id };
+    var w = dup ? fs.doc('drivers/' + id).set({ from: p.id }, { merge: true }) : fs.doc('drivers/' + id).set(Object.assign(data, { order: Date.now(), turnAt: now, trips: 0, declines: 0, createdAt: now }));
+    return w.then(function () { return fs.doc('partners/' + p.id).set({ status: 'approved', driverId: id }, { merge: true }); }).then(function () { return data; });
+  }
+  $('#inbox').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-iact]'); if (!btn) return;
+    var card = btn.closest('[data-ikey]'), key = card.dataset.ikey, act = btn.dataset.iact;
+    var b = card.dataset.code ? find(card.dataset.code) : null, p = card.dataset.pid ? partners.filter(function (x) { return x.id === card.dataset.pid; })[0] : null;
+    if (act === 'open' && b) { openSheet(b.code); return; }
+    if (act === 'no') {
+      if (!sure[key]) { sure[key] = true; paintInbox(); setTimeout(function () { delete sure[key]; paintInbox(); }, 5000); return; }
+      delete sure[key];
+      if (b) save(b, { status: 'cancelled' });
+      if (p) fs.doc('partners/' + p.id).set({ status: 'rejected' }, { merge: true }).then(function () { D.toast('رفضنا ' + (p.person || p.office)); });
+      return;
+    }
+    if (act !== 'ok') return;
+    btn.disabled = true;
+    if (b) approveBooking(b).then(function (d) { D.toast(b.code + ' تأكّد' + (d ? '، وانبعتت لـ' + d.name + '. ابعتله واتساب من الحجز إذا بدك' : ''), 6000); }).catch(function () { btn.disabled = false; });
+    else if (p && p.kind === 'driver') approveDriver(p).then(function (d) { D.toast((d.name || 'السائق') + ' صار عالدور. بيفوت على صفحة السائق بإيميله', 6000); }).catch(function () { btn.disabled = false; D.toast('ما انحفظ. جرّب كمان مرة.'); });
+    else if (p) fs.doc('partners/' + p.id).set({ status: 'approved' }, { merge: true }).then(function () { D.toast(p.office + ' طلع عالموقع'); }).catch(function () { btn.disabled = false; });
+  });
+
   /* ---------- offices ---------- */
   function officeNames() {
     var n = partners.filter(function (p) { return p.status === 'approved' && p.office && p.kind !== 'driver'; }).map(function (p) { return p.office.trim(); });
@@ -1217,7 +1341,7 @@
       if (JSON.stringify(list) !== JSON.stringify(settings.offices || [])) fs.doc('settings/public').set({ offices: list }, { merge: true }).catch(function () { });
     }, 600);
   }
-  var PST = { new: 'جديد', approved: 'موافق', paused: 'موقّف' };
+  var PST = { new: 'بانتظار الموافقة', approved: 'موافق', paused: 'موقّف', rejected: 'مرفوض' };
   var FLEET = { gmc: 'جمسات', sedan: 'صالون', van: 'فانات', bus: 'باصات' };
   function paintPartners() {
     var n = partners.filter(function (p) { return (p.status || 'new') === 'new'; }).length;
