@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=2">
+<link rel="stylesheet" href="assets/darb.css?v=3">
 <style>
   main { padding: 30px 0 70px; background: linear-gradient(to bottom, var(--mist), var(--paper) 420px); }
   .codechip { display: inline-flex; gap: 10px; align-items: center; padding: 6px 14px; border-radius: 12px; background: var(--ink); color: #A9BDB7; font-size: 14px; }
@@ -60,6 +60,7 @@
   .muted { color: var(--muted); font-size: 14px; margin: 0; }
   .empty { text-align: center; padding: 70px 0; }
   .empty h1 { font-size: 40px; }
+  .livecard { margin-bottom: 18px; }
 </style>
 </head>
 <body>
@@ -97,6 +98,7 @@
       <p class="sub" id="sub"></p>
       <div class="tk">
         <div>
+          <section class="livecard" id="liveCard" hidden aria-live="polite"></section>
           <section class="routecard" id="routeCard" hidden>
             <div class="map" id="miniMap"></div>
             <div>
@@ -133,17 +135,21 @@
   </div>
 </footer>
 
-<script src="assets/darb.js?v=2"></script>
-<script src="assets/map.js?v=2"></script>
+<script src="assets/darb.js?v=3"></script>
+<script src="assets/map.js?v=3"></script>
+<script src="assets/roads.js?v=3"></script>
+<script src="assets/live-map.js?v=3"></script>
+<script src="assets/live-trip.js?v=3"></script>
 <script>
 (function () {
   'use strict';
   var D = window.DARB, C = D.CITIES, $ = function (s) { return document.querySelector(s); };
-  var TYPE = { seat: 'مقعد', car: 'سيارة كاملة', bus: 'باص', hotel: 'فندق' };
+  function typeName(t) { return D.TYPES[t] ? D.TYPES[t].name : { seat: 'مقعد', car: 'سيارة كاملة', bus: 'باص', hotel: 'فندق' }[t] || ''; }
+  function isWhole(t) { return D.TYPES[t] ? D.TYPES[t].whole : t === 'car'; }
   var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'ما بتفرق' };
   var BUDGET = { '<30': 'أقل من 30 $', '30-60': 'بين 30 و60 $', '60-120': 'بين 60 و120 $', '120+': 'أكتر من 120 $' };
   var tk = (location.hash || '').slice(1).replace(/[^A-Za-z0-9_-]/g, '');
-  var last = null, tries = 0, map = null, ends = null;
+  var last = null, tries = 0, map = null, ends = null, live = null;
 
   var STEPS = {
     trip: [['new', 'وصل طلبك'], ['confirmed', 'تأكد الحجز'], ['paid', 'الدفع'], ['onway', 'انطلقتوا'], ['done', 'وصلتوا']],
@@ -202,19 +208,26 @@
       $('#routeName').textContent = D.routeName(ends[0], ends[1]);
       $('#routeMeta').innerHTML = D.crossingsFor(ends[0], ends[1]).map(function (id) { return '<span class="x"><i class="light ' + D.cross(id).state + '"></i>' + D.esc(D.CROSSINGS[id].name) + '</span>'; }).join('') +
         '<span class="t">' + D.esc(D.hoursText(m.h)) + '</span><span class="t">' + m.km + ' كم</span>';
-      if (!map) map = D.Map($('#miniMap'), { traffic: 2, only: ends, legend: false, label: 'طريق رحلتك' });
+      if (!map) map = D.LiveMap($('#miniMap'), { traffic: 4, only: ends, legend: false, interactive: false, switches: false, label: 'طريق رحلتك', padding: 26 });
       map.select(ends[0], ends[1]);
     }
+    /* once a driver has the trip: his name, car and plate, and where he is on the road */
+    var showLive = kind === 'trip' && t.live && st !== 'cancelled' && st !== 'new';
+    if (showLive && !live) live = D.LiveTrip($('#liveCard'), t.live, { map: map, share: true });
+    if (!showLive && live) { live.stop(); live = null; if (map && map.setDriver) map.setDriver(null); }
+    $('#liveCard').hidden = !showLive;
 
     var f = '';
     if (kind === 'trip') {
       f += row('الرحلة', D.esc(ends ? D.routeName(ends[0], ends[1]) : ''));
       f += row('اليوم', D.esc(D.fmtDate(t.date)));
       f += row(t.depart ? 'الانطلاق' : 'الوقت', D.esc(t.depart || WHEN[t.when] || ''));
-      f += row('الطريقة', D.esc(TYPE[t.type] + (t.type === 'car' ? '، ' + t.pax + ' ركاب' : ' × ' + t.pax)));
-      f += row(t.meet ? 'نقطة الانطلاق' : 'من', D.esc(t.meet || t.from));
-      f += row('لـ', D.esc(t.to));
+      f += row('الطريقة', D.esc(typeName(t.type) + (isWhole(t.type) ? '، ' + t.pax + ' ركاب' : ' × ' + t.pax)));
+      if (t.door) f += row('الاستلام', 'من باب البيت للباب');
+      f += row(t.meet ? 'نقطة الانطلاق' : t.door ? 'من البيت' : 'من', D.esc(t.meet || t.from));
+      f += row(t.door ? 'للباب' : 'لـ', D.esc(t.to));
       f += row('المكتب', D.esc(t.operator));
+      if (t.plate) f += row('السيارة', D.esc(t.plate));
       if (t.driver) f += row('السائق', D.esc(t.driver).replace(/(\+?\d[\d\s]{6,}\d)/, function (x) { return '<a href="tel:' + x.replace(/\s/g, '') + '" class="num">' + x + '</a>'; }));
     } else {
       f += row('المدينة', D.esc(C[t.toCity] ? C[t.toCity].name : 'الشام'));

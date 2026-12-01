@@ -20,31 +20,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=2">
+<link rel="stylesheet" href="assets/darb.css?v=3">
 <style>
-  /* ---------- hero: the question, the sign, and the map ---------- */
-  .hero { padding: 34px 0 64px; background: linear-gradient(to bottom, var(--mist), var(--paper) 70%); }
-  .hero-in { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); grid-template-areas: "copy map" "sign map"; gap: 0 44px; align-items: start; }
-  .hero-copy { grid-area: copy; padding-top: 8px; }
-  .hero-sign { grid-area: sign; }
-  .hero-map { grid-area: map; position: relative; }
-  .hero h1 { margin: 0 0 12px; font: 900 clamp(56px, 8vw, 104px)/.98 var(--display); color: var(--ink); }
-  .hero h1 .q { color: var(--sign); }
-  .hero .lead { margin-bottom: 22px; font-size: 18.5px; }
-  .hero-map { display: flex; justify-content: center; }
-  .hero .map { aspect-ratio: 607 / 780; height: min(calc(100vh - 128px), 860px); min-height: 560px; max-width: 100%; box-shadow: 0 40px 80px -40px rgba(13, 43, 46, .55); }
-  @media (max-width: 980px) {
-    .hero { padding-top: 18px; }
-    .hero-in { grid-template-columns: 1fr; grid-template-areas: "copy" "map" "sign"; gap: 18px; }
-    .hero-map { margin-inline: -8px; flex-direction: column; }
-    .hero .map { height: auto; width: 100%; min-height: 0; border-radius: 22px; }
+  /* ---------- hero: the real map fills the screen, the question and the sign sit over it ---------- */
+  .hero { position: relative; background: var(--night); }
+  .hero-stage { position: relative; min-height: min(980px, max(640px, calc(100vh - 106px))); }
+  .hero .map { position: absolute; inset: 0; border-radius: 0; box-shadow: none; }
+  .hero-over { position: relative; z-index: 2; min-height: inherit; display: grid; grid-template-columns: minmax(360px, 452px) 1fr; align-content: start; gap: 14px 0; padding-block: 24px 40px; pointer-events: none; }
+  .hero-over > * { pointer-events: auto; grid-column: 1; }
+  .hero-copy { padding: 22px 24px 18px; border-radius: 22px; background: rgba(8, 19, 21, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .75); }
+  .hero h1 { margin: 0 0 8px; font: 900 clamp(50px, 5.4vw, 82px)/.98 var(--display); color: #fff; }
+  .hero h1 .q { color: var(--lane); }
+  .hero .lead { margin: 0; font-size: 16.5px; color: #D3E0DC; }
+  .live { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 12px 0 0; font-size: 13.5px; color: #B9CCC6; }
+  .live b { color: #fff; font-weight: 600; }
+  .live a { color: var(--lane); font-weight: 600; }
+  .dotlive { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF4D4D; margin-inline-end: 7px; vertical-align: 1px; animation: livep 1.8s infinite; }
+  @keyframes livep { 0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, .7); } 70% { box-shadow: 0 0 0 8px rgba(255, 77, 77, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); } }
+  .hero .m-clock { inset-inline-start: auto; inset-inline-end: 14px; top: 14px; }
+  .hero .map.is-live .m-legend { top: 14px; inset-inline-end: 118px; }
+  .hero .maplibregl-ctrl-top-left { top: 72px; }
+  @media (max-width: 999px) {
+    .hero-stage { min-height: 0; }
+    .hero .map { position: relative; inset: auto; height: 74vh; min-height: 470px; max-height: 700px; }
+    .hero-over { position: static; display: block; min-height: 0; padding: 0; width: auto; }
+    .hero-copy { position: absolute; z-index: 3; top: 10px; inset-inline: 10px; padding: 13px 16px 12px; border-radius: 18px; }
+    .hero h1 { font-size: 38px; margin-bottom: 4px; }
+    .hero .lead { font-size: 13.5px; line-height: 1.6; }
+    .hero .live { margin-top: 6px; font-size: 12.5px; }
+    .hero .lead { display: none; }
+    .hero-sign { position: relative; z-index: 3; margin: -40px 10px 0; padding-bottom: 28px; }
+    .hero .m-clock { top: auto; bottom: 52px; inset-inline-end: auto; inset-inline-start: 10px; }
+    .hero .lm-switch { bottom: 52px; }
   }
-  .chip { position: relative; margin: -30px auto 0; width: max-content; max-width: calc(100% - 28px); z-index: 2; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; padding-inline-start: 16px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .55); font-size: 14px; }
-  .chip b { font: 800 17px/1.2 var(--display); white-space: nowrap; }
-  .chip .meta { color: #B9CCC6; white-space: nowrap; }
-  .chip .btn { min-height: 38px; padding: 6px 16px; border-radius: 999px; font-size: 14px; box-shadow: none; }
-  @media (min-width: 981px) { .chip { display: none; } }
-  @media (max-width: 420px) { .chip .meta { display: none; } }
+  @media (pointer: coarse) { .hero .maplibregl-ctrl-group { display: none; } }
 
   /* ---------- the booking sign ---------- */
   .sign { background: var(--sign); color: #fff; border-radius: 24px; padding: 10px; box-shadow: 0 26px 60px -24px rgba(0, 86, 58, .7); }
@@ -75,16 +84,31 @@
   .plates .p { font: 700 17px/1 var(--led); opacity: .9; }
   @media (max-width: 560px) {
     #dayPlates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-    #dayPlates label, #typePlates label { display: block; min-width: 0; }
-    #dayPlates span, #typePlates span { display: flex; width: 100%; height: 100%; }
-    #dayPlates span { justify-content: center; text-align: center; padding: 6px 4px; font-size: 14px; line-height: 1.3; }
+    #dayPlates label { display: block; min-width: 0; }
+    #dayPlates span { display: flex; width: 100%; height: 100%; justify-content: center; text-align: center; padding: 6px 4px; font-size: 14px; line-height: 1.3; }
     #dayPlates span svg { display: none; }
-    #typePlates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    #typePlates span { flex-direction: column; justify-content: center; text-align: center; gap: 3px; min-height: 76px; padding: 8px 4px; font-size: 14px; line-height: 1.3; }
-    #typePlates span svg { width: 24px; height: 24px; }
     .sign-in { padding: 16px 14px 14px; }
     .od select { font-size: 27px; }
   }
+  .vplates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .vplates label { position: relative; display: block; min-width: 0; }
+  .vplates input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .vplates span { display: flex; flex-direction: column; align-items: center; gap: 1px; height: 100%; padding: 8px 4px 9px; border-radius: 14px; background: rgba(255, 255, 255, .1); border: 1.5px solid rgba(255, 255, 255, .26); text-align: center; transition: background .2s, transform .2s; }
+  .vplates svg { width: 66px; height: 31px; color: #fff; transition: transform .35s; }
+  .vplates b { font: 600 14.5px/1.3 var(--ui); }
+  .vplates em { font: 700 17px/1.1 var(--led); font-style: normal; color: var(--lane); }
+  .vplates input:checked + span { background: #fff; color: var(--sign-deep); border-color: #fff; }
+  .vplates input:checked + span svg { color: var(--ink); transform: translateX(-4px); }
+  .vplates input:checked + span em { color: var(--sign-deep); }
+  .vplates input:disabled + span { opacity: .38; }
+  .vplates input:focus-visible + span { outline: 3px solid var(--lane); outline-offset: 2px; }
+  .mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; padding: 4px; border-radius: 13px; background: rgba(0, 0, 0, .22); }
+  .mode label { position: relative; display: block; }
+  .mode input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .mode span { display: block; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 14.5px; color: rgba(255, 255, 255, .92); }
+  .mode input:checked + span { background: var(--lane); color: var(--ink); font-weight: 700; }
+  .mode input:disabled + span { opacity: .4; }
+  .mode input:focus-visible + span { outline: 3px solid #fff; outline-offset: 1px; }
   .sign input[type="date"] { min-height: 44px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .35); background: #fff; color: var(--ink); padding: 6px 10px; font-size: 15px; margin-top: 8px; }
   .sign .daytxt { font-size: 14px; color: rgba(255, 255, 255, .85); margin-top: 6px; min-height: 22px; }
   .sign-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -136,20 +160,49 @@
   .xcard .when { font-size: 12.5px; color: #8FA6A0; }
   @media (max-width: 900px) { .xcards { grid-template-columns: 1fr; } }
 
-  /* ---------- three ways to ride ---------- */
+  /* ---------- three vehicles ---------- */
   .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .kind { display: flex; flex-direction: column; gap: 10px; border-radius: var(--r-l); padding: 26px; background: var(--paper); border: 1.5px solid var(--line-soft); }
-  .kind .ico { width: 54px; height: 54px; border-radius: 16px; background: var(--ink); color: var(--lane); display: flex; align-items: center; justify-content: center; }
-  .kind .ico svg { width: 30px; height: 30px; }
-  .kind h3 { margin: 4px 0 0; font: 800 25px/1.25 var(--display); }
-  .kind p { margin: 0; color: var(--text-2); }
-  .kind .price { margin-top: auto; padding-top: 10px; color: var(--muted); font-size: 15px; }
-  .kind .price b { font: 800 44px/1 var(--led); color: var(--ink); }
-  .kind.off { opacity: .6; }
-  .kind .btn { margin-top: 6px; }
+  .kind { display: flex; flex-direction: column; gap: 10px; border-radius: var(--r-l); padding: 14px 14px 18px; background: var(--paper); border: 1.5px solid var(--line-soft); }
+  .kind .pic { position: relative; height: 112px; border-radius: 16px; overflow: hidden; background: linear-gradient(to bottom, #CFE8F3 0 52%, #F1DFB9 52% 78%, #4A4F52 78% 100%); }
+  .kind .pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 11%; height: 3px; background: repeating-linear-gradient(to left, var(--lane) 0 18px, transparent 18px 34px); animation: lanes 1.1s linear infinite; }
+  @keyframes lanes { from { background-position: 0 0; } to { background-position: -34px 0; } }
+  .kind .pic svg { position: absolute; left: 50%; bottom: 13%; width: 150px; height: 70px; transform: translateX(-50%); color: var(--ink); z-index: 1; animation: bob 1.6s ease-in-out infinite; }
+  .kind[data-veh="car"] .pic svg { color: #E7B10A; }
+  @keyframes bob { 50% { transform: translateX(-50%) translateY(-1.5px); } }
+  .kind .pic .hill { position: absolute; bottom: 48%; width: 140px; height: 40px; border-radius: 70px 70px 0 0; background: #E4CC97; }
+  .kind h3 { margin: 4px 8px 0; font: 800 25px/1.25 var(--display); }
+  .kind p { margin: 0 8px; color: var(--text-2); }
+  .kind .prices { display: grid; gap: 8px; margin-top: auto; padding: 6px 4px 0; }
+  .kind .pr { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 14px; background: var(--mist); }
+  .kind .pr span { color: var(--text-2); font-size: 14.5px; line-height: 1.3; }
+  .kind .pr span b { display: block; font: 800 30px/1 var(--led); color: var(--ink); }
+  .kind .pr .btn { margin-inline-start: auto; min-height: 42px; padding: 8px 14px; font-size: 14.5px; }
+  .kind .pr.off { opacity: .5; }
   .route-line { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; background: var(--ink); color: #fff; font: 800 17px/1.3 var(--display); }
   .route-line i { width: 10px; height: 10px; border-radius: 50%; background: var(--route, var(--lane)); }
   @media (max-width: 860px) { .kinds { grid-template-columns: 1fr; } }
+
+  /* ---------- last-minute offers ---------- */
+  .offers-top { display: flex; align-items: end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+  .offers-top .lead { margin: 0; color: var(--ink); }
+  .offer-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(286px, 340px); gap: 14px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .offer { scroll-snap-align: start; display: grid; gap: 10px; align-content: start; border-radius: 22px; padding: 18px 18px 16px; background: var(--ink); color: #fff; box-shadow: 0 24px 44px -26px rgba(0, 0, 0, .75); }
+  .o-when { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #CFE0DA; }
+  .o-when b { font: 700 19px/1 var(--led); color: var(--lane); }
+  .offer h3 { margin: 0; display: flex; align-items: center; gap: 10px; font: 900 26px/1.2 var(--display); }
+  .offer h3 i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .o-veh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #CFE0DA; }
+  .o-veh svg { width: 48px; height: 23px; color: #fff; }
+  .o-seats { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .o-seats i { width: 14px; height: 14px; border-radius: 4px; background: var(--lane); }
+  .o-seats i.gone { background: rgba(255, 255, 255, .16); }
+  .o-seats b { margin-inline-start: 6px; font-size: 14px; font-weight: 600; }
+  .o-price { display: flex; align-items: baseline; gap: 8px; }
+  .o-price b { font: 800 48px/1 var(--led); color: var(--lane); }
+  .o-price span { font-size: 14px; color: #CFE0DA; }
+  .o-price s { font: 600 24px/1 var(--led); color: #87A099; }
+  .o-note { margin: 0; font-size: 14px; color: #CFE0DA; }
+  .offer .btn { width: 100%; }
 
   /* ---------- how it goes, four steps in order ---------- */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
@@ -234,16 +287,63 @@
   .done .codebig { font: 800 40px/1 var(--led); letter-spacing: .04em; direction: ltr; color: var(--sign-deep); }
   .done ol { text-align: start; margin: 0; padding-inline-start: 22px; color: var(--text-2); display: grid; gap: 6px; }
   .phone-row { display: grid; grid-template-columns: 136px 1fr; gap: 8px; }
+  .pickseg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pickseg label { position: relative; }
+  .pickseg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .pickseg span { display: grid; gap: 2px; height: 100%; padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); }
+  .pickseg b { font: 800 16.5px/1.3 var(--display); }
+  .pickseg small { font-size: 13px; color: var(--muted); }
+  .pickseg input:checked + span { border-color: var(--sign); background: var(--sign-soft); box-shadow: inset 0 0 0 1px var(--sign); }
+  .pickseg input:checked + span small { color: var(--sign-deep); }
+  .pickseg input:focus-visible + span { outline: 3px solid var(--lane); outline-offset: 2px; }
+  .pinrow { display: grid; gap: 6px; justify-items: start; margin-top: -4px; }
+  .pinrow .btn { min-height: 44px; padding: 8px 16px; font-size: 15px; }
+  .pinrow .btn.ok { border-color: var(--sign); color: var(--sign-deep); background: var(--sign-soft); }
+  /* from the door of home to the door you want: a road from a house to a pin, one car on it */
+  .doorsec { background: var(--paper); }
+  .door-wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 44px; align-items: center; }
+  .door-copy .h2 { text-wrap: balance; }
+  .door-copy .lead { max-width: 46ch; }
+  .door-fee { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 14px; border-radius: 999px; background: var(--sign-soft); color: var(--sign-deep); font-weight: 600; }
+  .door-road { position: relative; display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 0; padding: 92px 26px 46px; border-radius: var(--r-l); background: var(--ink); color: #fff; overflow: hidden; }
+  .door-road::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 80% at 100% 0%, rgba(0, 112, 74, .35), transparent 70%), radial-gradient(50% 70% at 0% 100%, rgba(255, 198, 41, .14), transparent 70%); }
+  .dr-end { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; width: 96px; text-align: center; font-size: 14px; line-height: 1.35; }
+  .dr-end .ico { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .6); }
+  .dr-end.to .ico { background: var(--lane); }
+  .dr-end svg { width: 34px; height: 34px; }
+  .dr-lane { position: relative; z-index: 1; height: 44px; margin: 0 -2px; background: #22383B; border-block: 3px solid #2E4A4D; }
+  .dr-lane::after { content: ''; position: absolute; inset: 50% 0 auto 0; height: 4px; transform: translateY(-50%); background: repeating-linear-gradient(-90deg, var(--lane) 0 22px, transparent 22px 40px); }
+  /* the crossing: a gantry over the road with its light; the car drives under it and waits a moment */
+  .dr-gate { position: relative; z-index: 4; width: 0; height: 50px; align-self: center; }
+  .dr-gate .booth { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 0; }
+  .dr-gate .booth b { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 8px; background: var(--sign); color: #fff; font: 800 14px/1.2 var(--display); white-space: nowrap; box-shadow: inset 0 0 0 2px #fff, 0 8px 18px -8px rgba(0, 0, 0, .6); }
+  .dr-gate .booth i { width: 10px; height: 10px; border-radius: 50%; background: var(--open); box-shadow: 0 0 10px var(--open); }
+  .dr-gate .booth::after { content: ''; width: 4px; height: 26px; background: #9FB4AE; }
+  .dr-car { position: absolute; z-index: 3; top: calc(50% + 23px); right: 112px; width: 66px; transform: translate(50%, -64%); color: #fff; animation: dr-drive 9s ease-in-out infinite; }
+  .dr-car svg { width: 66px; height: auto; transform: scaleX(1); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
+  @keyframes dr-drive {
+    0%, 6% { right: 112px; }
+    44%, 56% { right: calc(50% + 4px); }
+    94%, 100% { right: calc(100% - 112px); }
+  }
+  @media (max-width: 900px) { .door-wrap { grid-template-columns: 1fr; gap: 24px; } .door-road { padding: 78px 14px 34px; } .dr-end { width: 74px; font-size: 12.5px; } .dr-end .ico { width: 52px; height: 52px; } .dr-car { width: 52px; right: 88px; } .dr-car svg { width: 52px; } @keyframes dr-drive { 0%, 6% { right: 88px; } 44%, 56% { right: calc(50% + 4px); } 94%, 100% { right: calc(100% - 88px); } } }
+  @media (prefers-reduced-motion: reduce) { .dr-car { animation: none; right: 30%; } }
   .phone-row select { padding-inline: 8px; }
   .phone-row input { direction: ltr; text-align: right; }
   .routebox { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--r-m); background: var(--mist); font-size: 14.5px; }
   .routebox b { font: 800 19px/1.3 var(--display); }
   .routebox .x { display: inline-flex; align-items: center; gap: 6px; }
   .routebox .x .light { width: 8px; height: 8px; box-shadow: none; }
+  .routebox .rb-type { flex-basis: 100%; color: var(--text-2); font-size: 14px; }
 </style>
 </head>
 <body>
 <div id="sprite"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="v-gmc" viewBox="0 0 64 30"><path fill="currentColor" d="M2 21.5v-7c0-1.7 1.1-3.1 2.8-3.5l6.6-1.5L17 3.6C18 2.6 19.3 2 20.7 2H57c2.8 0 5 2.2 5 5v14.5c0 1.4-1.1 2.5-2.5 2.5h-55C3.1 24 2 22.9 2 21.5z"/><path d="M22 1.1h33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path fill="#fff" opacity=".88" d="M13.6 9.8l5.6-5.4h8.6v5.4zM30 4.4h12.5v5.4H30zM44.8 4.4h12.4v5.4H44.8z"/><rect x="2.6" y="12.6" width="3.2" height="2.2" rx="1" fill="#FFE08A"/><rect x="59" y="12.4" width="2.4" height="3.4" rx="1" fill="#E0322A"/><circle cx="15" cy="24" r="5.1" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="15" cy="24" r="1.8" fill="#fff"/><circle cx="49" cy="24" r="5.1" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="49" cy="24" r="1.8" fill="#fff"/></symbol>
+  <symbol id="v-car" viewBox="0 0 64 30"><path fill="currentColor" d="M2 21v-3.6c0-1.5 1-2.8 2.5-3.2l9-2.3 6.6-6C21.3 4.7 22.8 4 24.5 4H40c1.6 0 3.1.6 4.2 1.8l5.6 5.9 8.6 1.6c2 .4 3.6 2.2 3.6 4.3V21c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".88" d="M16.6 11.6l5.4-5h7.6v5zM31.8 6.6h7.8c1 0 1.9.4 2.6 1.1l3.6 3.9H31.8z"/><rect x="26" y="1" width="6" height="3" rx="1" fill="#fff" stroke="currentColor" stroke-width=".8"/><rect x="2.6" y="15" width="3" height="2" rx="1" fill="#FFE08A"/><rect x="59.4" y="14.6" width="2.2" height="3" rx="1" fill="#E0322A"/><circle cx="14" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="14" cy="24" r="1.7" fill="#fff"/><circle cx="50" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="24" r="1.7" fill="#fff"/></symbol>
+  <symbol id="v-bus" viewBox="0 0 64 30"><path fill="currentColor" d="M2 21V5.5C2 3.6 3.6 2 5.5 2H59c1.7 0 3 1.3 3 3v16c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".88" d="M3.8 4.6h4.6v8.6H3.8zM10.4 4.6h6v6.2h-6zM18.2 4.6h6v6.2h-6zM26 4.6h6v6.2h-6zM33.8 4.6h6v6.2h-6zM41.6 4.6h6v6.2h-6zM49.4 4.6h6v6.2h-6z"/><rect x="2" y="13.6" width="60" height="2.4" fill="#FFC629"/><rect x="10.4" y="13.4" width="5" height="8.4" rx=".8" fill="#fff" opacity=".55"/><rect x="2.4" y="17" width="2.6" height="2.4" rx="1" fill="#FFE08A"/><circle cx="13" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="13" cy="24" r="1.7" fill="#fff"/><circle cx="51" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="51" cy="24" r="1.7" fill="#fff"/></symbol>
+</svg>
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية">
@@ -256,9 +356,10 @@
       <a href="#papers">الأوراق</a>
       <a href="guide.html">دليل المعابر</a>
       <a href="#hotels">فنادق</a>
-      <a href="partners.html">للمكاتب</a>
+      <a href="partners.html">اشتغل معنا</a>
       <a href="#mine" id="mineLink" hidden>حجوزاتي</a>
     </nav>
+    <a class="me-btn" id="meBtn" href="login.html"><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.5-8 5.5V21h16v-1.5c0-3-3.6-5.5-8-5.5z"/></svg></span><span class="t">دخول</span></a>
     <a class="wa-btn" data-wa="مرحبا درب، عندي سؤال" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
   </div>
@@ -276,18 +377,15 @@
   <p class="wrap note warn" data-notice hidden style="margin-top:14px"></p>
 
   <section class="hero" id="book">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <h1 id="heroTitle">طالع <span class="q">لوين؟</span></h1>
-        <p class="lead">من عمّان والزرقاء وإربد للشام وبيروت والقريات، وبالعكس. اختار مدينتك عالخريطة، ومنأكدلك الموعد والسعر عالواتساب.</p>
-      </div>
-
-      <div class="hero-map">
-        <div class="map" id="map"></div>
-        <div class="chip" id="chip"><b id="chipRoute">عمّان ← الشام</b><span class="meta" id="chipMeta"></span><a class="btn btn-go" href="#tripForm">احجز</a></div>
-      </div>
-
-      <div class="hero-sign">
+    <div class="hero-stage">
+      <div class="map" id="map"></div>
+      <div class="wrap hero-over">
+        <div class="hero-copy">
+          <h1 id="heroTitle">طالع <span class="q">لوين؟</span></h1>
+          <p class="lead">من عمّان والزرقاء وإربد للشام وبيروت والقريات، وبالعكس. اختار مدينتك عالخريطة، ومنأكدلك الموعد والسعر عالواتساب.</p>
+          <p class="live" id="liveLine"></p>
+        </div>
+        <div class="hero-sign">
         <form class="sign" id="tripForm" novalidate aria-label="احجز رحلة">
           <div class="sign-in">
             <div class="od">
@@ -310,11 +408,15 @@
             </fieldset>
 
             <fieldset>
-              <legend>كيف بدك تسافر؟</legend>
-              <div class="plates" id="typePlates">
-                <label><input type="radio" name="type" value="seat" checked><span><svg><use href="assets/icons.svg#i-seat"/></svg>مقعد<b class="p" data-plate-price="seat"></b></span></label>
-                <label><input type="radio" name="type" value="car"><span><svg><use href="assets/icons.svg#i-car"/></svg>سيارة كاملة<b class="p" data-plate-price="car"></b></span></label>
-                <label><input type="radio" name="type" value="bus"><span><svg><use href="assets/icons.svg#i-bus"/></svg>باص<b class="p" data-plate-price="bus"></b></span></label>
+              <legend>بشو بدك تسافر؟</legend>
+              <div class="vplates" id="vehPlates">
+                <label><input type="radio" name="veh" value="gmc" checked><span><svg aria-hidden="true"><use href="#v-gmc"/></svg><b>جمس</b><em data-veh-price="gmc"></em></span></label>
+                <label><input type="radio" name="veh" value="car"><span><svg aria-hidden="true"><use href="#v-car"/></svg><b>سيارة عادية</b><em data-veh-price="car"></em></span></label>
+                <label><input type="radio" name="veh" value="bus"><span><svg aria-hidden="true"><use href="#v-bus"/></svg><b>باص</b><em data-veh-price="bus"></em></span></label>
+              </div>
+              <div class="mode" id="modeSeg" role="radiogroup" aria-label="مقعد أو السيارة كلها">
+                <label><input type="radio" name="mode" value="seat" checked><span>مقعد</span></label>
+                <label><input type="radio" name="mode" value="whole"><span id="wholeTxt">الجمس كلّو</span></label>
               </div>
             </fieldset>
 
@@ -331,7 +433,20 @@
             <p class="sign-note" id="signNote">السعر تقريبي، ومنأكدلك السعر النهائي قبل ما تدفع.</p>
           </div>
         </form>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec sec-lane" id="offers" hidden>
+    <div class="wrap">
+      <div class="offers-top">
+        <div>
+          <h2 class="h2">عروض اللحظة الأخيرة</h2>
+          <p class="lead">مقاعد فاضية بسيارات طالعة قريب، بسعر أقل. بتخلص بسرعة.</p>
+        </div>
+      </div>
+      <div class="offer-row" id="offerRow"></div>
     </div>
   </section>
 
@@ -357,30 +472,54 @@
 
   <section class="sec" id="kinds">
     <div class="wrap">
-      <h2 class="h2">شو بتحجز؟</h2>
-      <p class="lead">تلات طرق لنفس الطريق. الأسعار لخط <span class="route-line" id="kindsRoute"><i></i>عمّان ← الشام</span> وهي بداية، والسعر النهائي منقلّك ياه قبل ما تدفع.</p>
+      <h2 class="h2">بشو بتسافر؟</h2>
+      <p class="lead">جمس أو سيارة عادية أو باص، مقعد أو السيارة كلها. الأسعار لخط <span class="route-line" id="kindsRoute"><i></i>عمّان ← الشام</span> وهي بداية، والسعر النهائي منقلّك ياه قبل ما تدفع.</p>
       <div class="kinds">
-        <article class="kind" data-kind="seat">
-          <span class="ico"><svg><use href="assets/icons.svg#i-seat"/></svg></span>
-          <h3>مقعد</h3>
-          <p>بتقعد مع ركاب تانيين بجمس أو سيارة مكيّفة، وبتطلعوا سوا بموعد محدد. أرخص من السيارة الكاملة وأسرع من الباص.</p>
-          <p class="price">من <b class="num" data-price="seat">30</b> د.أ للشخص</p>
-          <button class="btn btn-sign" type="button" data-pick="seat">احجز مقعد</button>
+        <article class="kind" data-veh="gmc">
+          <div class="pic" aria-hidden="true"><span class="hill" style="left:-30px"></span><span class="hill" style="right:-40px;width:180px"></span><svg><use href="#v-gmc"/></svg></div>
+          <h3>جمس</h3>
+          <p>الـGMC الكبير اللي بتعرفه عالخط، لحد 7 ركاب، مكيّف ومريح للمسافات الطويلة والشنط الكتير.</p>
+          <div class="prices">
+            <div class="pr" data-pr="gmcSeat"><span>مقعد <b data-price="gmcSeat"></b></span><button class="btn btn-sign" type="button" data-pick="gmcSeat">احجز مقعد</button></div>
+            <div class="pr" data-pr="gmc"><span>الجمس كلّو <b data-price="gmc"></b></span><button class="btn btn-quiet" type="button" data-pick="gmc">احجزه كلّو</button></div>
+          </div>
         </article>
-        <article class="kind" data-kind="car">
-          <span class="ico"><svg><use href="assets/icons.svg#i-car"/></svg></span>
-          <h3>سيارة كاملة</h3>
-          <p>سيارة إلك ولعيلتك لحد 6 ركاب، بتختاروا وقت الطلعة، وبتوقفوا عالطريق براحتكم.</p>
-          <p class="price">من <b class="num" data-price="car">120</b> د.أ للسيارة</p>
-          <button class="btn btn-sign" type="button" data-pick="car">احجز سيارة</button>
+        <article class="kind" data-veh="car">
+          <div class="pic" aria-hidden="true"><span class="hill" style="left:-20px;width:170px"></span><span class="hill" style="right:-30px"></span><svg><use href="#v-car"/></svg></div>
+          <h3>سيارة عادية</h3>
+          <p>تكسي أو صالون لحد 4 ركاب. أرخص من الجمس، ومنيحة إذا شنطكم قليلة.</p>
+          <div class="prices">
+            <div class="pr" data-pr="carSeat"><span>مقعد <b data-price="carSeat"></b></span><button class="btn btn-sign" type="button" data-pick="carSeat">احجز مقعد</button></div>
+            <div class="pr" data-pr="car"><span>السيارة كلها <b data-price="car"></b></span><button class="btn btn-quiet" type="button" data-pick="car">احجزها كلها</button></div>
+          </div>
         </article>
-        <article class="kind" data-kind="bus">
-          <span class="ico"><svg><use href="assets/icons.svg#i-bus"/></svg></span>
+        <article class="kind" data-veh="bus">
+          <div class="pic" aria-hidden="true"><span class="hill" style="left:-40px;width:200px"></span><span class="hill" style="right:-20px"></span><svg><use href="#v-bus"/></svg></div>
           <h3>باص</h3>
           <p>الأوفر، بمواعيد ثابتة. الرحلة أطول لأنو إجراءات الباص عالحدود بتاخد وقت.</p>
-          <p class="price">من <b class="num" data-price="bus">15</b> د.أ للشخص</p>
-          <button class="btn btn-sign" type="button" data-pick="bus">احجز بالباص</button>
+          <div class="prices">
+            <div class="pr" data-pr="bus"><span>مقعد <b data-price="bus"></b></span><button class="btn btn-sign" type="button" data-pick="bus">احجز بالباص</button></div>
+          </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec doorsec" id="door">
+    <div class="wrap door-wrap">
+      <div class="door-copy">
+        <h2 class="h2">من باب بيتك، للباب اللي بدك ياه</h2>
+        <p class="lead">السائق بيمرق عليك عالبيت، وبينزّلك عباب المكان اللي رايحله بالشام أو بيروت أو القريات أو عمّان. بلا كراج، وبلا تكسي بأول الطريق وآخره، والشنط من الباب للباب.</p>
+        <p class="door-fee" id="doorFeeLine">بدون زيادة عالسعر</p>
+        <div><button class="btn btn-go" type="button" id="doorGo">احجز من الباب للباب</button></div>
+      </div>
+      <div class="door-road" aria-hidden="true">
+        <span class="dr-end"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2 2.5 11h2.7v9.3h5.3v-6h3v6h5.3V11h2.7z"/></svg></span>بيتك</span>
+        <span class="dr-lane"></span>
+        <span class="dr-gate"><span class="booth"><b><i></i>المعبر</b></span></span>
+        <span class="dr-lane"></span>
+        <span class="dr-end to"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg></span>الباب اللي بدك ياه</span>
+        <i class="dr-car"><svg><use href="#v-gmc"/></svg></i>
       </div>
     </div>
   </section>
@@ -452,13 +591,24 @@
     </div>
   </section>
 
+  <section class="offices" id="offices" hidden aria-labelledby="offTitle">
+    <div class="wrap offices-top">
+      <div>
+        <h2 class="h2" id="offTitle">مكاتب عالخط مع درب</h2>
+        <p class="lead">مكاتب سفريات وجمسات وباصات معروفة عالخطوط. بتحجز من درب، والمكتب نفسه بيوصلك، ونحنا معك لحد ما توصل.</p>
+      </div>
+      <div class="off-count"><b class="num" id="offCount">0</b><span id="offCountTxt">مكاتب</span></div>
+    </div>
+    <div class="signs" id="offSigns"></div>
+  </section>
+
   <section class="sec sec-lane">
     <div class="wrap band">
       <div>
-        <h2>عندك مكتب سفريات أو جمسات أو باصات؟</h2>
-        <p>سجّل مكتبك مع درب واستلم حجوزات جاهزة على خطوطك بين الأردن وسوريا ولبنان والسعودية. بتضل تشتغل متل ما بتشتغل، وعمولتنا بس عالحجز اللي بيكمل.</p>
+        <h2>عندك مكتب سفريات، أو إنت سائق عمومي لحالك؟</h2>
+        <p>سجّل مع درب واستلم حجوزات جاهزة على خطوطك بين الأردن وسوريا ولبنان والسعودية، وبيجيك دورك بالترتيب. بتضل تشتغل متل ما بتشتغل، وعمولتنا بس عالحجز اللي بيكمل.</p>
       </div>
-      <a class="btn btn-ink" href="partners.html">سجّل مكتبك</a>
+      <a class="btn btn-ink" href="partners.html">سجّل معنا</a>
     </div>
   </section>
 
@@ -495,7 +645,7 @@
       </div>
       <div>
         <h4>الموقع</h4>
-        <ul><li><a href="#book">احجز رحلة</a></li><li><a href="#routes">الخطوط والمعابر</a></li><li><a href="guide.html">دليل المعابر</a></li><li><a href="#hotels">فنادق الشام وبيروت</a></li><li><a href="partners.html">للمكاتب</a></li></ul>
+        <ul><li><a href="#book">احجز رحلة</a></li><li><a href="#routes">الخطوط والمعابر</a></li><li><a href="guide.html">دليل المعابر</a></li><li><a href="#hotels">فنادق الشام وبيروت</a></li><li><a href="partners.html">اشتغل معنا</a></li></ul>
       </div>
       <div>
         <h4>تواصل</h4>
@@ -522,6 +672,14 @@
         <span class="err">اكتب رقم واتساب صحيح</span>
         <small class="hint">عليه منبعتلك التأكيد ونقطة الانطلاق.</small>
       </div>
+      <div class="f" id="fFamily" data-trip-only><span>رقم واتساب لحدا من أهلك <small style="color:var(--muted)">(اختياري)</small></span>
+        <div class="phone-row">
+          <select id="bFamCc" aria-label="مفتاح البلد"><option value="962">&lrm;+962 الأردن</option><option value="963">&lrm;+963 سوريا</option><option value="961">&lrm;+961 لبنان</option><option value="966">&lrm;+966 السعودية</option><option value="">رقم دولي تاني</option></select>
+          <input id="bFamily" type="tel" inputmode="tel" autocomplete="off" maxlength="24" aria-label="رقم الأهل">
+        </div>
+        <span class="err">الرقم مش كامل. صلّحه أو فضّيه</span>
+        <small class="hint">لما ينطلق السائق، بيبعتلهم موقعه المباشر عالواتساب من تلفونه، وبيوصلهم رابط يتابعوا فيه الرحلة لحد ما توصل.</small>
+      </div>
       <div class="f" id="fNat" data-trip-only><span>جوازك</span>
         <div class="choice" id="natChoice">
           <label><input type="radio" name="nat" value="jo"><span>أردني</span></label>
@@ -547,10 +705,22 @@
 
     <!-- 2: where from and where to -->
     <div class="pane" data-pane="trip" hidden>
-      <label class="f"><span id="fromLbl">منين بدك تطلع؟</span><select id="bFrom"></select><small class="hint" id="fromHint"></small></label>
-      <label class="f" id="fFromOther" hidden><span>وين بالضبط؟</span><input id="bFromOther" maxlength="80" placeholder="الحي أو أقرب مكان معروف"></label>
+      <div class="f" id="fPick"><span>من وين بنوخدك؟</span>
+        <div class="pickseg" role="radiogroup" aria-label="من وين بنوخدك؟">
+          <label><input type="radio" name="pick" value="point" checked><span><b>من نقطة انطلاق</b><small>كراج أو مكان معروف</small></span></label>
+          <label><input type="radio" name="pick" value="door"><span><b>من باب البيت</b><small id="doorFeeTxt">للباب اللي بدك ياه</small></span></label>
+        </div>
+      </div>
+      <div id="pointBox">
+        <label class="f"><span id="fromLbl">منين بدك تطلع؟</span><select id="bFrom"></select><small class="hint" id="fromHint"></small></label>
+        <label class="f" id="fFromOther" hidden><span>وين بالضبط؟</span><input id="bFromOther" maxlength="80" placeholder="الحي أو أقرب مكان معروف"></label>
+      </div>
+      <div id="doorBox" hidden>
+        <label class="f" id="fHome"><span id="homeLbl">عنوان البيت</span><input id="bHome" maxlength="80" autocomplete="street-address" placeholder="المنطقة، الشارع، أقرب معلم"><span class="err">اكتب عنوان البيت ليعرف السائق وين يجيك</span></label>
+        <div class="pinrow"><button type="button" class="btn btn-quiet" id="pinBtn"><svg><use href="assets/icons.svg#i-pin"/></svg><span id="pinBtnTxt">أنا بالبيت، حط موقعي</span></button><small class="hint" id="pinTxt">اختياري. بيوصل للسائق بس بعد ما يقبل الرحلة، ليجيك عالباب بلا ما يدوّر.</small></div>
+      </div>
       <label class="f" id="fTo"><span id="toLbl">وين بدك تنزل؟</span><input id="bTo" list="toList" maxlength="80" placeholder="الحي أو المنطقة"><datalist id="toList"></datalist><span class="err">اكتب وين بدك تنزل</span></label>
-      <div class="f"><span>أي وقت بيناسبك؟</span>
+      <div class="f" id="fWhen"><span>أي وقت بيناسبك؟</span>
         <div class="choice" id="whenChoice">
           <label><input type="radio" name="when" value="dawn"><span>الفجر</span></label>
           <label><input type="radio" name="when" value="morning" checked><span>الصبح</span></label>
@@ -592,6 +762,7 @@
         <li>صفحة حجزك فيها كل التفاصيل وحالة المعابر عطريقك.</li>
       </ol>
       <a class="btn btn-sign" id="trackLink" href="track.html">تابع حجزك</a>
+      <a class="btn btn-wa" id="famShare" target="_blank" rel="noopener" hidden><svg><use href="assets/icons.svg#i-chat"/></svg><span id="famShareTxt">خلّي أهلك يتابعوا الرحلة</span></a>
     </div>
   </div>
   <div class="sheet-foot" id="sheetFoot">
@@ -601,15 +772,18 @@
   </div>
 </dialog>
 
-<script src="assets/darb.js?v=2"></script>
-<script src="assets/map.js?v=2"></script>
+<script src="assets/darb.js?v=3"></script>
+<script src="assets/map.js?v=3"></script>
+<script src="assets/roads.js?v=3"></script>
+<script src="assets/live-map.js?v=3"></script>
 <script>
 (function () {
   'use strict';
   var D = window.DARB, C = D.CITIES, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var TYPE = { seat: 'مقعد', car: 'سيارة كاملة', bus: 'باص', hotel: 'فندق' };
-  var PER = { seat: 'للشخص', car: 'للسيارة', bus: 'للشخص' };
+  /* the way to ride, in words (older bookings on this phone may still say seat or car) */
+  function typeName(t) { return D.TYPES[t] ? D.TYPES[t].name : { seat: 'مقعد', car: 'سيارة كاملة', bus: 'باص', hotel: 'فندق' }[t] || ''; }
+  function perText(t) { return D.TYPES[t] ? D.TYPES[t].per : 'للشخص'; }
   var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'ما بتفرق' };
   var NAT = { jo: 'أردني', sy: 'سوري', lb: 'لبناني', sa: 'سعودي', other: 'جنسية تانية' };
   var APPROVAL = { yes: 'معه موافقة دخول للأردن', exempt: 'من الفئات المعفاة من الموافقة', no: 'ما معه موافقة لسا' };
@@ -626,15 +800,26 @@
     dam: [['الشام القديمة', 'بيوت شامية قديمة صارت فنادق، جنب الجامع الأموي والأسواق.'], ['باب توما والقصاع', 'عطرف الشام القديمة، مطاعم وقهاوي وسهرات.'], ['المالكي وأبو رمانة', 'أحياء هادية وراقية بقلب المدينة.'], ['الشعلان والحمرا', 'بالوسط، المحلات والمطاعم مشي.'], ['المرجة والبحصة', 'قريبة من الأسواق، وأسعارها أرخص.'], ['المزة', 'حي كبير غرب المدينة، عالأوتوستراد.']],
     bey: [['الحمرا', 'قلب بيروت الغربية، جامعات ومحلات وقهاوي.'], ['الروشة والمنارة', 'عالبحر، الكورنيش والصخرة.'], ['الأشرفية', 'شوارع قديمة ومطاعم، شرق المدينة.'], ['الجميزة ومار مخايل', 'سهر ومطاعم، جنب المرفأ.'], ['فردان', 'هادية وراقية، قريبة من كل شي.'], ['وسط بيروت', 'الأسواق والفنادق الكبيرة.']]
   };
-  var MAX_CAR = 6;
-
-  var trip = { from: 'amm', to: 'dam', day: D.todayYMD(0), type: 'seat', pax: 1 };
+  var trip = { from: 'amm', to: 'dam', day: D.todayYMD(0), veh: 'gmc', whole: false, type: 'gmcSeat', pax: 1 };
   var draft = null, step = 0, boardFrom = 'amm', hotelCity = 'dam', map = null;
 
   function key() { return D.routeKey(trip.from, trip.to); }
   function estimate(t) {
-    t = t || trip; var p = D.price(D.routeKey(t.from, t.to), t.type); if (!p) return null;
-    return t.type === 'car' ? p * Math.ceil(t.pax / MAX_CAR) : p * t.pax;
+    t = t || trip; return D.costOf(D.price(D.routeKey(t.from, t.to), t.type), t.type, t.pax);
+  }
+  /* keep the chosen way to ride possible on this route: same vehicle the other way first, then anything priced */
+  function fixType() {
+    var k = key();
+    trip.type = D.typeOf(trip.veh, trip.whole);
+    if (D.price(k, trip.type)) return;
+    var alt = D.typeOf(trip.veh, !trip.whole);
+    if (D.price(k, alt)) { trip.whole = D.TYPES[alt].whole; trip.type = alt; return; }
+    var any = D.TYPE_ORDER.filter(function (t) { return D.price(k, t); })[0] || 'gmcSeat';
+    trip.veh = D.TYPES[any].veh; trip.whole = D.TYPES[any].whole; trip.type = any;
+  }
+  function seatFrom(k) {
+    var v = ['gmcSeat', 'carSeat', 'bus'].map(function (t) { return D.price(k, t); }).filter(Boolean);
+    return v.length ? Math.min.apply(null, v) : null;
   }
   function crossChips(a, b, cls) {
     return D.crossingsFor(a, b).map(function (id) { return '<span class="' + (cls || 'x') + '"><i class="light ' + D.cross(id).state + '"></i>' + D.esc(D.CROSSINGS[id].name) + '</span>'; }).join('');
@@ -652,8 +837,6 @@
     if (!C[a]) a = 'amm';
     if (!D.validPair(a, b)) b = C[a].country === 'jo' ? 'dam' : 'amm';
     trip.from = a; trip.to = b;
-    var bus = $('input[name="type"][value="bus"]');
-    if (trip.type === 'bus' && !D.price(key(), 'bus')) { trip.type = 'seat'; $('input[name="type"][value="seat"]').checked = true; }
     $('#fromSel').innerHTML = optGroups(D.ORDER, a);
     $('#toSel').innerHTML = optGroups(D.destinations(a), b);
     if (map) map.select(a, b);
@@ -664,26 +847,32 @@
     var k = key(), m = D.routeMeta(trip.from, trip.to), st = D.tripState(trip.from, trip.to);
     $('#heroTitle').innerHTML = C[trip.to].country === 'jo' ? 'راجع <span class="q">عالأردن؟</span>' : 'طالع <span class="q">لوين؟</span>';
     $('#via').innerHTML = '<span>عبر</span>' + crossChips(trip.from, trip.to) + '<span class="t">' + D.esc(D.hoursText(m.h)) + '</span><span class="t">' + m.km + ' كم</span>';
-    ['seat', 'car', 'bus'].forEach(function (t) {
-      var v = D.price(k, t), inp = $('input[name="type"][value="' + t + '"]');
-      $('[data-plate-price="' + t + '"]').textContent = v ? v + ' د.أ' : (t === 'bus' ? 'ما في' : '');
-      inp.disabled = !v;
+    fixType();
+    ['gmc', 'car', 'bus'].forEach(function (v) {
+      var t = D.typeOf(v, trip.whole), p = D.price(k, t), any = p || D.price(k, D.typeOf(v, !trip.whole));
+      var inp = $('input[name="veh"][value="' + v + '"]');
+      inp.disabled = !any; inp.checked = v === trip.veh;
+      $('[data-veh-price="' + v + '"]').textContent = p ? p + ' د.أ' : (any ? (v === 'bus' ? 'بالمقعد' : '—') : 'ما في');
     });
+    var whole = $('input[name="mode"][value="whole"]'), seat = $('input[name="mode"][value="seat"]');
+    whole.disabled = trip.veh === 'bus' || !D.price(k, D.typeOf(trip.veh, true));
+    seat.disabled = trip.veh !== 'bus' && !D.price(k, D.typeOf(trip.veh, false));
+    whole.checked = trip.whole; seat.checked = !trip.whole;
+    $('#wholeTxt').textContent = trip.veh === 'car' ? 'السيارة كلها' : trip.veh === 'bus' ? 'الباص بالمقعد بس' : 'الجمس كلّو';
     $('#paxOut').textContent = trip.pax;
     var e = estimate(); $('#estTxt').textContent = e ? '· ' + D.money(e) : '';
     var note = $('#signNote');
     note.textContent = st === 'closed' ? 'في معبر مسكّر عطريقك هلّق. فيك تبعت طلبك، ومنأكدلك الموعد بس يفتح.'
-      : trip.type === 'car' && trip.pax > MAX_CAR ? 'أكتر من 6 ركاب؟ منرتبلكم سيارتين، والسعر عحسابهم.'
+      : D.TYPES[trip.type].whole && trip.pax > D.VEHICLES[trip.veh].cap ? 'أكتر من ' + D.VEHICLES[trip.veh].cap + ' ركاب؟ منرتبلكم ' + (trip.veh === 'gmc' ? 'جمسين' : 'سيارتين') + '، والسعر عحسابهم.'
       : st === 'busy' ? 'في زحمة على معبر عطريقك، حسب حسابك لوقت أطول.' : 'السعر تقريبي، ومنأكدلك السعر النهائي قبل ما تدفع.';
     note.classList.toggle('warnline', st === 'closed');
     $('#dayTxt').textContent = D.fmtDate(trip.day);
-    $('#chipRoute').textContent = D.routeName(trip.from, trip.to);
-    var sp = D.price(k, 'seat'); $('#chipMeta').textContent = D.hoursText(m.h) + (sp ? '، من ' + sp + ' د.أ' : '');
+    paintLive();
   }
   function paintKinds() {
     var k = key(); $('#kindsRoute').innerHTML = '<i></i>' + D.esc(D.routeName(trip.from, trip.to));
     $('#kindsRoute').style.setProperty('--route', D.tripColor(trip.from, trip.to));
-    $$('[data-price]').forEach(function (b) { var v = D.price(k, b.dataset.price); b.textContent = v == null ? '—' : v; b.closest('.kind').classList.toggle('off', v == null); });
+    $$('[data-price]').forEach(function (b) { var v = D.price(k, b.dataset.price); b.textContent = v == null ? 'ما في' : v + ' د.أ'; b.closest('.pr').classList.toggle('off', v == null); });
     $$('[data-pick]').forEach(function (b) { b.disabled = !D.price(k, b.dataset.pick); });
   }
 
@@ -699,13 +888,13 @@
   $('#dayPick').min = D.todayYMD(0); $('#dayPick').max = D.todayYMD(180);
   $$('input[name="day"]').forEach(function (i) { i.addEventListener('change', setDayFromPlates); });
   $('#dayPick').addEventListener('change', function () { if (this.value && this.value >= D.todayYMD(0)) trip.day = this.value; paintSign(); });
-  $$('input[name="type"]').forEach(function (i) { i.addEventListener('change', function () { trip.type = this.value; paintSign(); }); });
+  $$('input[name="veh"]').forEach(function (i) { i.addEventListener('change', function () { trip.veh = this.value; if (trip.veh === 'bus') trip.whole = false; paintSign(); }); });
+  $$('input[name="mode"]').forEach(function (i) { i.addEventListener('change', function () { trip.whole = this.value === 'whole'; paintSign(); }); });
   $$('[data-pax]').forEach(function (b) { b.addEventListener('click', function () { trip.pax = Math.max(1, Math.min(12, trip.pax + +b.dataset.pax)); paintSign(); }); });
   $('#tripForm').addEventListener('submit', function (e) { e.preventDefault(); openBooking('trip'); });
   $$('[data-pick]').forEach(function (b) {
-    b.addEventListener('click', function () { trip.type = b.dataset.pick; var r = $('input[name="type"][value="' + trip.type + '"]'); if (r) r.checked = true; paintSign(); openBooking('trip'); });
+    b.addEventListener('click', function () { var t = D.TYPES[b.dataset.pick]; trip.veh = t.veh; trip.whole = t.whole; paintSign(); openBooking('trip'); });
   });
-  $('#chip .btn').addEventListener('click', function (e) { e.preventDefault(); $('#tripForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
   /* a tap on the map: a city in another country becomes the destination; a city in the same country becomes the start */
   function pickCity(code) {
@@ -724,7 +913,7 @@
   }
   function paintBoard(roll) {
     var rows = D.destinations(boardFrom).map(function (b, i) {
-      var k = D.routeKey(boardFrom, b), m = D.routeMeta(boardFrom, b), sp = D.price(k, 'seat');
+      var k = D.routeKey(boardFrom, b), m = D.routeMeta(boardFrom, b), sp = seatFrom(k);
       return '<button type="button" class="brow' + (roll ? ' roll' : '') + '" data-bto="' + b + '" style="--i:' + i + '">' +
         '<span class="b-to" style="--i:' + i + '">' + C[b].name + '<small>' + D.COUNTRIES[C[b].country] + '</small></span>' +
         '<span class="b-via" style="--i:' + (i + 1) + '">' + crossChips(boardFrom, b, '') + '</span>' +
@@ -811,29 +1000,39 @@
   /* ---------- the booking sheet ---------- */
   var PANES = { trip: ['who', 'trip', 'check', 'done'], hotel: ['who', 'check', 'done'] };
   function fill(sel, list, val) { sel.innerHTML = list.map(function (x) { return '<option>' + D.esc(x) + '</option>'; }).join(''); if (val) sel.value = val; }
-  function openBooking(kind) {
+  function openBooking(kind, offer) {
     var saved = {}; try { saved = JSON.parse(localStorage.getItem('darb-me') || '{}') || {}; } catch (e) { }
-    draft = { kind: kind, code: D.newCode(), track: D.newToken(), sent: false };
-    if (kind === 'trip') Object.assign(draft, { fromCity: trip.from, toCity: trip.to, route: key(), date: trip.day, type: trip.type, pax: trip.pax });
+    draft = { kind: kind, code: D.newCode(), track: D.newToken(), live: kind === 'trip' ? D.newToken() : '', sent: false, offer: null, pin: '' };
+    if (offer) Object.assign(draft, { fromCity: offer.from, toCity: offer.to, route: D.routeKey(offer.from, offer.to), date: offer.date, type: offer.type, pax: 1, offer: offer });
+    else if (kind === 'trip') Object.assign(draft, { fromCity: trip.from, toCity: trip.to, route: key(), date: trip.day, type: trip.type, pax: trip.pax });
     else Object.assign(draft, { fromCity: '', toCity: hotelCity, route: '', date: $('#hIn').value, type: 'hotel', pax: +$('#hGuests').value, nights: +$('#hNights').value, area: $('#hArea').value, budget: $('#hBudget').value });
-    $('#bookTitle').textContent = kind === 'hotel' ? 'طلب فندق ب' + C[hotelCity].name : 'احجز رحلتك: ' + D.routeName(draft.fromCity, draft.toCity);
+    $('#bookTitle').textContent = kind === 'hotel' ? 'طلب فندق ب' + C[hotelCity].name : (offer ? 'عرض: ' : 'احجز رحلتك: ') + D.routeName(draft.fromCity, draft.toCity);
     if (saved.name && !$('#bName').value) $('#bName').value = saved.name;
     if (saved.phone && !$('#bPhone').value) { $('#bCc').value = saved.cc || ''; $('#bPhone').value = saved.phone; }
     if (saved.nat && !$('input[name="nat"]:checked')) { var r = $('input[name="nat"][value="' + saved.nat + '"]'); if (r) r.checked = true; }
+    /* the family is usually at the other end of the road: start with that country's code */
+    if (kind === 'trip' && !$('#bFamily').value) $('#bFamCc').value = { jo: '962', sy: '963', lb: '961', sa: '966' }[C[draft.toCity].country] || '962';
     $$('[data-trip-only]').forEach(function (el) { el.hidden = kind !== 'trip'; });
     if (kind === 'trip') {
       var m = D.routeMeta(draft.fromCity, draft.toCity);
-      $('#routeBox').innerHTML = '<b>' + D.esc(D.routeName(draft.fromCity, draft.toCity)) + '</b>' + crossChips(draft.fromCity, draft.toCity) + '<span>' + D.esc(D.hoursText(m.h)) + '</span>';
+      $('#routeBox').innerHTML = '<b>' + D.esc(D.routeName(draft.fromCity, draft.toCity)) + '</b>' + crossChips(draft.fromCity, draft.toCity) + '<span>' + D.esc(D.hoursText(m.h)) + '</span>' +
+        '<span class="rb-type">' + D.esc(typeName(draft.type)) + (offer ? '، بيطلع ' + D.esc(D.fmtDate(offer.date, { weekday: 'long', day: 'numeric', month: 'long' })) + ' ' + D.esc(D.fmtClock(offer.time)) + '، ' + D.esc(D.money(offer.price)) + ' ' + D.esc(perText(offer.type)) : '') + '</span>';
+      $('#fWhen').hidden = !!offer;
       var picks = ((D.settings.pickups || {})[draft.fromCity]) || D.DEFAULTS.pickups[draft.fromCity] || [];
       fill($('#bFrom'), picks.concat(['مكان تاني']));
       $('#fFromOther').hidden = picks.length > 0;
       $('#fromLbl').textContent = 'منين بدك تطلع ب' + C[draft.fromCity].name + '؟';
       $('#toLbl').textContent = 'وين بدك تنزل ب' + C[draft.toCity].name + '؟';
       $('#fromHint').textContent = draft.fromCity === 'amm' ? 'سيارات السفريات الدولية بعمّان بتحمّل الركاب عند مركز النقل الدولي. منأكدلك المكان بالضبط.' : 'منأكدلك نقطة الانطلاق بالضبط مع الحجز.';
+      $('#homeLbl').textContent = 'عنوان البيت ب' + C[draft.fromCity].name;
+      $('input[name="pick"][value="' + (wantDoor ? 'door' : 'point') + '"]').checked = true; wantDoor = false;
+      $('#pinBtn').classList.remove('ok'); $('#pinBtnTxt').textContent = 'أنا بالبيت، حط موقعي';
+      pickChanged();
       $('#toList').innerHTML = (PLACES[draft.toCity] || []).map(function (x) { return '<option value="' + D.esc(x) + '">'; }).join('');
       $('#bTo').placeholder = 'مثلاً: ' + (PLACES[draft.toCity] || ['المنطقة'])[0];
       var bags = $('#bBags'); if (!bags.options.length) { for (var i = 0; i <= 8; i++) bags.insertAdjacentHTML('beforeend', '<option value="' + i + '">' + (i === 0 ? 'ولا شنتة' : i === 1 ? 'شنتة وحدة' : i === 2 ? 'شنتتين' : i + ' شنط') + '</option>'); bags.value = '1'; }
-      var px = $('#bPax'); px.innerHTML = ''; for (var j = 1; j <= 12; j++) px.insertAdjacentHTML('beforeend', '<option value="' + j + '">' + j + '</option>'); px.value = String(draft.pax);
+      var maxPax = offer ? (D.TYPES[offer.type].whole ? D.VEHICLES[D.vehOf(offer.type)].cap : Math.min(12, +offer.left || 1)) : 12;
+      var px = $('#bPax'); px.innerHTML = ''; for (var j = 1; j <= maxPax; j++) px.insertAdjacentHTML('beforeend', '<option value="' + j + '">' + j + '</option>'); px.value = String(Math.min(draft.pax, maxPax));
     }
     natChanged();
     go(0);
@@ -882,10 +1081,45 @@
   $$('input[name="nat"], input[name="approval"]').forEach(function (i) { i.addEventListener('change', function () { natChanged(); var f = i.closest('.f'); if (f) f.classList.remove('bad'); }); });
   $('#bFrom').addEventListener('change', function () { $('#fFromOther').hidden = this.value !== 'مكان تاني'; });
 
-  function phoneFull() {
-    var cc = $('#bCc').value, raw = D.digitsLatin($('#bPhone').value).replace(/[^\d+]/g, '');
+  /* ---------- from the door of home to the door you want ---------- */
+  var wantDoor = false;
+  function isDoor() { return draft && draft.kind === 'trip' && (($('input[name="pick"]:checked') || {}).value === 'door'); }
+  function doorFeeText() { var f = D.doorFee(); return f ? 'بزيادة ' + D.money(f) + ' عالحجزة' : 'بدون زيادة عالسعر'; }
+  function pickChanged() {
+    var door = isDoor();
+    $('#pointBox').hidden = door; $('#doorBox').hidden = !door;
+    $('#doorFeeTxt').textContent = 'للباب اللي بدك ياه، ' + doorFeeText();
+    if (draft && draft.kind === 'trip') {
+      $('#toLbl').textContent = door ? 'لأي باب بدك توصل ب' + C[draft.toCity].name + '؟' : 'وين بدك تنزل ب' + C[draft.toCity].name + '؟';
+      $('#bTo').placeholder = door ? 'العنوان: المنطقة، الشارع، البناية' : 'مثلاً: ' + (PLACES[draft.toCity] || ['المنطقة'])[0];
+    }
+  }
+  $$('input[name="pick"]').forEach(function (r) { r.addEventListener('change', pickChanged); });
+  $('#pinBtn').addEventListener('click', function () {
+    var btn = this;
+    if (!navigator.geolocation) { $('#pinTxt').textContent = 'هالتلفون ما بيعطي الموقع. العنوان لحاله بيكفي.'; return; }
+    $('#pinBtnTxt').textContent = 'عم ناخد موقعك…';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      draft.pin = p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5);
+      btn.classList.add('ok'); $('#pinBtnTxt').textContent = 'انحط موقعك';
+      $('#pinTxt').textContent = 'دقته حوالي ' + Math.round(p.coords.accuracy) + ' متر. بيوصل للسائق بس بعد ما يقبل الرحلة.';
+    }, function (e) {
+      $('#pinBtnTxt').textContent = 'أنا بالبيت، حط موقعي';
+      $('#pinTxt').textContent = e.code === 1 ? 'ما سمحت بالموقع. العنوان لحاله بيكفي، والسائق بيتصل فيك إذا لزم.' : 'ما قدرنا ناخد موقعك هلّق. العنوان لحاله بيكفي.';
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
+  $('#doorGo').addEventListener('click', function () { wantDoor = true; openBooking('trip'); });
+  function paintDoor() {
+    $('#doorFeeLine').textContent = doorFeeText();
+    if (draft && draft.kind === 'trip') pickChanged();
+  }
+
+  function familyFull() { return numFull($('#bFamCc').value, $('#bFamily').value); }
+  function phoneFull() { return numFull($('#bCc').value, $('#bPhone').value); }
+  function numFull(cc, typed) {
+    var raw = D.digitsLatin(typed).replace(/[^\d+]/g, '');
     var d = raw.replace(/^\+/, '').replace(/^00/, '');
-    if (!cc) return d.length >= 8 ? '+' + d : '';
+    if (!cc || /^(\+|00)/.test(raw)) return d.length >= 8 && d.length <= 15 ? '+' + d : '';
     if (d.indexOf(cc) === 0 && d.length > cc.length + 6) d = d.slice(cc.length);
     d = d.replace(/^0+/, '');
     return d.length >= 7 && d.length <= 12 ? '+' + cc + ' ' + d : '';
@@ -896,41 +1130,44 @@
     if (name === 'who') {
       ok = mark('#fName', $('#bName').value.trim().length < 2) && ok;
       ok = mark('#fPhone', !phoneFull()) && ok;
+      if (draft.kind === 'trip') ok = mark('#fFamily', $('#bFamily').value.trim() && !familyFull()) && ok;
       if (draft.kind === 'trip') {
         ok = mark('#fNat', !natVal()) && ok;
         if (!$('#fApproval').hidden) ok = mark('#fApproval', !$('input[name="approval"]:checked')) && ok;
       }
     }
     if (name === 'trip') ok = mark('#fTo', $('#bTo').value.trim().length < 2) && ok;
+    if (name === 'trip' && isDoor()) ok = mark('#fHome', $('#bHome').value.trim().length < 3) && ok;
     if (!ok) { var b = $('#bookDlg .f.bad input, #bookDlg .f.bad select'); if (b) b.focus(); }
     return ok;
   }
-  ['#bName', '#bPhone', '#bTo'].forEach(function (s) { $(s).addEventListener('input', function () { var f = this.closest('.f'); if (f) f.classList.remove('bad'); }); });
+  ['#bName', '#bPhone', '#bFamily', '#bTo', '#bHome'].forEach(function (s) { $(s).addEventListener('input', function () { var f = this.closest('.f'); if (f) f.classList.remove('bad'); }); });
 
   /* everything the booking says, read from the form */
   function collect() {
     var isTrip = draft.kind === 'trip';
     var b = {
       code: draft.code, kind: draft.kind, status: 'new', source: 'site',
-      fromCity: draft.fromCity, toCity: draft.toCity, route: draft.route, date: draft.date, type: draft.type,
+      fromCity: draft.fromCity, toCity: draft.toCity, route: draft.route, date: draft.date, type: draft.type, offer: draft.offer ? draft.offer.id : '',
       pax: isTrip ? +$('#bPax').value : draft.pax,
-      when: isTrip ? (($('input[name="when"]:checked') || {}).value || 'any') : '',
+      when: isTrip ? (draft.offer ? 'any' : (($('input[name="when"]:checked') || {}).value || 'any')) : '',
       from: '', to: '', bags: 0, nights: draft.nights || 0, area: draft.area || '', budget: draft.budget || '',
       nat: isTrip ? natVal() : '', natOther: '', approval: '',
       name: $('#bName').value.trim().slice(0, 80), phone: phoneFull(),
       notes: isTrip ? $('#bNotes').value.trim().slice(0, 400) : '',
       pay: isTrip ? (($('input[name="pay"]:checked') || {}).value || 'cliq') : '',
       est: 0, unit: 0, currency: isTrip ? 'JOD' : 'USD',
-      track: draft.track
+      track: draft.track, live: isTrip ? draft.live : '', family: isTrip ? familyFull() : '', door: isDoor(), pin: isDoor() ? draft.pin || '' : ''
     };
     if (isTrip) {
-      var f = $('#bFrom').value; b.from = (f === 'مكان تاني' ? $('#bFromOther').value.trim() || 'مكان تاني' : f).slice(0, 80);
+      var f = $('#bFrom').value; b.from = (b.door ? $('#bHome').value.trim() : f === 'مكان تاني' ? $('#bFromOther').value.trim() || 'مكان تاني' : f).slice(0, 80);
       b.to = $('#bTo').value.trim().slice(0, 80);
       b.bags = +$('#bBags').value;
       if (b.nat === 'other') b.natOther = $('#bNatOther').value.trim().slice(0, 40);
       if (b.nat === 'sy' && entersJordan(b.fromCity, b.toCity)) b.approval = ($('input[name="approval"]:checked') || {}).value || '';
-      b.unit = D.price(b.route, b.type) || 0;
-      b.est = estimate({ from: b.fromCity, to: b.toCity, type: b.type, pax: b.pax }) || 0;
+      b.unit = draft.offer ? +draft.offer.price : (D.price(b.route, b.type) || 0);
+      b.est = D.costOf(b.unit, b.type, b.pax) || 0;
+      if (b.door && b.est) b.est += D.doorFee();
     }
     return b;
   }
@@ -940,10 +1177,15 @@
     if (b.kind === 'trip') {
       r.push(['الرحلة', D.routeName(b.fromCity, b.toCity)]);
       r.push(['عبر', crossNames(b.fromCity, b.toCity)]);
-      r.push(['اليوم', D.fmtDate(b.date) + '، ' + WHEN[b.when]]);
-      r.push(['الطريقة', TYPE[b.type] + (b.type === 'car' ? '' : ' × ' + b.pax)]);
-      if (b.type === 'car') r.push(['الركاب', String(b.pax)]);
-      r.push(['من', b.from]); r.push(['لـ', b.to]);
+      r.push(['اليوم', D.fmtDate(b.date) + '، ' + (draft && draft.offer ? D.fmtClock(draft.offer.time) : WHEN[b.when])]);
+      r.push(['الطريقة', typeName(b.type) + (D.TYPES[b.type] && D.TYPES[b.type].whole ? '' : ' × ' + b.pax)]);
+      if (D.TYPES[b.type] && D.TYPES[b.type].whole) r.push(['الركاب', String(b.pax)]);
+      if (draft && draft.offer) r.push(['العرض', 'عرض لحظة أخيرة بـ' + D.money(draft.offer.price) + ' ' + perText(b.type)]);
+      if (b.door) {
+        r.push(['من', 'باب البيت: ' + b.from]);
+        if (b.pin) r.push(['موقع البيت', 'https://maps.google.com/?q=' + b.pin, 'map']);
+        r.push(['لـ', 'الباب: ' + b.to]);
+      } else { r.push(['من', b.from]); r.push(['لـ', b.to]); }
       r.push(['الشنط', String(b.bags)]);
       r.push(['الجواز', b.nat === 'other' ? (b.natOther || NAT.other) : NAT[b.nat]]);
       if (b.approval) r.push(['الموافقة', APPROVAL[b.approval]]);
@@ -954,15 +1196,20 @@
       r.push(['المنطقة', b.area]); r.push(['الميزانية', BUDGET[b.budget] + ' لليلة']);
     }
     r.push(['الاسم', b.name]); r.push(['الواتساب', b.phone, 'ltr']);
+    if (b.family) r.push(['رقم أهلي', b.family, 'ltr']);
     if (b.notes) r.push(['ملاحظات', b.notes]);
     return r;
   }
   function paintCheck() {
     var b = collect();
-    $('#sumBox').innerHTML = rows(b).map(function (x) { return '<div><span class="k">' + D.esc(x[0]) + '</span><span class="v">' + (x[2] ? '<span class="num">' + D.esc(x[1]) + '</span>' : D.esc(x[1])) + '</span></div>'; }).join('');
+    $('#sumBox').innerHTML = rows(b).map(function (x) {
+      var v = x[2] === 'map' ? '<a href="' + D.esc(x[1]) + '" target="_blank" rel="noopener">انحط عالخريطة</a>' : x[2] ? '<span class="num">' + D.esc(x[1]) + '</span>' : D.esc(x[1]);
+      return '<div><span class="k">' + D.esc(x[0]) + '</span><span class="v">' + v + '</span></div>';
+    }).join('');
     $('#fPay').hidden = b.kind !== 'trip';
     if (b.kind === 'trip') {
-      $('#estBox').innerHTML = b.est ? '<b>' + D.esc(D.money(b.est)) + '</b><span>تقريباً (من ' + b.unit + ' د.أ ' + PER[b.type] + '). السعر النهائي منأكدلك ياه قبل ما تدفع.</span>' : '<span>منبعتلك السعر مع التأكيد.</span>';
+      var doorNote = b.door ? ' من الباب للباب ' + (D.doorFee() ? 'بزيادة ' + D.money(D.doorFee()) + '.' : 'بدون زيادة.') : '';
+      $('#estBox').innerHTML = b.est ? '<b>' + D.esc(D.money(b.est)) + '</b><span>' + (draft.offer ? 'سعر العرض (' + b.unit + ' د.أ ' + perText(b.type) + ').' + doorNote + ' منأكدلك المقعد عالواتساب.' : 'تقريباً (من ' + b.unit + ' د.أ ' + perText(b.type) + ').' + doorNote + ' السعر النهائي منأكدلك ياه قبل ما تدفع.') + '</span>' : '<span>منبعتلك السعر مع التأكيد.</span>';
       $('#sendHint').textContent = 'بس تكبس، بينفتح الواتساب والرسالة جاهزة. ابعتها ومنرجعلك بالتأكيد.';
     } else {
       $('#estBox').innerHTML = '<span>منبعتلك خيارات فنادق مع أسعارها عالواتساب، وبتختار.</span>';
@@ -976,22 +1223,36 @@
     L.push('رقم الحجز: ' + b.code);
     rows(b).forEach(function (x) { L.push(x[0] + ': ' + (x[2] ? '\u200E' + x[1] : x[1])); });
     if (b.kind === 'trip') {
-      if (b.est) L.push('السعر التقريبي: ' + D.money(b.est));
+      if (b.est) L.push((b.offer ? 'سعر العرض: ' : 'السعر التقريبي: ') + D.money(b.est));
       L.push('الدفع: ' + (b.pay === 'cash' ? 'كاش عند الانطلاق' : 'CliQ بعد التأكيد'));
     }
     L.push('');
     L.push('تابع حجزك: ' + D.SITE_URL + 'track.html#' + b.track);
+    if (b.live) L.push('رابط لأهلي يتابعوا الرحلة: ' + D.SITE_URL + 'follow.html#' + b.live);
     return L.join('\n');
   }
 
   /* what the tracking page may show before Darb touches the booking */
   function trackDoc(b, now) {
     return {
-      code: b.code, kind: b.kind, status: 'new', fromCity: b.fromCity, toCity: b.toCity, route: b.route, date: b.date, type: b.type, pax: b.pax, when: b.when,
+      code: b.code, kind: b.kind, status: 'new', fromCity: b.fromCity, toCity: b.toCity, route: b.route, offer: b.offer, date: b.date, type: b.type, pax: b.pax, when: b.when,
       from: b.from, to: b.to, nights: b.nights, area: b.area, budget: b.budget, est: b.est, currency: b.currency, pay: b.pay,
-      price: null, operator: '', depart: '', meet: '', driver: '', paid: false, cliq: '', note: '',
+      price: null, operator: '', depart: '', meet: '', driver: '', paid: false, cliq: '', note: '', live: b.live || '', door: !!b.door,
       createdAt: now, updatedAt: now, by: 'site'
     };
+  }
+  /* refused (the database still has the previous rules): send it again without what those rules do not know */
+  function putOr(coll, id, rec, newer) {
+    D.putDoc(coll, id, rec).catch(function (e) {
+      if (!/http 403/.test(e && e.message)) return;
+      var r = {}; Object.keys(rec).forEach(function (k) { if (newer.indexOf(k) < 0) r[k] = rec[k]; });
+      D.putDoc(coll, id, r).catch(function () { });
+    });
+  }
+  /* the record the family follows: only the trip, no names, no numbers, no prices */
+  function liveDoc(b, now) { return { code: b.code, fromCity: b.fromCity, toCity: b.toCity, date: b.date, when: b.when, status: 'new', createdAt: now, by: 'site' }; }
+  function followText(b) {
+    return 'أنا مسافر مع درب ' + D.routeName(b.fromCity, b.toCity) + ' يوم ' + D.fmtDate(b.date) + '. من هالرابط بتشوفوا وين صرت عالطريق، ومين السائق، وإيمتى بوصل: ' + D.SITE_URL + 'follow.html#' + b.live;
   }
   $('#sendBtn').addEventListener('click', function (e) {
     if (!$('#bAgree').checked) { e.preventDefault(); $('#fAgree').style.color = 'var(--closed)'; $('#bAgree').focus(); D.toast('لازم توافق عالشروط لنكمل'); return; }
@@ -1000,11 +1261,12 @@
     this.href = D.waLink(message(b));
     var rec = Object.assign({}, b, { createdAt: now, updatedAt: now, history: [{ at: now, status: 'new', by: 'site' }] });
     D.beaconDoc('bookings', b.code, rec);
-    D.putDoc('bookings', b.code, rec).catch(function () { });
-    D.putDoc('track', b.track, trackDoc(b, now)).catch(function () { });
+    putOr('bookings', b.code, rec, ['live', 'family', 'door', 'pin']);
+    putOr('track', b.track, trackDoc(b, now), ['live', 'door']);
+    if (b.live) D.putDoc('live', b.live, liveDoc(b, now)).catch(function () { });
     if (!draft.sent) {
       D.alertOwner('درب · ' + (b.kind === 'trip' ? 'حجز جديد ' : 'طلب فندق ') + b.code,
-        b.kind === 'trip' ? D.routeName(b.fromCity, b.toCity) + '، ' + D.fmtDate(b.date) + '، ' + TYPE[b.type] + ' × ' + b.pax : C[b.toCity].name + '، ' + D.fmtDate(b.date) + '، ' + b.nights + ' ليالي');
+        b.kind === 'trip' ? (b.offer ? 'عرض · ' : '') + D.routeName(b.fromCity, b.toCity) + '، ' + D.fmtDate(b.date) + '، ' + typeName(b.type) + ' × ' + b.pax : C[b.toCity].name + '، ' + D.fmtDate(b.date) + '، ' + b.nights + ' ليالي');
     }
     draft.sent = true;
     remember(b, now);
@@ -1012,14 +1274,79 @@
     $('#doneCode').textContent = b.code;
     $('#waAgain').href = this.href;
     $('#trackLink').href = 'track.html#' + b.track;
+    $('#famShare').hidden = !b.live;
+    if (b.live) { $('#famShare').href = 'https://wa.me/' + (D.waNum(b.family) || '') + '?text=' + encodeURIComponent(followText(b)); $('#famShareTxt').textContent = b.family ? 'ابعت رابط المتابعة لأهلك' : 'خلّي أهلك يتابعوا الرحلة'; }
     setTimeout(function () { go(panes().indexOf('done')); }, 300);
   });
+
+  /* ---------- last-minute offers ---------- */
+  function offerCard(o) {
+    var t = D.TYPES[o.type], left = +o.left || 0, seats = +o.seats || left, ms = D.ammanTime(o.date, o.time) - Date.now();
+    var dots = ''; if (!t.whole && seats <= 14) for (var i = 0; i < seats; i++) dots += '<i class="' + (i < left ? '' : 'gone') + '"></i>';
+    var day = o.date === D.todayYMD(0) ? 'اليوم' : o.date === D.todayYMD(1) ? 'بكرا' : D.fmtDate(o.date, { weekday: 'long', day: 'numeric', month: 'long' });
+    return '<article class="offer" data-offer="' + D.esc(o.id) + '">' +
+      '<div class="o-when"><span class="dotlive"></span>بيطلع <b data-until="' + D.ammanTime(o.date, o.time) + '">' + D.esc(D.untilText(ms)) + '</b></div>' +
+      '<h3><i style="background:' + D.tripColor(o.from, o.to) + '"></i>' + D.esc(D.routeName(o.from, o.to)) + '</h3>' +
+      '<div class="o-veh"><svg aria-hidden="true"><use href="#v-' + t.veh + '"/></svg>' + D.esc(t.name) + '، ' + D.esc(day) + ' ' + D.esc(D.fmtClock(o.time)) + '</div>' +
+      '<div class="o-seats">' + dots + '<b>' + (t.whole ? 'سيارة وحدة' : 'باقي ' + left + (left === 1 ? ' مقعد' : ' مقاعد')) + '</b></div>' +
+      '<div class="o-price"><b>' + D.esc(String(o.price)) + '</b><span>د.أ ' + D.esc(t.per) + '</span>' + (+o.was > +o.price ? '<s>' + D.esc(String(o.was)) + '</s>' : '') + '</div>' +
+      (o.note ? '<p class="o-note">' + D.esc(o.note) + '</p>' : '') +
+      '<button class="btn btn-go" type="button" data-take="' + D.esc(o.id) + '">احجز العرض</button></article>';
+  }
+  function paintOffers() {
+    var list = D.offers();
+    $('#offers').hidden = !list.length;
+    $('#offerRow').innerHTML = list.map(offerCard).join('');
+    paintLive();
+  }
+  $('#offerRow').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-take]'); if (!b) return;
+    var o = D.offers().filter(function (x) { return x.id === b.dataset.take; })[0];
+    if (o) openBooking('trip', o); else { D.toast('خلص هالعرض'); paintOffers(); }
+  });
+  setInterval(function () {
+    $$('[data-until]').forEach(function (b) { var ms = +b.dataset.until - Date.now(); if (ms <= 0) paintOffers(); else b.textContent = D.untilText(ms); });
+  }, 30000);
+
+  /* the line under the question: the hour in Amman, the crossings, and offers if there are any */
+  function paintLive() {
+    var el = $('#liveLine'); if (!el) return;
+    var n = D.ammanNow(), states = D.CROSS_ORDER.map(function (id) { return D.cross(id).state; });
+    var bad = D.CROSS_ORDER.filter(function (id, i) { return states[i] !== 'open'; });
+    var cross = !bad.length ? 'المعابر التلاتة مفتوحة' : bad.map(function (id) { return D.CROSSINGS[id].name + ' ' + D.CROSS_TXT[D.cross(id).state]; }).join('، ');
+    var nOff = D.offers().length;
+    el.innerHTML = '<span><span class="dotlive"></span><b>مباشر</b> ' + n.text + ' بعمّان</span><span>' + D.esc(cross) + '</span>' +
+      (nOff ? '<a href="#offers">' + (nOff === 1 ? 'عرض لحظة أخيرة' : nOff + ' عروض لحظة أخيرة') + '</a>' : '');
+  }
+  setInterval(paintLive, 30000);
+
+  /* ---------- the offices on the road with Darb ---------- */
+  var FLEET_TXT = { gmc: 'جمسات', sedan: 'صالون', van: 'فانات', bus: 'باصات' };
+  function signHtml(o, i) {
+    var sub = [o.city || '', (o.fleet || []).map(function (f) { return FLEET_TXT[f]; }).filter(Boolean).join(' و')].filter(Boolean).join('، ');
+    return '<span class="sign s' + (i % 4) + '"><b>' + D.esc(o.name) + '</b>' + (sub ? '<small>' + D.esc(sub) + '</small>' : '') + '</span>';
+  }
+  function paintOffices() {
+    var list = (D.settings.offices || []).filter(function (o) { return o && o.name; });
+    $('#offices').hidden = !list.length;
+    if (!list.length) return;
+    $('#offCount').textContent = list.length;
+    $('#offCountTxt').textContent = list.length === 1 ? 'مكتب' : list.length === 2 ? 'مكتبين' : list.length <= 10 ? 'مكاتب' : 'مكتب';
+    /* two rows that drift past each other, each long enough to loop without a gap; one row when there are few */
+    var rows = list.length >= 6 ? [list.filter(function (x, i) { return i % 2 === 0; }), list.filter(function (x, i) { return i % 2 === 1; })] : [list];
+    $('#offSigns').innerHTML = rows.map(function (row, r) {
+      var one = row.map(function (o, i) { return signHtml(o, i + r); }).join(''), reps = Math.max(2, Math.ceil(12 / row.length)), copy = '';
+      for (var k = 1; k < reps; k++) copy += one;
+      return '<div class="sign-row' + (r ? ' rev' : '') + '" style="--dur:' + Math.max(28, row.length * reps * 4.5) + 's"><div class="sign-track"><div class="sign-set">' + one + copy + '</div><div class="sign-set" aria-hidden="true">' + one + copy + '</div></div></div>';
+    }).join('');
+    $$('#offSigns .sign-set + .sign-set').forEach(function (el) { el.setAttribute('inert', ''); });
+  }
 
   /* ---------- the bookings sent from this phone ---------- */
   function mine() { try { return JSON.parse(localStorage.getItem('darb-mine') || '[]') || []; } catch (e) { return []; } }
   function remember(b, now) {
     var list = mine().filter(function (x) { return x.code !== b.code; });
-    list.unshift({ code: b.code, tk: b.track, kind: b.kind, from: b.fromCity, to: b.toCity, date: b.date, type: b.type, pax: b.pax, at: now });
+    list.unshift({ code: b.code, tk: b.track, lv: b.live || '', kind: b.kind, from: b.fromCity, to: b.toCity, date: b.date, type: b.type, pax: b.pax, at: now });
     try { localStorage.setItem('darb-mine', JSON.stringify(list.slice(0, 20))); } catch (e) { }
     paintMine();
   }
@@ -1027,7 +1354,7 @@
     var list = mine(); $('#mine').hidden = !list.length; $('#mineLink').hidden = !list.length;
     $('#mineList').innerHTML = list.map(function (x) {
       var a = x.from || (x.dir === 'dam-amm' ? 'dam' : 'amm'), b = x.to || (x.dir === 'dam-amm' ? 'amm' : 'dam');
-      var what = x.kind === 'hotel' ? 'فندق ب' + (C[b] ? C[b].name : 'الشام') + '، ' + D.fmtDate(x.date) : D.routeName(a, b) + '، ' + D.fmtDate(x.date) + '، ' + TYPE[x.type];
+      var what = x.kind === 'hotel' ? 'فندق ب' + (C[b] ? C[b].name : 'الشام') + '، ' + D.fmtDate(x.date) : D.routeName(a, b) + '، ' + D.fmtDate(x.date) + '، ' + typeName(x.type);
       return '<a href="track.html#' + D.esc(x.tk) + '"><span class="code">' + D.esc(x.code) + '</span><span class="what">' + D.esc(what) + '</span><span class="go-txt">وين صار؟</span></a>';
     }).join('');
   }
@@ -1039,13 +1366,28 @@
     if (C[a]) { trip.from = a; boardFrom = a; }
     if (C[b]) trip.to = b;
   })();
-  map = D.Map($('#map'), { onPick: pickCity });
+  /* the map sits behind the question and the sign on wide screens: keep the roads clear of them */
+  function heroPad() {
+    if (innerWidth >= 1000) {
+      var col = $('.hero-copy').getBoundingClientRect();
+      return { top: 60, bottom: 70, left: 70, right: Math.max(80, Math.round(innerWidth - col.left + 36)) };
+    }
+    return { top: Math.round($('.hero-copy').getBoundingClientRect().height + 26), bottom: 126, left: 24, right: 24 };
+  }
+  map = D.LiveMap($('#map'), { onPick: pickCity, padding: heroPad, follow: false });
   setRoute(trip.from, trip.to);
   paintTabs(); paintBoard(false);
   paintHotels();
   var saved = {}; try { saved = JSON.parse(localStorage.getItem('darb-me') || '{}') || {}; } catch (e) { }
   if (saved.nat && PAPERS.sy[saved.nat]) { $('#pNat').value = saved.nat; paintPapers(); }
-  D.onSettings(function () { paintSign(); paintKinds(); paintBoard(false); map.select(trip.from, trip.to); });
+  D.onSettings(function () { paintSign(); paintKinds(); paintBoard(false); paintOffers(); paintOffices(); paintDoor(); });
+  (function () {
+    var id = new URLSearchParams(location.search).get('offer'); if (!id) return;
+    var tries = 0, t = setInterval(function () {
+      var o = D.offers().filter(function (x) { return x.id === id; })[0];
+      if (o) { clearInterval(t); openBooking('trip', o); } else if (++tries > 12) clearInterval(t);
+    }, 500);
+  })();
   setDayFromPlates();
   paintMine();
 })();

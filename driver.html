@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صفحة السائق · درب</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#081315">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=3">
+<style>
+  /* a page for the road: dark so it does not blind at night, big buttons for a thumb, one thing to do at a time */
+  body { background: var(--night); color: #fff; }
+  .wrap.narrow { width: min(680px, 100% - 24px); }
+  .dtop { position: sticky; top: 0; z-index: 20; background: rgba(8, 19, 21, .92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .dtop .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+  .dtop .brand { color: #fff; }
+  .dtop .brand-word { font-size: 26px; }
+  .dtop .tag { font-size: 13px; color: #9FB4AE; }
+  .dtop .who { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #C9D6D2; }
+  .dtop .who button { border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; border-radius: 10px; padding: 6px 12px; font-size: 14px; }
+  main { padding: 18px 0 60px; }
+  .state-msg { text-align: center; padding: 56px 0; color: #CFE0DA; display: grid; gap: 14px; justify-items: center; }
+  .state-msg h1 { margin: 0; font: 900 clamp(32px, 8vw, 44px)/1.2 var(--display); color: #fff; }
+  .state-msg p { margin: 0; max-width: 46ch; }
+  /* the way in */
+  .door { position: relative; display: grid; gap: 18px; justify-items: center; text-align: center; padding: 46px 20px 64px; margin-top: 8px; border-radius: 28px; overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 0%, #174248, #0B2023 60%, #050C0D); }
+  .door::after { content: ''; position: absolute; inset: auto 0 22px 0; height: 6px; background: repeating-linear-gradient(-90deg, var(--lane) 0 46px, transparent 46px 92px); animation: drv-lane 1.3s linear infinite; }
+  @keyframes drv-lane { to { background-position: -92px 0; } }
+  .door h1 { margin: 0; font: 900 clamp(38px, 10vw, 56px)/1.05 var(--display); }
+  .door p { margin: 0; color: #B9CCC6; max-width: 40ch; font-size: 17px; }
+  .door .btn { min-height: 60px; padding: 12px 28px; font-size: 18px; border-radius: 16px; }
+  .door .fine { font-size: 14px; color: #8FA6A0; }
+  .door .fine a { color: #fff; }
+  .btn-white { background: #fff; color: var(--ink); box-shadow: 0 6px 0 -2px #B9CCC6; }
+  .btn-white:hover { background: #F2F5F1; }
+  /* who he is */
+  .me { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 16px 18px; border-radius: 20px; background: rgba(255, 255, 255, .05); margin-bottom: 18px; }
+  .me h1 { margin: 0; font: 900 28px/1.2 var(--display); }
+  .me span { color: #B9CCC6; font-size: 14.5px; }
+  .me .lt-plate { grid-row: span 2; }
+  .sec-t { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 12px; font: 800 20px/1.3 var(--display); }
+  .sec-t small { font: 400 14px var(--ui); color: #8FA6A0; }
+  .empty-j { padding: 22px; border-radius: 18px; background: rgba(255, 255, 255, .04); color: #B9CCC6; text-align: center; }
+  /* a trip */
+  .job { display: grid; gap: 14px; padding: 18px; border-radius: 24px; background: var(--ink); margin-bottom: 16px; scroll-margin-top: 80px; border: 2px solid transparent; }
+  .job.focus { border-color: var(--lane); }
+  .job[data-state="pending"] { background: linear-gradient(160deg, #1C4A4F, var(--ink) 60%); }
+  .job-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .job-h .code { font: 800 20px/1 var(--led); color: var(--lane); direction: ltr; }
+  .job-h .when { margin-inline-start: auto; font-size: 14px; color: #CFE0DA; }
+  .chipst { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, .1); }
+  .chipst.new { background: var(--lane); color: var(--ink); }
+  .chipst.ok { background: var(--sign); }
+  .chipst.go { background: var(--open); color: #04210F; }
+  .job h2 { margin: 0; font: 900 clamp(28px, 7vw, 38px)/1.15 var(--display); }
+  .vias { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 14px; color: #CFE0DA; }
+  .vias span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+  .facts { display: grid; border-radius: 16px; overflow: hidden; background: var(--paper); color: var(--ink); }
+  .facts div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 11px 14px; font-size: 16px; }
+  .facts div:nth-child(odd) { background: var(--mist); }
+  .facts .k { color: var(--muted); }
+  .facts .v { font-weight: 600; overflow-wrap: anywhere; }
+  .facts a { color: var(--sign-deep); }
+  .acts { display: grid; gap: 10px; }
+  .acts .btn { width: 100%; min-height: 60px; font-size: 19px; border-radius: 16px; }
+  .acts .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .25); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, .06); }
+  .why { display: grid; gap: 8px; padding: 16px; border-radius: 18px; background: rgba(255, 255, 255, .06); }
+  .why h3 { margin: 0; font: 800 18px/1.3 var(--display); }
+  .why label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); font-size: 16px; }
+  .why input[type="radio"] { width: 20px; height: 20px; accent-color: var(--lane); }
+  .why input[type="text"] { min-height: 46px; border-radius: 12px; border: 0; padding: 8px 12px; font-size: 16px; color: var(--ink); }
+  .contact { display: grid; gap: 10px; padding: 14px; border-radius: 18px; background: rgba(255, 255, 255, .06); }
+  .contact h3 { margin: 0; font: 800 17px/1.3 var(--display); color: #CFE0DA; }
+  .person { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .person b { font-size: 19px; }
+  .person .num { color: #fff; }
+  .person .btns { margin-inline-start: auto; display: flex; gap: 8px; }
+  .person .btns a { min-height: 44px; padding: 8px 14px; border-radius: 12px; font-size: 15px; }
+  /* sharing where he is */
+  .share { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: #06241A; border: 1.5px solid rgba(34, 179, 93, .45); }
+  .share-h { display: flex; align-items: center; gap: 10px; }
+  .share-h h3 { margin: 0; font: 800 20px/1.3 var(--display); }
+  .share-h .ago { margin-inline-start: auto; font-size: 13.5px; color: #9FD8B5; }
+  .share .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .share .stats div { display: grid; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+  .share .stats b { font: 800 28px/1 var(--led); color: var(--lane); }
+  .share .stats span { font-size: 12.5px; color: #9FB4AE; }
+  .share .map { height: 260px; border-radius: 16px; }
+  .share-info, .share-foot { display: grid; gap: 10px; }
+  .share .m-clock { display: none; }
+  .share p { margin: 0; font-size: 14.5px; color: #C6E6D2; }
+  .share p.warn { padding: 10px 12px; border-radius: 12px; background: rgba(244, 162, 11, .16); color: #FFE2B0; }
+  .walive { display: grid; gap: 10px; padding: 16px; border-radius: 20px; background: rgba(31, 168, 85, .12); border: 1.5px solid rgba(31, 168, 85, .4); }
+  .walive h3 { margin: 0; font: 800 18px/1.35 var(--display); }
+  .walive ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; color: #D5EEDD; font-size: 15px; }
+  .walive .btn { min-height: 56px; font-size: 17px; }
+  .done-card { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 22px 16px; border-radius: 18px; background: rgba(255, 255, 255, .06); }
+  .done-card.ok { background: var(--sign); }
+  .done-card h3 { margin: 0; font: 900 24px/1.3 var(--display); }
+  .done-card p { margin: 0; color: #E3EFEA; }
+  .past { display: grid; gap: 8px; }
+  .past a, .past div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .04); color: #CFE0DA; text-decoration: none; font-size: 15px; }
+  .past .code { font: 700 17px/1 var(--led); color: #9FB4AE; direction: ltr; }
+  .past .r { margin-inline-start: auto; font-size: 13px; color: #8FA6A0; }
+  .err-box { padding: 12px 14px; border-radius: 14px; background: rgba(229, 67, 46, .16); color: #FFD9D2; }
+</style>
+</head>
+<body>
+<header class="dtop">
+  <div class="wrap narrow">
+    <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="34" height="34"><span class="brand-word">درب</span></a>
+    <span class="tag">صفحة السائق</span>
+    <div class="who" id="who" hidden><span id="whoName"></span><button type="button" id="outBtn">اطلع</button></div>
+  </div>
+</header>
+
+<main class="wrap narrow">
+  <div class="state-msg" id="loading"><p>لحظة…</p></div>
+
+  <section class="door" id="door" hidden>
+    <img src="assets/mark.svg" alt="" width="72" height="72">
+    <h1>أهلا فيك عالخط</h1>
+    <p>ادخل بحساب Google اللي سجّلناه إلك. بتشوف الرحلات اللي إجتك وبترد عليها، وبتعطي أهل المسافر موقعك وإنت عالطريق.</p>
+    <button class="btn btn-white" type="button" id="inBtn">ادخل بحساب Google</button>
+    <p class="err-box" id="inErr" hidden></p>
+    <p class="fine">لسا ما سجّلناك؟ <a href="partners.html#driver">سجّل كسائق</a>، أو <a data-wa="مرحبا درب، أنا سائق وبدي أشتغل معكم" href="https://wa.me/962798313778" target="_blank" rel="noopener">ابعتلنا إيميلك عالواتساب</a>.</p>
+  </section>
+
+  <section class="state-msg" id="stranger" hidden>
+    <h1>هالإيميل مش مسجّل عنا</h1>
+    <p id="strangerP">فايت بـ<b class="num" id="strangerEmail"></b>، وما في سائق بهالإيميل. إذا سجّلناك بإيميل تاني، اطلع وادخل فيه. وإذا لسا، سجّل أو ابعتلنا إيميلك.</p>
+    <p id="strangerBlocked" hidden>ما قدرنا نفتح رحلاتك هلّق. احكي درب ليتأكدوا من إعدادات الصفحة، وجرّب كمان شوي.</p>
+    <a class="btn btn-wa" id="strangerWa" href="https://wa.me/962798313778" target="_blank" rel="noopener">ابعت إيميلك لدرب</a>
+    <button class="btn btn-ghost" type="button" id="strangerOut">اطلع وجرّب حساب تاني</button>
+  </section>
+
+  <section id="app" hidden>
+    <div class="me" id="meCard"></div>
+    <div id="focusMiss" class="err-box" hidden>الرحلة اللي فتحت رابطها مش مبعوتة لهالحساب. تأكد إنك فايت بالإيميل اللي سجّلناه إلك.</div>
+    <div id="now"></div>
+    <h2 class="sec-t" id="pendT" hidden>بتستناك<small>ردّ عليها</small></h2>
+    <div id="pend"></div>
+    <h2 class="sec-t" id="pastT" hidden>رحلات قبل</h2>
+    <div class="past" id="past"></div>
+    <p class="empty-j" id="none" hidden>ما في رحلات إلك هلّق. لما يجي دورك، بتطلع الرحلة هون وبيوصلك خبر عالواتساب.</p>
+  </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="assets/darb.js?v=3"></script>
+<script src="assets/map.js?v=3"></script>
+<script src="assets/roads.js?v=3"></script>
+<script src="assets/live-map.js?v=3"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DARB, C = D.CITIES, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'موعد بيتفق عليه' };
+  var NAT = { jo: 'أردني', sy: 'سوري', lb: 'لبناني', sa: 'سعودي', other: 'جنسية تانية' };
+  var focusTk = (location.hash || '').slice(1);
+  var fb = D.fbInit(), auth = fb && fb.auth, fs = fb && fb.fs;
+  var user = null, email = '', profile = null, jobs = [], contacts = {}, unsub = [], asking = {}, busy = {}, blocked = false;
+
+  function show(id) { ['#loading', '#door', '#stranger', '#app'].forEach(function (s) { $(s).hidden = s !== id; }); }
+  if (!auth || !fs) { show('#loading'); $('#loading').innerHTML = '<p>ما قدرنا نحمّل الصفحة. تأكد من النت وحدّثها.</p>'; return; }
+
+  /* ---------- signing in: Google, the account Darb registered ---------- */
+  try { auth.getRedirectResult().catch(function () { }); } catch (e) { }
+  $('#inBtn').addEventListener('click', function () {
+    $('#inErr').hidden = true;
+    D.googleSignIn(auth).catch(function (e) {
+      $('#inErr').hidden = false;
+      $('#inErr').textContent = e && e.code === 'auth/unauthorized-domain' ? 'الدخول مش مفعّل على هالعنوان. احكينا.' : e && e.code === 'auth/network-request-failed' ? 'ما في نت. تأكد من الاتصال وجرّب كمان مرة.' : 'ما زبط الدخول. جرّب كمان مرة.';
+    });
+  });
+  function out() { stopSharing(true); auth.signOut(); }
+  $('#outBtn').addEventListener('click', out);
+  $('#strangerOut').addEventListener('click', out);
+
+  auth.onAuthStateChanged(function (u) {
+    unsub.forEach(function (f) { try { f(); } catch (e) { } }); unsub = [];
+    user = u; email = u ? D.lower(u.email) : ''; profile = null; jobs = []; contacts = {}; blocked = false;
+    $('#who').hidden = !u;
+    if (!u) { D.me(null); show('#door'); return; }
+    $('#whoName').textContent = u.displayName || email;
+    show('#loading');
+    var gotJobs = false, gotMe = false;
+    function ready() { if (gotJobs && gotMe) paint(); }
+    unsub.push(fs.collection('drivers').where('email', '==', email).limit(1).onSnapshot(function (s) {
+      profile = s.docs.length ? Object.assign({ id: s.docs[0].id }, s.docs[0].data()) : null; gotMe = true;
+      if (profile) D.me({ name: profile.name || u.displayName || '', role: 'driver' });
+      ready();
+    }, function (e) { gotMe = true; blocked = blocked || (e && e.code === 'permission-denied'); ready(); }));
+    unsub.push(fs.collection('jobs').where('driverEmail', '==', email).limit(300).onSnapshot(function (s) {
+      jobs = s.docs.map(function (d) { var x = d.data() || {}; x.tk = x.tk || d.id; return x; }); gotJobs = true;
+      jobs.forEach(function (j) { if (j.response === 'accepted' && !contacts[j.tk]) loadContact(j); });
+      ready(); resume();
+    }, function (e) { gotJobs = true; blocked = blocked || (e && e.code === 'permission-denied'); ready(); }));
+  });
+
+  /* the traveller's name and numbers arrive once he has taken the trip */
+  function loadContact(j) {
+    contacts[j.tk] = { loading: true };
+    fs.doc('jobs/' + j.tk + '/private/contact').get().then(function (d) { contacts[j.tk] = d.exists ? d.data() : {}; paint(); })
+      .catch(function () { contacts[j.tk] = {}; paint(); if (!j.retried) { j.retried = true; setTimeout(function () { delete contacts[j.tk]; loadContact(j); }, 15000); } });
+  }
+
+  /* ---------- what is on his plate ---------- */
+  function today() { return D.todayYMD(0); }
+  function stateOf(j) { return j.response === 'pending' ? 'pending' : j.response === 'declined' ? 'declined' : j.trip === 'arrived' ? 'arrived' : j.trip === 'moving' ? 'moving' : 'accepted'; }
+  function typeName(t) { return D.TYPES[t] ? D.TYPES[t].name : ''; }
+  function vehName(v) { return (D.VEHICLES[v] || {}).name || ''; }
+  function routeOf(j) { return C[j.fromCity] && C[j.toCity] ? D.routeName(j.fromCity, j.toCity) : ''; }
+  function row(k, v, html) { return v ? '<div><span class="k">' + D.esc(k) + '</span><span class="v">' + (html ? v : D.esc(v)) + '</span></div>' : ''; }
+  function dayText(ymd) { return ymd === today() ? 'اليوم' : ymd === D.todayYMD(1) ? 'بكرا' : D.fmtDate(ymd, { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function byDate(a, b) { return String(a.date || '').localeCompare(String(b.date || '')) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')); }
+
+  function paint() {
+    if (!user) return;
+    if (!profile && !jobs.length) {
+      show('#stranger'); $('#strangerEmail').textContent = email;
+      $('#stranger h1').textContent = blocked ? 'صفحة السائقين لسا عم تتجهّز' : 'هالإيميل مش مسجّل عنا';
+      $('#strangerP').hidden = blocked; $('#strangerBlocked').hidden = !blocked;
+      $('#strangerWa').href = D.waLink(blocked ? 'مرحبا درب، صفحة السائق ما فتحت معي. إيميلي: ' + email : 'مرحبا درب، أنا سائق وبدي أشتغل معكم. إيميلي: ' + email);
+      return;
+    }
+    show('#app');
+    var p = profile || {};
+    $('#meCard').innerHTML = '<div><h1>' + D.esc(p.name || user.displayName || '') + '</h1><span>' + D.esc([vehName(p.veh), p.office || (profile ? 'سائق عمومي' : '')].filter(Boolean).join(' · ')) + (p.trips ? ' · ' + p.trips + ' رحلات مع درب' : '') + '</span></div>' +
+      (p.plate ? '<span class="lt-plate"><small>رقم السيارة</small><b>' + D.esc(p.plate) + '</b></span>' : '') +
+      (p.on === false ? '<span style="grid-column:1/-1;color:#FFC24D">إنت موقّف هلّق، ما رح يجيك دور لحد ما ترجع. احكينا إذا رجعت.</span>' : '');
+    var live = jobs.filter(function (j) { var s = stateOf(j); return (s === 'accepted' || s === 'moving') && (j.date >= D.todayYMD(-2) || s === 'moving'); }).sort(byDate);
+    var pend = jobs.filter(function (j) { return stateOf(j) === 'pending' && j.date >= D.todayYMD(-1); }).sort(byDate);
+    var past = jobs.filter(function (j) { return live.indexOf(j) < 0 && pend.indexOf(j) < 0; }).sort(function (a, b) { return byDate(b, a); }).slice(0, 20);
+    $('#now').innerHTML = live.map(cardNow).join('');
+    $('#pendT').hidden = !pend.length; $('#pend').innerHTML = pend.map(cardPending).join('');
+    $('#pastT').hidden = !past.length;
+    $('#past').innerHTML = past.map(function (j) {
+      var s = stateOf(j), r = s === 'arrived' ? 'وصلت' : s === 'declined' ? 'اعتذرت' + (j.reason ? ': ' + j.reason : '') : s === 'pending' ? 'ما رديت' : 'خلص وقتها';
+      return '<div><span class="code">' + D.esc(j.code) + '</span><span>' + D.esc(routeOf(j)) + '، ' + D.esc(D.fmtDate(j.date, { day: 'numeric', month: 'long' })) + '</span><span class="r">' + D.esc(r) + '</span></div>';
+    }).join('');
+    $('#none').hidden = !!(live.length || pend.length);
+    if (focusTk) {
+      var el = document.getElementById('job-' + focusTk);
+      $('#focusMiss').hidden = !!el || !!jobs.filter(function (j) { return j.tk === focusTk; }).length;
+      if (el) { el.classList.add('focus'); if (!paint.scrolled) { paint.scrolled = true; el.scrollIntoView({ block: 'start' }); } }
+    }
+    paintShare();
+  }
+  function head(j, chip) {
+    var a = j.fromCity, b = j.toCity, ok = C[a] && C[b], m = ok ? D.routeMeta(a, b) : null;
+    return '<div class="job-h"><span class="code">' + D.esc(j.code) + '</span>' + chip + (j.door ? '<span class="chipst">من الباب للباب</span>' : '') + '<span class="when">' + D.esc(dayText(j.date)) + '، ' + D.esc(j.depart || WHEN[j.when] || '') + '</span></div>' +
+      '<h2>' + D.esc(routeOf(j)) + '</h2>' +
+      (ok ? '<div class="vias">' + D.crossingsFor(a, b).map(function (id) { return '<span><i class="light ' + D.cross(id).state + '"></i>' + D.esc(D.CROSSINGS[id].name) + ' ' + D.esc(D.CROSS_TXT[D.cross(id).state]) + '</span>'; }).join('') + '<span>' + D.esc(D.hoursText(m.h)) + '، ' + m.km + ' كم</span></div>' : '');
+  }
+  function facts(j) {
+    var whole = D.TYPES[j.type] && D.TYPES[j.type].whole;
+    return '<div class="facts">' + row('الطريقة', typeName(j.type) + (whole ? '، ' + j.pax + ' ركاب' : ' × ' + j.pax)) + row('الشنط', String(j.bags || 0)) +
+      row(j.door ? 'من باب البيت' : 'من', j.from) + row(j.door ? 'لباب' : 'لـ', j.to) + row('الجواز', NAT[j.nat] || '') + row('ملاحظات', j.notes) + '</div>';
+  }
+  function cardPending(j) {
+    var w = asking[j.tk];
+    return '<article class="job" id="job-' + D.esc(j.tk) + '" data-tk="' + D.esc(j.tk) + '" data-state="pending">' + head(j, '<span class="chipst new">بتستنى ردّك</span>') + facts(j) +
+      (w ? '<div class="why"><h3>ليش بتعتذر؟</h3>' + ['مشغول بهالوقت', 'السيارة مش جاهزة', 'ما بشتغل عهالخط'].map(function (r, i) { return '<label><input type="radio" name="why-' + j.tk + '" value="' + r + '"' + (i === 0 ? ' checked' : '') + '>' + r + '</label>'; }).join('') +
+        '<label><input type="radio" name="why-' + j.tk + '" value="other">سبب تاني</label><input type="text" maxlength="100" placeholder="اكتب السبب" data-why-other hidden>' +
+        '<div class="acts two"><button class="btn btn-sign" type="button" data-act="no-sure">أكّد الاعتذار</button><button class="btn btn-ghost" type="button" data-act="no-back">رجوع</button></div></div>'
+        : '<div class="acts"><button class="btn btn-go" type="button" data-act="yes"' + (busy[j.tk] ? ' disabled' : '') + '>بقبل الرحلة</button><button class="btn btn-ghost" type="button" data-act="no">بعتذر</button></div>') +
+      '</article>';
+  }
+  function cardNow(j) {
+    var s = stateOf(j), c = contacts[j.tk] || {}, cust = D.waNum(c.phone), fam = D.waNum(c.family);
+    var person = function (label, name, num, waText) {
+      return num ? '<div class="person"><span>' + label + '</span>' + (name ? '<b>' + D.esc(name) + '</b>' : '') + '<span class="num">+' + D.esc(num) + '</span><span class="btns">' +
+        '<a class="btn btn-ghost" href="tel:+' + num + '">اتصل</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + num + '?text=' + encodeURIComponent(waText) + '">واتساب</a></span></div>' : '';
+    };
+    var me = (profile && profile.name) || j.driverName || '', link = D.SITE_URL + 'follow.html#' + (j.live || '');
+    var hiCust = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق درب لرحلتك ' + routeOf(j) + ' ' + dayText(j.date) + (j.depart ? '، الانطلاق ' + j.depart : '') + '. هاد رقمي، احكيني إذا بدك شي.';
+    var hiFam = 'مرحبا، أنا ' + me + ' سائق درب، جايب ' + (c.name || 'المسافر') + ' ' + routeOf(j) + '. هلّق ببعتلكم موقعي المباشر هون عالواتساب' + (j.live ? '، ومن هالرابط كمان بتشوفوا وين صرنا وإيمتى منوصل: ' + link : '.');
+    var h = '<article class="job" id="job-' + D.esc(j.tk) + '" data-tk="' + D.esc(j.tk) + '" data-state="' + s + '">' +
+      head(j, s === 'moving' ? '<span class="chipst go">عالطريق</span>' : '<span class="chipst ok">رحلتك</span>') + facts(j) +
+      '<div class="contact"><h3>المسافر</h3>' + (c.loading ? '<span>عم نجيب الاسم والرقم…</span>' : (person('', c.name, cust, hiCust) || '<span>ما وصلنا رقمه، احكي درب.</span>')) +
+      (c.pin ? '<a class="btn btn-go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.pin) + '" style="min-height:52px">دلّني عالبيت</a>' : '') + '</div>';
+    /* WhatsApp live location to the family, from his own phone: the steps, then the chat opens ready */
+    var famLabel = fam ? 'أهل المسافر' : '';
+    h += '<div class="walive"><h3>' + (fam ? 'ابعت موقعك المباشر لأهل المسافر' : 'ما في رقم لأهله. ابعت موقعك المباشر للمسافر نفسه ليبعته لأهله') + '</h3>' +
+      '<ol><li>اكبس الزر، بينفتح الواتساب والرسالة جاهزة. ابعتها.</li><li>بنفس المحادثة: كبسة المشبك 📎 (بالآيفون +) ثم «الموقع».</li><li>اختار «مشاركة الموقع المباشر»، وخلّيها 8 ساعات، وابعت.</li></ol>' +
+      ((fam || cust) ? '<a class="btn btn-wa" target="_blank" rel="noopener" data-act="wa-live" href="https://wa.me/' + (fam || cust) + '?text=' + encodeURIComponent(fam ? hiFam : hiCust + (j.live ? ' ومن هالرابط بيتابعوا أهلك الرحلة: ' + link : '')) + '">' + (fam ? 'افتح واتساب ' + famLabel : 'افتح واتساب المسافر') + '</a>' : '') + '</div>';
+    if (s === 'moving') h += '<div class="share" data-share="' + D.esc(j.tk) + '"><div class="share-info"></div><div class="map" data-map></div><div class="share-foot"></div></div>';
+    else h += '<div class="acts"><button class="btn btn-go" type="button" data-act="go">انطلقنا</button><p style="margin:0;color:#9FB4AE;font-size:14px;text-align:center">بتكبسها لما تتحرك. صفحة الأهل بتبلّش تورجيهم وين صرت.</p></div>';
+    if (s === 'moving') h += '<div class="acts"><button class="btn btn-sign" type="button" data-act="arrive">' + (asking['arr' + j.tk] ? 'متأكد؟ اكبس كمان مرة' : 'وصلنا') + '</button></div>';
+    return h + '</article>';
+  }
+
+  /* ---------- answering ---------- */
+  function jobOf(el) { var c = el.closest('[data-tk]'); return c ? jobs.filter(function (j) { return j.tk === c.dataset.tk; })[0] : null; }
+  function ping(j, verb, extra) {
+    D.alertOwner('درب · ' + (j.driverName || 'السائق') + ' ' + verb + ' ' + j.code, routeOf(j) + '، ' + D.fmtDate(j.date) + (extra ? '، ' + extra : ''));
+  }
+  function answer(j, resp, reason) {
+    busy[j.tk] = true; paint();
+    var now = new Date().toISOString();
+    fs.doc('jobs/' + j.tk).update({ response: resp, respondedAt: now, reason: reason || '' }).then(function () {
+      ping(j, resp === 'accepted' ? 'قبل' : 'اعتذر عن', reason || (resp === 'declined' ? 'الدور للي بعدو' : ''));
+      if (resp === 'accepted' && j.live) fs.doc('live/' + j.live).update({ ok: true, state: 'waiting' }).catch(function () { });
+      D.toast(resp === 'accepted' ? 'الرحلة إلك. بيوصلك اسم المسافر ورقمه هون.' : 'سجّلنا اعتذارك، والرحلة راحت للي بعدك بالدور.', 5000);
+    }).catch(function () { D.toast('ما وصل ردّك. تأكد من النت وجرّب كمان مرة.', 5000); })
+      .then(function () { delete busy[j.tk]; delete asking[j.tk]; paint(); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var j = jobOf(b); if (!j) return;
+    var act = b.dataset.act;
+    if (act === 'yes') answer(j, 'accepted');
+    if (act === 'no') { asking[j.tk] = true; paint(); }
+    if (act === 'no-back') { delete asking[j.tk]; paint(); }
+    if (act === 'no-sure') {
+      var card = b.closest('.job'), r = $('input[type="radio"]:checked', card), v = r ? r.value : '';
+      if (v === 'other') v = ($('[data-why-other]', card).value || '').trim() || 'سبب تاني';
+      answer(j, 'declined', v.slice(0, 120));
+    }
+    if (act === 'go') startSharing(j, stateOf(j) !== 'moving');
+    if (act === 'arrive') {
+      if (!asking['arr' + j.tk]) { asking['arr' + j.tk] = true; paint(); setTimeout(function () { delete asking['arr' + j.tk]; paint(); }, 6000); return; }
+      delete asking['arr' + j.tk]; arrive(j);
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var r = e.target; if (r.type !== 'radio' || !/^why-/.test(r.name)) return;
+    var o = $('[data-why-other]', r.closest('.job')); if (o) o.hidden = r.value !== 'other';
+  });
+
+  /* ---------- on the road: his phone's position, every few seconds, to the family's page ---------- */
+  var sharing = null, watchId = null, wake = null, lastPos = null, sentPos = null, sentAt = 0, sendFail = 0, gpsErr = '', map = null, mapTk = '';
+  function km(a, b) { var R = Math.PI / 180, x = (b.lng - a.lng) * R * Math.cos((a.lat + b.lat) * R / 2), y = (b.lat - a.lat) * R; return Math.sqrt(x * x + y * y) * 6371; }
+  function keepAwake() {
+    if (!('wakeLock' in navigator) || wake) return;
+    navigator.wakeLock.request('screen').then(function (w) { wake = w; w.addEventListener('release', function () { wake = null; paintShare(); }); paintShare(); }).catch(function () { });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && sharing) { keepAwake(); if (lastPos) push(true); } });
+  function startSharing(j, fresh) {
+    if (!navigator.geolocation) { D.toast('هالمتصفح ما بيعطي الموقع. جرّب Chrome أو Safari.', 6000); return; }
+    sharing = j; gpsErr = '';
+    try { localStorage.setItem('darb-sharing', j.tk); } catch (e) { }
+    if (fresh) {
+      var now = new Date().toISOString();
+      fs.doc('jobs/' + j.tk).update({ trip: 'moving', tripAt: now }).catch(function () { });
+      if (j.live) fs.doc('live/' + j.live).update({ ok: true, state: 'moving' }).catch(function () { });
+      ping(j, 'انطلق برحلة', '');
+    }
+    if (watchId == null) watchId = navigator.geolocation.watchPosition(onPos, onErr, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+    keepAwake(); paint();
+  }
+  function stopSharing(quiet) {
+    if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    if (wake) { try { wake.release(); } catch (e) { } wake = null; }
+    sharing = null; lastPos = null; sentPos = null; sentAt = 0;
+    try { localStorage.removeItem('darb-sharing'); } catch (e) { }
+    if (!quiet) paint();
+  }
+  /* after a reload, or coming back to the page: carry on with the trip that was moving */
+  function resume() {
+    if (sharing || watchId != null) return;
+    var tk = ''; try { tk = localStorage.getItem('darb-sharing') || ''; } catch (e) { }
+    var j = jobs.filter(function (x) { return stateOf(x) === 'moving' && (x.tk === tk || !tk); })[0];
+    if (j) startSharing(j, false);
+  }
+  function onPos(p) {
+    var c = p.coords;
+    lastPos = { lat: c.latitude, lng: c.longitude, heading: c.heading != null && !isNaN(c.heading) && c.speed > 1 ? Math.round(c.heading) % 360 : null,
+      speed: c.speed != null && !isNaN(c.speed) ? Math.min(120, Math.max(0, +c.speed.toFixed(1))) : null, acc: c.accuracy != null ? Math.min(100000, Math.round(c.accuracy)) : null };
+    gpsErr = ''; push(false); paintShare();
+  }
+  function onErr(e) {
+    gpsErr = e.code === 1 ? 'رفضت تعطي الموقع. من إعدادات المتصفح اسمح لهالصفحة بالموقع، وارجع اكبس «انطلقنا».' : e.code === 2 ? 'التلفون مش لاقي الموقع هلّق. شغّل الـGPS.' : 'الموقع عم يتأخر. خلّي الصفحة مفتوحة.';
+    if (e.code === 1 && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    paintShare();
+  }
+  /* every 20 seconds while moving, every 90 while standing (the border queue): enough for the family, light on the phone */
+  function push(force) {
+    if (!sharing || !lastPos || !sharing.live) return;
+    var now = Date.now(), moved = sentPos ? km(sentPos, lastPos) : 1e9;
+    if (!force && !(now - sentAt >= 90000 || (now - sentAt >= 20000 && moved >= 0.04))) return;
+    sentAt = now; var pos = lastPos;
+    fs.doc('live/' + sharing.live).update({ ok: true, state: 'moving', lat: pos.lat, lng: pos.lng, heading: pos.heading, speed: pos.speed, acc: pos.acc, at: now })
+      .then(function () { sentPos = pos; sendFail = 0; paintShare(); })
+      .catch(function () { sendFail++; sentAt = now - 75000; paintShare(); });
+  }
+  function arrive(j) {
+    var now = new Date(), pos = lastPos, up = { ok: true, state: 'arrived', at: now.getTime() };
+    if (pos) Object.assign(up, { lat: pos.lat, lng: pos.lng, heading: pos.heading, speed: 0, acc: pos.acc });
+    Promise.all([fs.doc('jobs/' + j.tk).update({ trip: 'arrived', tripAt: now.toISOString() }), j.live ? fs.doc('live/' + j.live).update(up) : null]).then(function () {
+      ping(j, 'وصّل', ''); D.toast('الحمدلله عالسلامة. يعطيك العافية.', 5000);
+    }).catch(function () { D.toast('ما انحفظ. جرّب كمان مرة.'); });
+    stopSharing(false);
+  }
+  setInterval(function () { if (sharing) { push(false); paintShare(); } }, 15000);
+
+  /* the sharing box: its words change with every position; its map is made once and moved, never rebuilt */
+  function paintShare() {
+    $$('[data-share]').forEach(function (box) {
+      var j = jobs.filter(function (x) { return x.tk === box.dataset.share; })[0]; if (!j) return;
+      var on = !!(sharing && sharing.tk === j.tk && watchId != null), pr = lastPos && on && D.routeProgress ? D.routeProgress(j.fromCity, j.toCity, lastPos.lng, lastPos.lat) : null;
+      var head = !on ? '<span class="lt-dot stale"></span><h3>الإرسال واقف</h3>' : sentPos ? '<span class="lt-dot go"></span><h3>عم نبعت موقعك</h3><span class="ago">آخر إرسال ' + D.esc(D.agoText(sentAt)) + '</span>' : '<span class="lt-dot ready"></span><h3>عم نلقط موقعك…</h3>';
+      var info = '<div class="share-h">' + head + '</div>';
+      if (pr) info += '<div class="stats"><div><b class="num">' + Math.round(pr.left) + '</b><span>كم باقيين</span></div><div><b class="num">' + (lastPos.speed != null ? Math.round(lastPos.speed * 3.6) : '–') + '</b><span>كم/ساعة</span></div><div><b class="num">' + (lastPos.acc != null ? lastPos.acc : '–') + '</b><span>دقة الموقع (م)</span></div></div>';
+      var foot = '';
+      if (!on) foot += '<button class="btn btn-go" type="button" data-act="go" style="width:100%;min-height:56px">كمّل إرسال الموقع</button>';
+      if (gpsErr) foot += '<p class="warn">' + D.esc(gpsErr) + '</p>';
+      if (sendFail > 1) foot += '<p class="warn">ما عم يوصل الموقع، التغطية ضعيفة. عم نجرّب لحالنا، ما تسكّر الصفحة.</p>';
+      foot += '<p>' + (wake ? 'الشاشة رح تضل شغّالة طول الرحلة. ' : 'خلّي الشاشة شغّالة. ') + 'إذا سكّرت الصفحة أو قفلت التلفون، بيوقف الإرسال هون، بس الأهل بيضلوا يشوفوك عالواتساب إذا بعتلهم موقعك المباشر.</p>';
+      $('.share-info', box).innerHTML = info; $('.share-foot', box).innerHTML = foot;
+      var slot = $('[data-map]', box);
+      if (map && mapTk === j.tk && map.__root) { if (slot !== map.__root) { slot.replaceWith(map.__root); if (map.map) map.map.resize(); } }
+      else if (C[j.fromCity] && C[j.toCity]) { mapTk = j.tk; map = D.LiveMap(slot, { traffic: 0, only: [j.fromCity, j.toCity], legend: false, interactive: false, padding: 24 }); map.__root = slot; map.select(j.fromCity, j.toCity); }
+      if (map && lastPos && on) map.setDriver({ lat: lastPos.lat, lng: lastPos.lng, heading: lastPos.heading, name: 'إنت', veh: (profile && profile.veh) || j.veh, state: 'moving' });
+    });
+  }
+  D.onSettings(function () { if (user && (profile || jobs.length)) paint(); });
+})();
+</script>
+</body>
+</html>

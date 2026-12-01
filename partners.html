@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سجّل مكتبك مع درب · حجوزات جاهزة على خطوطك</title>
+<title>اشتغل مع درب · مكتب أو سائق عمومي · حجوزات جاهزة على خطوطك</title>
 <meta name="description" content="عندك مكتب سفريات أو جمسات أو باصات بين الأردن وسوريا ولبنان والسعودية؟ سجّل مع درب واستلم حجوزات جاهزة بتفاصيلها. العمولة بس عالحجز اللي بيكمل.">
 <meta name="theme-color" content="#0D2B2E">
-<meta property="og:title" content="سجّل مكتبك مع درب">
+<meta property="og:title" content="اشتغل مع درب، مكتب أو سائق عمومي">
 <meta property="og:image" content="https://qutaibaob01.github.io/darb/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=2">
+<link rel="stylesheet" href="assets/darb.css?v=3">
 <style>
   main { padding: 44px 0 60px; background: linear-gradient(to bottom, var(--mist), var(--paper) 480px); }
   .p { display: grid; grid-template-columns: 1fr minmax(340px, 470px); gap: 44px; align-items: start; }
@@ -32,6 +32,9 @@
   .sent .badge svg { width: 32px; height: 32px; }
   .phone-row { display: grid; grid-template-columns: 136px 1fr; gap: 8px; }
   .phone-row input { direction: ltr; text-align: right; }
+  .pseg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: 16px; background: var(--mist); border: 1.5px solid var(--line-soft); }
+  .pseg button { border: 0; background: transparent; color: var(--text-2); min-height: 48px; padding: 8px 12px; border-radius: 12px; font: 800 16.5px/1.2 var(--display); }
+  .pseg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 </style>
 </head>
 <body>
@@ -39,7 +42,7 @@
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">درب</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
-    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="./#routes">الخطوط والمعابر</a><a href="guide.html">دليل المعابر</a><a href="./#hotels">فنادق</a><a href="partners.html" aria-current="page">للمكاتب</a></nav>
+    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="./#routes">الخطوط والمعابر</a><a href="guide.html">دليل المعابر</a><a href="./#hotels">فنادق</a><a href="partners.html" aria-current="page">اشتغل معنا</a></nav>
     <a class="wa-btn" data-wa="مرحبا درب، عندي مكتب سفريات وبدي أسجّل" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
   </div>
@@ -57,7 +60,7 @@
   <div class="p">
     <div>
       <h1>استلم حجوزات جاهزة على خطوطك</h1>
-      <p class="lead">درب بيجمع المسافرين بين الأردن وسوريا ولبنان والسعودية ببقعة وحدة. إنت بتضل تشتغل متل ما بتشتغل بسياراتك وسوّاقينك، ونحنا منجيبلك الركاب بكل تفاصيلهم.</p>
+      <p class="lead">درب بيجمع المسافرين بين الأردن وسوريا ولبنان والسعودية ببقعة وحدة. مكتب عندك سيارات وسوّاقين، أو سائق عمومي لحالك بجمسك أو سيارتك أو باصك: بتضل تشتغل متل ما بتشتغل، ونحنا منجيبلك الركاب بكل تفاصيلهم، وبيجيك دورك بالترتيب.</p>
       <ul class="gets">
         <li><span class="ico"><svg><use href="assets/icons.svg#i-user"/></svg></span><div><b>الحجز بيوصلك كامل</b><span>عدد الركاب وجوازاتهم وشنطهم واليوم والوقت ونقطة الانطلاق، قبل ما تحكي مع حدا.</span></div></li>
         <li><span class="ico"><svg><use href="assets/icons.svg#i-shield"/></svg></span><div><b>منسأل عن الأوراق قبل</b><span>إذا الراكب بدو موافقة لدخول الأردن أو فيزا للسعودية أو شروط لبنان، منعرف قبل ما يوصلك.</span></div></li>
@@ -66,9 +69,13 @@
       </ul>
     </div>
 
-    <form class="card" id="pForm" novalidate aria-label="سجّل مكتبك">
+    <form class="card" id="pForm" novalidate aria-label="سجّل معنا">
       <div data-pane="form" style="display:grid;gap:14px">
-        <h2>سجّل مكتبك</h2>
+        <h2 id="pTitle">سجّل معنا</h2>
+        <div class="pseg" role="group" aria-label="مين إنت؟" id="pKind">
+          <button type="button" data-kind="office" aria-pressed="true">عندي مكتب</button>
+          <button type="button" data-kind="driver" aria-pressed="false">سائق عمومي لحالي</button>
+        </div>
         <label class="f" id="fOffice"><span>اسم المكتب أو الشركة</span><input id="pOffice" maxlength="80" autocomplete="organization"><span class="err">اكتب اسم المكتب</span></label>
         <label class="f" id="fPerson"><span>اسمك</span><input id="pPerson" maxlength="80" autocomplete="name"><span class="err">اكتب اسمك</span></label>
         <div class="f" id="fPhone"><span>رقم الواتساب</span>
@@ -79,10 +86,11 @@
           <span class="err">اكتب رقم واتساب صحيح</span>
         </div>
         <div class="grid2">
-          <label class="f"><span>وين مكتبك؟</span><select id="pCity"><option>عمّان</option><option>الزرقاء</option><option>إربد</option><option>المفرق</option><option>الرمثا</option><option>الشام</option><option>درعا</option><option>بيروت</option><option>شتورة</option><option>القريات</option><option>مدينة تانية</option></select></label>
-          <label class="f"><span>كم سيارة أو باص تقريباً؟</span><input id="pCount" type="number" inputmode="numeric" min="1" max="500" placeholder="مثلاً 5"></label>
+          <label class="f"><span id="pCityLbl">وين مكتبك؟</span><select id="pCity"><option>عمّان</option><option>الزرقاء</option><option>إربد</option><option>المفرق</option><option>الرمثا</option><option>الشام</option><option>درعا</option><option>بيروت</option><option>شتورة</option><option>القريات</option><option>مدينة تانية</option></select></label>
+          <label class="f" id="fCount"><span>كم سيارة أو باص تقريباً؟</span><input id="pCount" type="number" inputmode="numeric" min="1" max="500" placeholder="مثلاً 5"></label>
         </div>
-        <div class="f"><span>شو عندك؟</span>
+        <label class="f" id="fEmail" hidden><span>إيميل Google تبعك <small style="color:var(--muted)">(فيه بتفوت على صفحة السائق)</small></span><input id="pEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@gmail.com" style="direction:ltr;text-align:right"><span class="err">الإيميل مش مكتوب صح</span></label>
+        <div class="f"><span id="pFleetLbl">شو عندك؟</span>
           <div class="choice" id="pFleet">
             <label><input type="checkbox" value="gmc" checked><span>جمسات</span></label>
             <label><input type="checkbox" value="sedan"><span>سيارات صالون</span></label>
@@ -100,7 +108,7 @@
             <label><input type="checkbox" value="المطارات"><span>توصيل مطارات</span></label>
           </div>
         </div>
-        <label class="f"><span>رقم الترخيص <small style="color:var(--muted)">(إذا عندك)</small></span><input id="pLicense" maxlength="40" placeholder="ترخيص هيئة تنظيم النقل البري أو الترخيص السوري"></label>
+        <label class="f"><span id="pLicLbl">رقم الترخيص <small style="color:var(--muted)">(إذا عندك)</small></span><input id="pLicense" maxlength="40" placeholder="ترخيص هيئة تنظيم النقل البري أو الترخيص السوري"></label>
         <label class="f"><span>شي بدك تضيفه؟ <small style="color:var(--muted)">(اختياري)</small></span><textarea id="pNotes" maxlength="400"></textarea></label>
         <a class="btn btn-wa" id="pSend" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg>ابعت الطلب عالواتساب</a>
         <p class="note" style="margin:0">بينفتح الواتساب والطلب جاهز. ابعته ومنرجعلك لنتفق.</p>
@@ -108,7 +116,7 @@
       <div data-pane="sent" class="sent" hidden>
         <span class="badge"><svg><use href="assets/icons.svg#i-check"/></svg></span>
         <h2>وصلنا طلبك</h2>
-        <p>منرجعلك عالواتساب لنتعرّف عمكتبك ونتفق عالتفاصيل. إذا ما انفتح الواتساب، <a id="pAgain" target="_blank" rel="noopener">اكبس هون</a>.</p>
+        <p><span id="sentTxt">منرجعلك عالواتساب لنتعرّف عمكتبك ونتفق عالتفاصيل.</span> إذا ما انفتح الواتساب، <a id="pAgain" target="_blank" rel="noopener">اكبس هون</a>.</p>
       </div>
     </form>
   </div>
@@ -121,13 +129,26 @@
   </div>
 </footer>
 
-<script src="assets/darb.js?v=2"></script>
+<script src="assets/darb.js?v=3"></script>
 <script>
 (function () {
   'use strict';
   var D = window.DARB, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var FLEET = { gmc: 'جمسات', sedan: 'سيارات صالون', van: 'فانات', bus: 'باصات' };
-  var id = 'p' + D.newToken().replace(/[-_]/g, '').slice(0, 12), sent = false;
+  var id = 'p' + D.newToken().replace(/[-_]/g, '').slice(0, 12), sent = false, kind = 'office';
+  /* a public driver on his own needs no office: his own name, his car, his Google email for the drivers' page */
+  function setKind(k) {
+    kind = k; var drv = k === 'driver';
+    $$('#pKind [data-kind]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kind === k ? 'true' : 'false'); });
+    $('#fOffice').hidden = drv; $('#fCount').hidden = drv; $('#fEmail').hidden = !drv;
+    $('#pCityLbl').textContent = drv ? 'وين ساكن؟' : 'وين مكتبك؟';
+    $('#pFleetLbl').textContent = drv ? 'شو سيارتك؟' : 'شو عندك؟';
+    $('#pLicLbl').firstChild.textContent = drv ? 'رقم رخصة العمومي ' : 'رقم الترخيص ';
+    $('#pTitle').textContent = drv ? 'سجّل كسائق' : 'سجّل مكتبك';
+    $('#sentTxt').textContent = drv ? 'منرجعلك عالواتساب لنتعرّف عليك، وبعدها منضيفك عالدور وبتفوت على صفحة السائق بإيميلك.' : 'منرجعلك عالواتساب لنتعرّف عمكتبك ونتفق عالتفاصيل.';
+  }
+  $('#pKind').addEventListener('click', function (e) { var b = e.target.closest('[data-kind]'); if (b) setKind(b.dataset.kind); });
+  if (/driver/.test(location.hash)) setKind('driver');
 
   function phoneFull() {
     var cc = $('#pCc').value, d = D.digitsLatin($('#pPhone').value).replace(/[^\d]/g, '').replace(/^00/, '');
@@ -139,29 +160,33 @@
   function checked(box) { return $$(box + ' input:checked').map(function (i) { return i.value; }); }
   function collect() {
     return {
-      office: $('#pOffice').value.trim().slice(0, 80), person: $('#pPerson').value.trim().slice(0, 80), phone: phoneFull(),
-      city: $('#pCity').value, count: Math.max(0, Math.min(500, parseInt(D.digitsLatin($('#pCount').value), 10) || 0)),
+      kind: kind, office: (kind === 'driver' ? $('#pPerson').value : $('#pOffice').value).trim().slice(0, 80), person: $('#pPerson').value.trim().slice(0, 80), phone: phoneFull(),
+      email: kind === 'driver' ? D.lower($('#pEmail').value).slice(0, 120) : '',
+      city: $('#pCity').value, count: kind === 'driver' ? 1 : Math.max(0, Math.min(500, parseInt(D.digitsLatin($('#pCount').value), 10) || 0)),
       fleet: checked('#pFleet'), routes: checked('#pRoutes'),
       license: $('#pLicense').value.trim().slice(0, 40), notes: $('#pNotes').value.trim().slice(0, 400)
     };
   }
   function message(p) {
+    if (p.kind === 'driver') return ['مرحبا درب، أنا سائق عمومي وبدي أشتغل معكم:', 'الاسم: ' + p.person, 'الواتساب: ' + p.phone, p.email ? 'إيميل Google: ' + p.email : '', 'ساكن: ' + p.city,
+      'السيارة: ' + (p.fleet.map(function (f) { return FLEET[f]; }).join('، ') || '—'), 'الخطوط: ' + (p.routes.join('، ') || '—'), p.license ? 'رخصة العمومي: ' + p.license : '', p.notes ? 'ملاحظات: ' + p.notes : ''].filter(Boolean).join('\n');
     return ['مرحبا درب، بدي سجّل مكتبي:', 'المكتب: ' + p.office, 'الاسم: ' + p.person, 'الواتساب: ' + p.phone, 'المدينة: ' + p.city,
       'السيارات: ' + (p.fleet.map(function (f) { return FLEET[f]; }).join('، ') || '—') + (p.count ? ' (حوالي ' + p.count + ')' : ''),
       'الخطوط: ' + (p.routes.join('، ') || '—'), p.license ? 'الترخيص: ' + p.license : '', p.notes ? 'ملاحظات: ' + p.notes : ''].filter(Boolean).join('\n');
   }
   function mark(sel, bad) { $(sel).classList.toggle('bad', !!bad); return !bad; }
-  ['#pOffice', '#pPerson', '#pPhone'].forEach(function (s) { $(s).addEventListener('input', function () { this.closest('.f').classList.remove('bad'); }); });
+  ['#pOffice', '#pPerson', '#pPhone', '#pEmail'].forEach(function (s) { $(s).addEventListener('input', function () { this.closest('.f').classList.remove('bad'); }); });
   $('#pSend').addEventListener('click', function (e) {
     var p = collect(), ok = true;
-    ok = mark('#fOffice', p.office.length < 2) && ok;
+    ok = mark('#fOffice', kind === 'office' && p.office.length < 2) && ok;
+    ok = mark('#fEmail', kind === 'driver' && p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) && ok;
     ok = mark('#fPerson', p.person.length < 2) && ok;
     ok = mark('#fPhone', !p.phone) && ok;
     if (!ok) { e.preventDefault(); var b = document.querySelector('.f.bad input'); if (b) b.focus(); return; }
     this.href = D.waLink(message(p));
     var now = new Date().toISOString();
     D.putDoc('partners', id, Object.assign({}, p, { status: 'new', source: 'site', createdAt: now })).catch(function () { });
-    if (!sent) D.alertOwner('درب · مكتب جديد', p.office + '، ' + p.city);
+    if (!sent) D.alertOwner(p.kind === 'driver' ? 'درب · سائق عمومي جديد' : 'درب · مكتب جديد', p.office + '، ' + p.city);
     sent = true;
     $('#pAgain').href = this.href;
     setTimeout(function () { $('[data-pane="form"]').hidden = true; $('[data-pane="sent"]').hidden = false; }, 300);

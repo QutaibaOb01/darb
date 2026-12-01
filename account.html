@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حسابي · درب</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D2B2E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=3">
+<style>
+  main { padding: 40px 0 80px; background: linear-gradient(to bottom, var(--mist), var(--paper) 380px); min-height: 70vh; }
+  .acc-door { display: grid; gap: 16px; justify-items: start; max-width: 620px; }
+  .acc-door h1 { margin: 0; font: 900 clamp(40px, 7vw, 64px)/1.05 var(--display); }
+  .acc-door p { margin: 0; font-size: 18px; color: var(--text-2); }
+  .acc-door .why { display: grid; gap: 8px; margin: 4px 0; padding: 0; list-style: none; }
+  .acc-door .why li { display: flex; gap: 10px; align-items: baseline; font-size: 16.5px; }
+  .acc-door .why li::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--lane); transform: translateY(-1px); }
+  .acc-door .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .acc-door .btn { min-height: 56px; font-size: 17px; }
+  .acc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .acc-head .av { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--lane); font: 900 30px/1 var(--display); flex: none; }
+  .acc-head h1 { margin: 0; font: 900 clamp(32px, 5vw, 46px)/1.1 var(--display); }
+  .acc-head span { color: var(--muted); font-size: 15px; }
+  .acc-head .btn { margin-inline-start: auto; }
+  .acc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 22px; align-items: start; }
+  @media (max-width: 860px) { .acc-grid { grid-template-columns: 1fr; } }
+  .card h2 { margin: 0 0 12px; font: 800 22px/1.3 var(--display); }
+  .trips { display: grid; gap: 10px; }
+  .trip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--mist); }
+  .trip .code { grid-row: span 2; font: 800 22px/1 var(--led); color: var(--sign-deep); direction: ltr; }
+  .trip b { font-weight: 700; font-size: 17px; }
+  .trip span { color: var(--text-2); font-size: 14.5px; }
+  .trip .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .trip .acts .btn { min-height: 42px; padding: 6px 14px; font-size: 15px; border-radius: 11px; }
+  .trip.old { opacity: .75; }
+  .empty { padding: 18px; border-radius: 14px; background: var(--mist); color: var(--muted); }
+  .saved { color: var(--sign-deep); font-weight: 600; }
+  .local { margin-top: 30px; max-width: 760px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">درب</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
+    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="./#routes">الخطوط والمعابر</a><a href="guide.html">دليل المعابر</a><a href="partners.html">اشتغل معنا</a></nav>
+    <a class="wa-btn" data-wa="مرحبا درب" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
+    <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p id="aLoading">لحظة…</p>
+
+    <section id="aOut" hidden>
+      <div class="acc-door">
+        <h1>حسابك بدرب</h1>
+        <p>فيك تحجز وتتابع رحلتك بدون ما تسجّل. وإذا دخلت بحساب Google:</p>
+        <ul class="why">
+          <li>بتلاقي حجوزاتك من أي تلفون، مش بس من هالتلفون.</li>
+          <li>اسمك ورقمك وجوازك بينعبوا لحالهم بالحجز الجاي.</li>
+          <li>رابط لأهلك لكل رحلة، يتابعوا فيه السائق ووين صار.</li>
+        </ul>
+        <div class="btns">
+          <button class="btn btn-sign" type="button" id="inBtn">ادخل بحساب Google</button>
+          <a class="btn btn-quiet" href="./#book">احجز بدون تسجيل</a>
+        </div>
+        <p class="note stop" id="inErr" hidden></p>
+      </div>
+      <section class="local" id="localBox" hidden>
+        <h2 class="h2" style="font-size:28px">حجوزات من هالتلفون</h2>
+        <div class="trips" id="localTrips"></div>
+      </section>
+    </section>
+
+    <section id="aIn" hidden>
+      <div class="acc-head">
+        <span class="av" id="aAv"></span>
+        <div><h1 id="aName"></h1><span id="aEmail" class="num"></span></div>
+        <button class="btn btn-quiet" type="button" id="outBtn">اطلع</button>
+      </div>
+      <div class="acc-grid">
+        <section class="card"><h2>حجوزاتي</h2><div class="trips" id="trips"></div></section>
+        <form class="card" id="prof" novalidate>
+          <h2>معلوماتك للحجز الجاي</h2>
+          <div style="display:grid;gap:12px">
+            <label class="f"><span>الاسم</span><input id="pfName" autocomplete="name" maxlength="80"></label>
+            <div class="f"><span>رقم الواتساب</span>
+              <div class="phone-row">
+                <select id="pfCc" aria-label="مفتاح البلد"><option value="962">&lrm;+962 الأردن</option><option value="963">&lrm;+963 سوريا</option><option value="961">&lrm;+961 لبنان</option><option value="966">&lrm;+966 السعودية</option><option value="">رقم دولي تاني</option></select>
+                <input id="pfPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-label="الرقم">
+              </div>
+            </div>
+            <label class="f"><span>جوازك</span><select id="pfNat"><option value="">—</option><option value="jo">أردني</option><option value="sy">سوري</option><option value="lb">لبناني</option><option value="sa">سعودي</option><option value="other">جنسية تانية</option></select></label>
+            <button class="btn btn-sign" type="submit">احفظ</button>
+            <p class="note" id="pfMsg" style="margin:0">بينعبوا لحالهم لما تحجز من أي تلفون بعد ما تفوت.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="lanes" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap">
+    <p class="fine" style="margin-top:0;border-top:0;padding-top:0">ما منشارك معلوماتك مع حدا غير المكتب أو السائق اللي بيوصلك. <a href="privacy.html">الخصوصية</a>.</p>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="assets/darb.js?v=3"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DARB, C = D.CITIES, $ = function (s) { return document.querySelector(s); };
+  var fb = D.fbInit(), auth = fb && fb.auth, fs = fb && fb.fs, user = null, remote = [], unsub = [];
+  function typeName(t) { return D.TYPES[t] ? D.TYPES[t].name : t === 'hotel' ? 'فندق' : ''; }
+  function local() { try { return JSON.parse(localStorage.getItem('darb-mine') || '[]') || []; } catch (e) { return []; } }
+  function meLocal() { try { return JSON.parse(localStorage.getItem('darb-me') || '{}') || {}; } catch (e) { return {}; } }
+  function tripHtml(x) {
+    var what = x.kind === 'hotel' ? 'فندق ب' + (C[x.to] ? C[x.to].name : '') : (C[x.from] && C[x.to] ? D.routeName(x.from, x.to) : '');
+    var old = x.date && x.date < D.todayYMD(-1);
+    var fam = x.lv ? 'أنا مسافر مع درب ' + what + ' يوم ' + D.fmtDate(x.date) + '. من هالرابط بتشوفوا وين صرت عالطريق، ومين السائق، وإيمتى بوصل: ' + D.SITE_URL + 'follow.html#' + x.lv : '';
+    return '<div class="trip' + (old ? ' old' : '') + '"><span class="code">' + D.esc(x.code) + '</span><b>' + D.esc(what) + '</b><span>' + D.esc(D.fmtDate(x.date)) + (x.type ? '، ' + D.esc(typeName(x.type)) : '') + '</span>' +
+      '<span class="acts"><a class="btn btn-sign" href="track.html#' + D.esc(x.tk) + '">وين صار؟</a>' + (fam && !old ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(fam) + '">رابط لأهلي</a>' : '') + '</span></div>';
+  }
+  function sortTrips(list) { return list.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')) || String(b.at || '').localeCompare(String(a.at || '')); }); }
+  function show(id) { ['#aLoading', '#aOut', '#aIn'].forEach(function (s) { $(s).hidden = s !== id; }); }
+
+  function paintOut() {
+    show('#aOut');
+    var l = local(); $('#localBox').hidden = !l.length;
+    $('#localTrips').innerHTML = sortTrips(l.slice()).map(tripHtml).join('');
+  }
+  if (!auth || !fs) { paintOut(); $('#inBtn').disabled = true; $('#inErr').hidden = false; $('#inErr').textContent = 'الدخول مش متاح هلّق. فيك تحجز وتتابع بدونه.'; return; }
+
+  try { auth.getRedirectResult().catch(function () { }); } catch (e) { }
+  $('#inBtn').addEventListener('click', function () {
+    $('#inErr').hidden = true;
+    D.googleSignIn(auth).catch(function () { $('#inErr').hidden = false; $('#inErr').textContent = 'ما زبط الدخول. جرّب كمان مرة.'; });
+  });
+  $('#outBtn').addEventListener('click', function () { auth.signOut(); });
+
+  function paintTrips() {
+    var seen = {}, all = [];
+    remote.concat(local()).forEach(function (x) { if (x && x.code && x.tk && !seen[x.code]) { seen[x.code] = 1; all.push(x); } });
+    $('#trips').innerHTML = all.length ? sortTrips(all).map(tripHtml).join('') : '<p class="empty">لسا ما في حجوزات. <a href="./#book">احجز رحلتك</a>، وبتطلع هون.</p>';
+  }
+  /* the bookings made on this phone before signing in become his, on every phone */
+  function claim() {
+    var have = {}; remote.forEach(function (x) { have[x.code] = 1; });
+    local().forEach(function (x) {
+      if (!x || have[x.code] || !/^D-[A-Z0-9]{4}$/.test(x.code || '') || !/^[A-Za-z0-9_-]{22}$/.test(x.tk || '')) return;
+      var rec = { code: x.code, tk: x.tk, lv: x.lv || '', kind: x.kind || 'trip', from: x.from || '', to: x.to || '', date: x.date || '', type: x.type || '', pax: +x.pax || 1, at: x.at || '' };
+      fs.doc('users/' + user.uid + '/trips/' + x.code).set(rec).catch(function () { });
+    });
+  }
+  auth.onAuthStateChanged(function (u) {
+    unsub.forEach(function (f) { try { f(); } catch (e) { } }); unsub = [];
+    user = u; remote = [];
+    if (!u) { D.me(null); paintOut(); return; }
+    show('#aIn');
+    var name = u.displayName || '';
+    $('#aName').textContent = name || 'أهلا فيك'; $('#aEmail').textContent = u.email || ''; $('#aAv').textContent = (name || u.email || '؟').trim().charAt(0);
+    D.me({ name: name || (u.email || '').split('@')[0], role: 'customer' });
+    paintTrips();
+    var mine = meLocal();
+    fs.doc('users/' + u.uid).get().then(function (d) {
+      var p = d.exists ? d.data() : {};
+      $('#pfName').value = p.name || mine.name || name; $('#pfCc').value = p.cc != null ? p.cc : (mine.cc != null ? mine.cc : '962'); $('#pfPhone').value = p.phone || mine.phone || ''; $('#pfNat').value = p.nat || mine.nat || '';
+      /* signed in on a new phone: his details are ready for the booking form here too */
+      if (d.exists && !mine.name) try { localStorage.setItem('darb-me', JSON.stringify({ name: p.name || '', cc: p.cc || '', phone: p.phone || '', nat: p.nat || '' })); } catch (e) { }
+    }).catch(function () { $('#pfName').value = mine.name || name; $('#pfPhone').value = mine.phone || ''; $('#pfNat').value = mine.nat || ''; });
+    unsub.push(fs.collection('users/' + u.uid + '/trips').onSnapshot(function (s) {
+      remote = s.docs.map(function (d) { return d.data(); });
+      try {   /* and his bookings show on this phone's front page */
+        var l = local(), have = {}; l.forEach(function (x) { have[x.code] = 1; });
+        remote.forEach(function (x) { if (!have[x.code]) l.push(x); });
+        localStorage.setItem('darb-mine', JSON.stringify(sortTrips(l).slice(0, 20)));
+      } catch (e) { }
+      paintTrips(); claim();
+    }, function () { paintTrips(); }));
+  });
+  $('#prof').addEventListener('submit', function (e) {
+    e.preventDefault(); if (!user) return;
+    var rec = { name: $('#pfName').value.trim().slice(0, 80), cc: $('#pfCc').value, phone: $('#pfPhone').value.trim().slice(0, 24), nat: $('#pfNat').value, email: (user.email || '').slice(0, 120), updatedAt: new Date().toISOString() };
+    try { localStorage.setItem('darb-me', JSON.stringify({ name: rec.name, cc: rec.cc, phone: rec.phone, nat: rec.nat })); } catch (x) { }
+    if (rec.name) D.me({ name: rec.name, role: 'customer' });
+    fs.doc('users/' + user.uid).set(rec).then(function () { $('#pfMsg').textContent = 'انحفظت.'; $('#pfMsg').classList.add('saved'); })
+      .catch(function () { $('#pfMsg').textContent = 'انحفظت على هالتلفون، وما وصلت للحساب. جرّب كمان مرة.'; });
+  });
+  fetch('assets/icons.svg').then(function (r) { return r.text(); }).then(function (t) {
+    var d = document.createElement('div'); d.hidden = true; d.innerHTML = t; document.body.prepend(d);
+    document.querySelectorAll('use[href^="assets/icons.svg#"]').forEach(function (x) { x.setAttribute('href', x.getAttribute('href').replace('assets/icons.svg', '')); });
+  }).catch(function () { });
+})();
+</script>
+</body>
+</html>
