@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حجزك · درب</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F6A4F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@500..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=1">
+<style>
+  main { padding: 28px 0 40px; }
+  .tk { display: grid; grid-template-columns: 1fr minmax(300px, 380px); gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .tk { grid-template-columns: 1fr; } }
+  .codechip { display: inline-flex; gap: 8px; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .codechip b { font: 700 15px/1 var(--ui); letter-spacing: .03em; color: var(--basalt); direction: ltr; }
+  h1 { margin: 14px 0 8px; font: 700 clamp(34px, 5.5vw, 52px)/1.15 var(--signface); }
+  .sub { margin: 0 0 24px; font-size: 18px; color: var(--asphalt); max-width: 60ch; }
+  .tl { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 0; }
+  .tl li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; position: relative; padding-bottom: 18px; }
+  .tl li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; margin: 6px auto 0; background: var(--paper); border: 3px solid var(--line); position: relative; z-index: 1; }
+  .tl li::after { content: ""; position: absolute; top: 22px; bottom: -2px; inset-inline-start: 16px; width: 2px; background: var(--line); }
+  .tl li:last-child::after { display: none; }
+  .tl li.done::before { background: var(--sign); border-color: var(--sign); }
+  .tl li.done::after { background: var(--sign); }
+  .tl li.now::before { background: var(--lane); border-color: var(--basalt); }
+  .tl b { display: block; font-weight: 600; }
+  .tl span { color: var(--muted); font-size: 14px; }
+  .tl li.todo b { color: var(--faint); font-weight: 500; }
+  .facts { display: grid; gap: 0; }
+  .facts div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 16px; }
+  .facts div:last-child { border-bottom: 0; }
+  .facts .k { color: var(--muted); }
+  .facts .v { font-weight: 500; }
+  .side { display: grid; gap: 16px; }
+  .side h2 { margin: 0 0 10px; font: 600 18px/1.4 var(--ui); }
+  .paybox .amount { font: 700 34px/1.1 var(--signface); margin: 4px 0 10px; }
+  .alias { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--stone); margin: 10px 0; }
+  .alias b { font-size: 18px; direction: ltr; }
+  .alias button { margin-inline-start: auto; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 6px 12px; font-size: 14px; }
+  .bstat { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .empty { text-align: center; padding: 60px 0; }
+  .empty h1 { font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="sprite"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="38" height="38"><span><span class="brand-word">درب</span><span class="brand-sub">عمّان ⇄ الشام</span></span></a>
+    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="guide.html">دليل المعبر</a><a href="./#hotels">فنادق الشام</a></nav>
+    <a class="wa-btn" id="helpTop" data-wa="مرحبا درب" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
+    <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
+  </div>
+  <div class="wrap border-strip" role="status"><span class="light" data-border-light></span><b data-border-text>المعبر مفتوح</b><span class="when" data-border-when></span><a href="guide.html">قبل ما تطلع</a></div>
+</header>
+
+<main class="wrap">
+  <div id="loading" class="empty"><p class="muted">عم نجيب حجزك…</p></div>
+
+  <div id="missing" class="empty" hidden>
+    <h1>ما لقينا هالحجز</h1>
+    <p class="sub" style="margin-inline:auto">إذا لسا باعته هلّق، استنى دقيقة وحدّث الصفحة. وإذا الرابط ناقص، احكينا عالواتساب ومنبعتلك ياه.</p>
+    <a class="btn btn-sign" data-wa="مرحبا درب، ما عم يفتح معي رابط حجزي" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكينا</a>
+  </div>
+
+  <div id="view" hidden>
+    <span class="codechip">حجز <b id="code"></b></span>
+    <h1 id="head"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="tk">
+      <div>
+        <ol class="tl" id="tl"></ol>
+        <section class="card"><h2 class="sr">تفاصيل الحجز</h2><div class="facts" id="facts"></div></section>
+      </div>
+      <aside class="side">
+        <section class="card paybox" id="paybox" hidden></section>
+        <section class="card">
+          <h2>المعبر هلّق</h2>
+          <p class="bstat"><span class="light" data-border-light></span><span data-border-text>المعبر مفتوح</span></p>
+          <p class="muted" data-border-note></p>
+          <p class="muted" data-border-when></p>
+          <a href="guide.html">شو بيلزمك عالحدود</a>
+        </section>
+        <section class="card">
+          <h2>بدك شي؟</h2>
+          <p class="muted">احكينا عالواتساب وقلّنا رقم حجزك.</p>
+          <a class="btn btn-wa" id="helpBtn" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg>احكينا عن هالحجز</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>خلّي هالصفحة عندك، بتتحدّث لحالها كل ما يصير شي بحجزك.</p>
+    <p class="fine">درب منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. <a href="terms.html">الشروط</a> · <a href="privacy.html">الخصوصية</a></p>
+  </div>
+</footer>
+
+<script src="assets/darb.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DARB, $ = function (s) { return document.querySelector(s); };
+  var CITY = { 'amm-dam': ['عمّان', 'الشام'], 'dam-amm': ['الشام', 'عمّان'] };
+  var TYPE = { seat: 'مقعد بجمس', car: 'الجمس كلّو', bus: 'باص', hotel: 'فندق بالشام' };
+  var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'ما بتفرق' };
+  var BUDGET = { '<30': 'أقل من 30 $', '30-60': 'بين 30 و60 $', '60-120': 'بين 60 و120 $', '120+': 'أكتر من 120 $' };
+  var tk = (location.hash || '').slice(1).replace(/[^A-Za-z0-9_-]/g, '');
+  var last = null, tries = 0;
+
+  var STEPS = {
+    trip: [['new', 'وصل طلبك'], ['confirmed', 'تأكد الحجز'], ['paid', 'الدفع'], ['onway', 'انطلقتوا'], ['done', 'وصلتوا']],
+    hotel: [['new', 'وصل طلبك'], ['confirmed', 'بعتنالك الخيارات'], ['paid', 'تأكد الفندق'], ['done', 'خلصت إقامتك']]
+  };
+  var HEAD = {
+    trip: {
+      new: ['وصلنا طلبك', 'عم نحكي مع المكتب، ومنرجعلك عالواتساب بالموعد ونقطة الانطلاق والسعر النهائي.'],
+      confirmed: ['حجزك تأكد', 'كل التفاصيل تحت. إذا الدفع CliQ، حوّل المبلغ لنثبّتلك المقعد.'],
+      paid: ['كل شي جاهز', 'وصلنا الدفع. كون بنقطة الانطلاق قبل الموعد بربع ساعة ومعك جوازك.'],
+      onway: ['إنتو عالطريق', 'الله معكم. إذا صار شي، احكينا عالواتساب.'],
+      done: ['وصلتوا بالسلامة', 'الحمد لله عالسلامة. شكراً إنك سافرت مع درب.'],
+      cancelled: ['انلغى الحجز', 'إذا في شي مش واضح أو بدك تحجز من جديد، احكينا.']
+    },
+    hotel: {
+      new: ['وصلنا طلبك', 'عم ندوّرلك عفنادق على قدّ ميزانيتك، ومنبعتلك الخيارات عالواتساب.'],
+      confirmed: ['بعتنالك الخيارات', 'شوف الواتساب واختار الفندق اللي بيعجبك.'],
+      paid: ['فندقك تأكد', 'التفاصيل تحت. إذا بدك شي قبل ما توصل، احكينا.'],
+      done: ['أهلا وسهلا', 'نتمنالك كانت إقامة حلوة بالشام.'],
+      cancelled: ['انلغى الطلب', 'إذا بدك نحجزلك من جديد، احكينا.']
+    }
+  };
+
+  function row(k, v) { return v ? '<div><span class="k">' + D.esc(k) + '</span><span class="v">' + v + '</span></div>' : ''; }
+  function paint(t) {
+    var kind = t.kind === 'hotel' ? 'hotel' : 'trip', st = HEAD[kind][t.status] ? t.status : 'new';
+    document.title = 'حجز ' + t.code + ' · درب';
+    $('#code').textContent = t.code;
+    $('#head').textContent = HEAD[kind][st][0];
+    $('#sub').textContent = HEAD[kind][st][1];
+    var order = STEPS[kind].map(function (s) { return s[0]; }), at = order.indexOf(st);
+    $('#tl').innerHTML = st === 'cancelled' ? '<li class="now"><div><b>انلغى</b></div></li>' : STEPS[kind].map(function (s, i) {
+      var cls = i < at || (i === at && st === 'done') ? 'done' : i === at ? 'now' : 'todo';
+      return '<li class="' + cls + '"><div><b>' + s[1] + '</b></div></li>';
+    }).join('');
+
+    var f = '';
+    if (kind === 'trip') {
+      f += row('الرحلة', D.esc(CITY[t.dir] ? CITY[t.dir][0] + ' ← ' + CITY[t.dir][1] : ''));
+      f += row('اليوم', D.esc(D.fmtDate(t.date)));
+      f += row(t.depart ? 'الانطلاق' : 'الوقت', D.esc(t.depart || WHEN[t.when] || ''));
+      f += row('الطريقة', D.esc(TYPE[t.type] + (t.type === 'car' ? '، ' + t.pax + ' ركاب' : ' × ' + t.pax)));
+      f += row(t.meet ? 'نقطة الانطلاق' : 'من', D.esc(t.meet || t.from));
+      f += row('لـ', D.esc(t.to));
+      f += row('المكتب', D.esc(t.operator));
+      if (t.driver) f += row('السائق', D.esc(t.driver).replace(/(\+?\d[\d\s]{6,}\d)/, function (m) { return '<a href="tel:' + m.replace(/\s/g, '') + '" class="num">' + m + '</a>'; }));
+    } else {
+      f += row('الوصول', D.esc(D.fmtDate(t.date)));
+      f += row('الليالي', D.esc(String(t.nights || '')));
+      f += row('الأشخاص', D.esc(String(t.pax || '')));
+      f += row('المنطقة', D.esc(t.area));
+      f += row('الميزانية', D.esc(BUDGET[t.budget] ? BUDGET[t.budget] + ' لليلة' : ''));
+      f += row('الفندق', D.esc(t.operator));
+    }
+    var cur = t.currency === 'USD' ? 'USD' : 'JOD';
+    if (t.price) f += row('السعر', '<b>' + D.esc(D.money(t.price, cur)) + '</b>');
+    else if (t.est) f += row('السعر التقريبي', D.esc(D.money(t.est, cur)));
+    if (t.note) f += row('ملاحظة', D.esc(t.note));
+    $('#facts').innerHTML = f;
+
+    var pb = $('#paybox'), show = kind === 'trip' && t.price && st !== 'cancelled';
+    pb.hidden = !show;
+    if (show) {
+      if (t.paid) pb.innerHTML = '<h2>الدفع</h2><p class="bstat"><svg width="22" height="22" style="color:var(--open)"><use href="#i-check"/></svg>وصلنا ' + D.esc(D.money(t.price)) + '، شكراً.</p>';
+      else if (t.pay === 'cash') pb.innerHTML = '<h2>الدفع</h2><div class="amount">' + D.esc(D.money(t.price)) + '</div><p>بتدفعهم كاش عند الانطلاق.</p>';
+      else {
+        var alias = (t.cliq || '').trim();
+        pb.innerHTML = '<h2>حوّل بـ CliQ</h2><div class="amount">' + D.esc(D.money(t.price)) + '</div>' +
+          (alias ? '<p class="muted">على الاسم المستعار:</p><div class="alias"><b>' + D.esc(alias) + '</b><button type="button" id="copyAlias">انسخ</button></div><p class="muted">بعد ما تحوّل، ابعتلنا صورة الإيصال عالواتساب.</p>'
+                 : '<p class="muted">منبعتلك اسم الـ CliQ عالواتساب.</p>');
+        var cb = $('#copyAlias'); if (cb) cb.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(alias) : Promise.reject()).then(function () { D.toast('انتسخ الاسم'); }).catch(function () { D.toast(alias); }); });
+      }
+    }
+    var help = 'مرحبا درب، بخصوص حجز ' + t.code;
+    $('#helpBtn').href = D.waLink(help); $('#helpTop').dataset.wa = help; $('#helpTop').href = D.waLink(help);
+    $('#loading').hidden = true; $('#missing').hidden = true; $('#view').hidden = false;
+  }
+
+  function load() {
+    if (!tk || tk.length !== 22) { $('#loading').hidden = true; $('#missing').hidden = false; return; }
+    D.getDoc('track/' + tk).then(function (t) {
+      if (!t) { tries++; if (tries < 4 && !last) { setTimeout(load, 4000); return; } if (!last) { $('#loading').hidden = true; $('#missing').hidden = false; } return; }
+      var sig = JSON.stringify(t); if (sig !== last) { last = sig; paint(t); }
+    }).catch(function () { if (!last) { $('#loading').hidden = true; $('#missing').hidden = false; } });
+  }
+  load();
+  setInterval(function () { if (document.visibilityState === 'visible') load(); }, 30000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(); });
+  window.addEventListener('hashchange', function () { tk = (location.hash || '').slice(1); last = null; tries = 0; load(); });
+})();
+</script>
+<script>
+  fetch('assets/icons.svg').then(function (r) { return r.text(); }).then(function (t) {
+    document.getElementById('sprite').innerHTML = t;
+    document.querySelectorAll('use[href^="assets/icons.svg#"]').forEach(function (u) { u.setAttribute('href', u.getAttribute('href').replace('assets/icons.svg', '')); });
+  }).catch(function () { });
+</script>
+</body>
+</html>
