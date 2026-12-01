@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لوحة درب</title>
+<title>لوحة عطريقك</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0D2B2E">
+<meta name="theme-color" content="#0D3B4C">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
-<link rel="stylesheet" href="../assets/darb.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Lalezar&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="../assets/darb.css?v=5">
 <style>
   body { font-size: 16px; background: var(--mist); }
   .atop { position: sticky; top: 0; z-index: 30; background: var(--ink); color: #fff; }
   .atop .wrap { display: flex; align-items: center; gap: 14px; min-height: 62px; }
   .atop .brand { color: #fff; }
   .atop .brand-word { font-size: 26px; }
-  .atop .who { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #C9D6D2; }
+  .atop .who { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #C9D2D6; }
   .atop .who button { border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; border-radius: 10px; padding: 6px 12px; }
   .quickb { display: inline-flex; align-items: center; gap: 12px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 13.5px; border: 0; color: #fff; }
   .quickb span { display: inline-flex; align-items: center; gap: 6px; }
@@ -30,16 +30,16 @@
   .login::after { content: ''; position: absolute; inset: auto 0 26px 0; height: 6px; background: repeating-linear-gradient(-90deg, var(--lane) 0 52px, transparent 52px 104px); animation: gate-lane 1.4s linear infinite; opacity: .85; }
   @keyframes gate-lane { to { background-position: -104px 0; } }
   .login .gate { position: relative; z-index: 1; width: min(470px, 100%); display: grid; gap: 18px; justify-items: center; text-align: center; }
-  .login .gate img { width: 76px; height: 76px; filter: drop-shadow(0 10px 30px rgba(255, 198, 41, .28)); }
-  .login h1 { margin: 0; font: 900 clamp(42px, 9vw, 62px)/1.05 var(--display); letter-spacing: -.01em; }
-  .login p { margin: 0; color: #B9CCC6; font-size: 17px; }
+  .login .gate img { width: 76px; height: 76px; filter: drop-shadow(0 10px 30px rgba(255, 182, 39, .28)); }
+  .login h1 { margin: 0; font: 400 clamp(42px, 9vw, 62px)/1.2 var(--brand); letter-spacing: -.01em; }
+  .login p { margin: 0; color: #B9C6CC; font-size: 17px; }
   .login .xl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .login .xl a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .07); color: #fff; text-decoration: none; font-size: 14px; }
   .login .xl b { font-weight: 600; }
-  .login #inBtn { min-height: 60px; padding: 12px 30px; font-size: 18px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6), 0 6px 0 -2px #C9D6D2; }
-  .login #inBtn:hover { background: #F2F5F1; }
+  .login #inBtn { min-height: 60px; padding: 12px 30px; font-size: 18px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6), 0 6px 0 -2px #C9D2D6; }
+  .login #inBtn:hover { background: #F1F5F7; }
   .login #inBtn svg { width: 22px; height: 22px; }
-  .login .alt { font-size: 14.5px; color: #93AAA3; }
+  .login .alt { font-size: 14.5px; color: #93A2AA; }
   .login .alt a { color: #fff; }
   .login .note.stop { background: rgba(229, 67, 46, .16); color: #FFD9D2; border: 0; }
   .atabs { display: flex; gap: 4px; padding: 14px 0 0; overflow-x: auto; border-bottom: 1.5px solid var(--line); }
@@ -130,7 +130,7 @@
   .ptable td.rt { font-weight: 600; white-space: nowrap; }
   .ptable td.rt i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 8px; vertical-align: middle; }
   .ptable input { width: 88px; min-height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 10px; font: 700 20px/1 var(--led); text-align: center; }
-  .ptable input:focus { outline: none; border-color: var(--sign); box-shadow: 0 0 0 3px rgba(0, 112, 74, .14); }
+  .ptable input:focus { outline: none; border-color: var(--sign); box-shadow: 0 0 0 3px rgba(20, 94, 120, .14); }
   .ptable input.changed { border-color: var(--lane); background: #FFF8DE; }
   /* on a phone every route is a small block: its name, then seat, car and bus side by side */
   @media (max-width: 640px) {
@@ -151,7 +151,7 @@
   @media (max-width: 700px) { .pkgrid { grid-template-columns: 1fr 1fr; } }
   .savebar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 16px; border-radius: var(--r-m); background: var(--ink); color: #fff; box-shadow: 0 -10px 30px -20px rgba(0, 0, 0, .5); }
   .savebar .btn { min-height: 46px; }
-  .savebar span { font-size: 14px; color: #B9CCC6; }
+  .savebar span { font-size: 14px; color: #B9C6CC; }
   .saved { color: var(--open) !important; }
   .ocards, .qcols { display: grid; gap: 12px; }
   .ocards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
@@ -189,7 +189,7 @@
   .icards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
   .icard { display: grid; gap: 7px; align-content: start; padding: 16px; border-radius: var(--r-m); background: var(--paper); border: 1.5px solid var(--line-soft); border-inline-start: 6px solid var(--lane); }
   .icard.fresh { animation: ifresh 2.4s ease-out; }
-  @keyframes ifresh { 0% { box-shadow: 0 0 0 6px rgba(255, 198, 41, .55); } 100% { box-shadow: 0 0 0 0 rgba(255, 198, 41, 0); } }
+  @keyframes ifresh { 0% { box-shadow: 0 0 0 6px rgba(255, 182, 39, .55); } 100% { box-shadow: 0 0 0 0 rgba(255, 182, 39, 0); } }
   .icard header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
   .icard .code { font: 800 21px/1 var(--led); color: var(--sign-deep); direction: ltr; }
   .icard .ago { margin-inline-start: auto; font-size: 13px; color: var(--muted); }
@@ -220,7 +220,7 @@
 <body>
 <header class="atop">
   <div class="wrap">
-    <a class="brand" href="../" target="_blank"><img class="brand-mark" src="../assets/mark.svg" alt="" width="36" height="36"><span><span class="brand-word">درب</span><span class="brand-sub">اللوحة</span></span></a>
+    <a class="brand" href="../" target="_blank"><img class="brand-mark" src="../assets/mark.svg" alt="" width="36" height="36"><span><span class="brand-word">عطريقك</span><span class="brand-sub">اللوحة</span></span></a>
     <button class="quickb" id="quickBorder" type="button" hidden aria-label="حالة المعابر">
       <span><i class="light" data-q="jaber"></i><span class="nm">جابر</span></span>
       <span><i class="light" data-q="masnaa"></i><span class="nm">المصنع</span></span>
@@ -233,14 +233,14 @@
 <section class="login" id="login">
   <div class="gate">
     <img src="../assets/mark.svg" alt="" width="76" height="76">
-    <h1>لوحة درب</h1>
+    <h1>لوحة عطريقك</h1>
     <p>الحجوزات والسائقين والعروض والمعابر والأسعار، من مكان واحد. للإدارة بس.</p>
     <div class="xl" aria-label="حالة المعابر هلّق">
       <a href="../#routes" data-cross="jaber"><i class="light" data-cross-light></i><b>جابر</b><span data-cross-text>مفتوح</span></a>
       <a href="../#routes" data-cross="masnaa"><i class="light" data-cross-light></i><b>المصنع</b><span data-cross-text>مفتوح</span></a>
       <a href="../#routes" data-cross="omari"><i class="light" data-cross-light></i><b>العمري</b><span data-cross-text>مفتوح</span></a>
     </div>
-    <button class="btn" type="button" id="inBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3zm0 9a2 2 0 0 0-1 3.7V19h2v-2.3A2 2 0 0 0 12 13z"/></svg>ادخل بحساب Google تبع درب</button>
+    <button class="btn" type="button" id="inBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3zm0 9a2 2 0 0 0-1 3.7V19h2v-2.3A2 2 0 0 0 12 13z"/></svg>ادخل بحساب Google تبع عطريقك</button>
     <p class="note stop" id="loginErr" hidden></p>
     <p class="alt">سائق؟ <a href="../driver.html">صفحتك هون</a> · مسافر؟ <a href="../">احجز من الموقع</a></p>
   </div>
@@ -360,7 +360,7 @@
   <section class="pane" data-pane="alerts" hidden>
     <div class="scard" style="max-width:640px">
       <h2>تنبيه عالموبايل لكل حجز جديد</h2>
-      <p class="help">التنبيهات بتوصل عتطبيق ntfy المجاني، على نفس الاشتراك اللي عندك لوصّل، وعنوانها بيبلّش بـ «درب». إذا بدك تشترك من موبايل تاني، نزّل ntfy واكبس الزر.</p>
+      <p class="help">التنبيهات بتوصل عتطبيق ntfy المجاني، على نفس الاشتراك اللي عندك لوصّل، وعنوانها بيبلّش بـ «عطريقك». إذا بدك تشترك من موبايل تاني، نزّل ntfy واكبس الزر.</p>
       <a class="btn btn-quiet" id="ntfySub" href="#">اشترك بالتنبيهات</a>
       <button class="btn btn-sign" type="button" id="alertTest">ابعت تنبيه تجربة</button>
       <p class="help" id="alertMsg"></p>
@@ -395,7 +395,7 @@
       </div>
       <div class="grid2">
         <label class="f"><span id="priceLbl">السعر النهائي (د.أ)</span><input id="fPrice" type="number" min="0" step="0.5"></label>
-        <label class="f"><span id="commLbl">عمولة درب (د.أ)</span><input id="fComm" type="number" min="0" step="0.5"></label>
+        <label class="f"><span id="commLbl">عمولة عطريقك (د.أ)</span><input id="fComm" type="number" min="0" step="0.5"></label>
       </div>
       <div class="grid2">
         <label class="f"><span>طريقة الدفع</span><select id="fPay"><option value="cliq">CliQ</option><option value="cash">كاش عند الانطلاق</option></select></label>
@@ -512,7 +512,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="../assets/darb.js?v=4"></script>
+<script src="../assets/darb.js?v=5"></script>
 <script>
 (function () {
   'use strict';
@@ -526,7 +526,7 @@
   function vehName(v) { return (D.VEHICLES[v] || {}).name || ''; }
   var VEH_ICON = { gmc: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21.5v-7c0-1.7 1.1-3.1 2.8-3.5l6.6-1.5L17 3.6C18 2.6 19.3 2 20.7 2H57c2.8 0 5 2.2 5 5v14.5c0 1.4-1.1 2.5-2.5 2.5h-55C3.1 24 2 22.9 2 21.5z"/><path fill="#fff" opacity=".85" d="M13.6 9.8l5.6-5.4h8.6v5.4zM30 4.4h12.5v5.4H30zM44.8 4.4h12.4v5.4H44.8z"/><circle cx="15" cy="24" r="5" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="49" cy="24" r="5" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>',
     car: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="#E7B10A" d="M2 21v-3.6c0-1.5 1-2.8 2.5-3.2l9-2.3 6.6-6C21.3 4.7 22.8 4 24.5 4H40c1.6 0 3.1.6 4.2 1.8l5.6 5.9 8.6 1.6c2 .4 3.6 2.2 3.6 4.3V21c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".85" d="M16.6 11.6l5.4-5h7.6v5zM31.8 6.6h7.8c1 0 1.9.4 2.6 1.1l3.6 3.9H31.8z"/><circle cx="14" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>',
-    bus: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21V5.5C2 3.6 3.6 2 5.5 2H59c1.7 0 3 1.3 3 3v16c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".85" d="M3.8 4.6h4.6v8.6H3.8zM10.4 4.6h6v6.2h-6zM18.2 4.6h6v6.2h-6zM26 4.6h6v6.2h-6zM33.8 4.6h6v6.2h-6zM41.6 4.6h6v6.2h-6zM49.4 4.6h6v6.2h-6z"/><rect x="2" y="13.6" width="60" height="2.4" fill="#FFC629"/><circle cx="13" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="51" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>' };
+    bus: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21V5.5C2 3.6 3.6 2 5.5 2H59c1.7 0 3 1.3 3 3v16c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".85" d="M3.8 4.6h4.6v8.6H3.8zM10.4 4.6h6v6.2h-6zM18.2 4.6h6v6.2h-6zM26 4.6h6v6.2h-6zM33.8 4.6h6v6.2h-6zM41.6 4.6h6v6.2h-6zM49.4 4.6h6v6.2h-6z"/><rect x="2" y="13.6" width="60" height="2.4" fill="#FFB627"/><circle cx="13" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="51" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>' };
   var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'ما بتفرق' };
   var NAT = { jo: 'أردني', sy: 'سوري', lb: 'لبناني', sa: 'سعودي', other: 'جنسية تانية' };
   var APPROVAL = { yes: 'معه موافقة', exempt: 'من الفئات المعفاة', no: 'ما معه موافقة' };
@@ -565,7 +565,7 @@
   $('#outBtn').addEventListener('click', function () { auth.signOut(); });
   function denied() {
     $('#app').hidden = true; $('#login').hidden = false; $('#loginErr').hidden = false;
-    $('#loginErr').textContent = 'هالحساب مش حساب درب. اطلع وادخل بالحساب الصح.';
+    $('#loginErr').textContent = 'هالحساب مش حساب عطريقك. اطلع وادخل بالحساب الصح.';
   }
 
   /* ---------- live data ---------- */
@@ -649,7 +649,7 @@
     });
     $('#sNew').textContent = nNew; $('#sWait').textContent = nWait; $('#sSoon').textContent = nSoon; $('#sComm').textContent = Math.round(comm * 100) / 100;
     $('#newCnt').hidden = !nNew; $('#newCnt').textContent = nNew;
-    document.title = (nNew ? '(' + nNew + ') ' : '') + 'لوحة درب';
+    document.title = (nNew ? '(' + nNew + ') ' : '') + 'لوحة عطريقك';
     var rows = sorted(bookings.filter(matches));
     $('#list').innerHTML = rows.length ? rows.map(function (b) {
       var s = stOf(b), cur = b.currency === 'USD' ? 'USD' : 'JOD';
@@ -699,7 +699,7 @@
     $$('[data-trip]').forEach(function (el) { el.hidden = hotel; });
     $('#opLbl').textContent = hotel ? 'الفندق' : 'المكتب';
     $('#priceLbl').textContent = hotel ? 'السعر النهائي ($)' : (b.type === 'car' ? 'السعر النهائي للسيارة (د.أ)' : 'السعر النهائي لكل الركاب (د.أ)');
-    $('#commLbl').textContent = hotel ? 'عمولة درب ($)' : 'عمولة درب (د.أ)';
+    $('#commLbl').textContent = hotel ? 'عمولة عطريقك ($)' : 'عمولة عطريقك (د.أ)';
     if (!live) {
       $('#fOperator').value = b.operator || ''; $('#fDepart').value = b.depart || ''; $('#fMeet').value = b.meet || b.from || '';
       $('#fDriver').value = b.driver || ''; $('#fPlate').value = b.plate || ''; $('#fPrice').value = b.price || (b.est || ''); $('#fComm').value = b.commission || '';
@@ -723,7 +723,7 @@
     var hotel = b.kind === 'hotel', cur = hotel ? 'USD' : 'JOD', name = (b.name || '').split(' ')[0] || '', out = [], L;
     var link = trackLink(b), cliq = cliqText();
     if (!hotel) {
-      L = ['مرحبا ' + name + '، حجزك مع درب تأكد.', 'رقم الحجز: ' + b.code, 'الرحلة: ' + routeTxt(b), 'عبر: ' + viaTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، الانطلاق ' + b.depart : ''), 'الطريقة: ' + whatTxt(b)];
+      L = ['مرحبا ' + name + '، حجزك مع عطريقك تأكد.', 'رقم الحجز: ' + b.code, 'الرحلة: ' + routeTxt(b), 'عبر: ' + viaTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، الانطلاق ' + b.depart : ''), 'الطريقة: ' + whatTxt(b)];
       if (b.meet) L.push('نقطة الانطلاق: ' + b.meet);
       if (b.operator) L.push('المكتب: ' + b.operator);
       if (b.driver) L.push('السائق: ' + b.driver);
@@ -734,7 +734,7 @@
       if (link) L.push('تفاصيل حجزك: ' + link);
       out.push(['التأكيد للزبون', L.join('\n'), waNum(b.phone)]);
       if (b.price && !b.paid && b.pay !== 'cash') out.push(['تذكير بالدفع', ['مرحبا ' + name + '، بخصوص حجز ' + b.code + ': لسا ما وصلنا الدفع.', cliq ? 'حوّل ' + money(b.price) + ' CliQ على ' + cliq + ' لنثبّتلك الحجز.' : 'احكينا لنرتب الدفع.', link ? 'تفاصيل حجزك: ' + link : ''].filter(Boolean).join('\n'), waNum(b.phone)]);
-      var op = ['حجز من درب: ' + b.code, 'الرحلة: ' + routeTxt(b) + ' (عبر ' + viaTxt(b) + ')', 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، ' + b.depart : '، ' + (WHEN[b.when] || '')), 'الطريقة: ' + whatTxt(b), 'المسافر: ' + (b.name || '') + ' ' + (b.phone || ''), 'الجواز: ' + (b.nat === 'other' ? (b.natOther || NAT.other) : (NAT[b.nat] || '')) + (b.approval ? '، ' + APPROVAL[b.approval] : ''), 'الشنط: ' + (b.bags || 0), 'من: ' + (b.meet || b.from || ''), 'لـ: ' + (b.to || '')];
+      var op = ['حجز من عطريقك: ' + b.code, 'الرحلة: ' + routeTxt(b) + ' (عبر ' + viaTxt(b) + ')', 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، ' + b.depart : '، ' + (WHEN[b.when] || '')), 'الطريقة: ' + whatTxt(b), 'المسافر: ' + (b.name || '') + ' ' + (b.phone || ''), 'الجواز: ' + (b.nat === 'other' ? (b.natOther || NAT.other) : (NAT[b.nat] || '')) + (b.approval ? '، ' + APPROVAL[b.approval] : ''), 'الشنط: ' + (b.bags || 0), 'من: ' + (b.meet || b.from || ''), 'لـ: ' + (b.to || '')];
       if (b.notes) op.push('ملاحظات: ' + b.notes);
       var partner = partners.filter(function (p) { return p.office && p.office === b.operator; })[0];
       out.push(['التفاصيل للمكتب', op.join('\n'), partner ? waNum(partner.phone) : '']);
@@ -846,12 +846,12 @@
   }
   function jobText(b, d, tk) {
     var first = (d.name || '').split(' ')[0];
-    return ['مرحبا ' + first + '، عندك رحلة من درب إذا بتقدر:', 'الرحلة: ' + routeTxt(b) + ' (عبر ' + viaTxt(b) + ')',
+    return ['مرحبا ' + first + '، عندك رحلة من عطريقك إذا بتقدر:', 'الرحلة: ' + routeTxt(b) + ' (عبر ' + viaTxt(b) + ')',
       'اليوم: ' + D.fmtDate(b.date) + '، ' + ($('#fDepart').value.trim() || b.depart || WHEN[b.when] || ''), 'الطريقة: ' + whatTxt(b) + (b.door ? '، من باب البيت للباب' : ''), 'الشنط: ' + (b.bags || 0),
       'من: ' + ($('#fMeet').value.trim() || b.meet || b.from || '') + (b.to ? '، لـ: ' + b.to : ''), '', 'ردّ بكبسة (بقبل أو بعتذر) من صفحتك، بحساب Google اللي سجّلناه إلك: ' + SITE + 'driver.html#' + tk].join('\n');
   }
   function detailsText(b, a) {
-    return ['تأكيد رحلة ' + b.code + ' من درب', 'الرحلة: ' + routeTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، الانطلاق ' + b.depart : ''),
+    return ['تأكيد رحلة ' + b.code + ' من عطريقك', 'الرحلة: ' + routeTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، الانطلاق ' + b.depart : ''),
       'المسافر: ' + (b.name || '') + ' ' + (b.phone || ''), 'الطريقة: ' + whatTxt(b) + (b.door ? '، من باب البيت للباب' : ''), 'الشنط: ' + (b.bags || 0), 'من: ' + (b.meet || b.from || ''), 'لـ: ' + (b.to || '')]
       .concat(b.door && b.pin ? ['موقع البيت: https://maps.google.com/?q=' + b.pin] : []).concat(b.notes ? ['ملاحظات: ' + b.notes] : []).join('\n');
   }
@@ -917,7 +917,7 @@
     delete choice[b.code];
     return writeJob(b, d, tk, 'pending').then(function (lv) {
       return save(b, { live: lv, assign: { id: d.id, name: d.name, phone: d.phone || '', plate: d.plate || '', veh: d.veh, status: 'sent', tk: tk, at: now } });
-    }).catch(function (e) { D.toast(e && e.code === 'permission-denied' ? 'Firebase رفض: لازم تنشر قواعد درب الجديدة (darb-firestore.rules) أول، وبعدها ابعت الرحلة.' : 'ما انبعتت الرحلة. جرّب كمان مرة.', 9000); });
+    }).catch(function (e) { D.toast(e && e.code === 'permission-denied' ? 'Firebase رفض: لازم تنشر قواعد عطريقك الجديدة (darb-firestore.rules) أول، وبعدها ابعت الرحلة.' : 'ما انبعتت الرحلة. جرّب كمان مرة.', 9000); });
   }
   function acceptDriver(b, d, fromJob) {
     var now = new Date().toISOString(), tk = (b.assign && b.assign.id === d.id && b.assign.tk) || '';
@@ -1066,7 +1066,7 @@
     $('#oCnt').hidden = !live; $('#oCnt').textContent = live;
     $('#oList').innerHTML = list.length ? list.map(function (o) {
       var st = offerState(o), on = st === 'عالموقع هلّق', t = D.TYPES[o.type] || {};
-      var share = 'عرض لحظة أخيرة من درب: ' + D.routeName(o.from, o.to) + '، ' + D.fmtDate(o.date) + ' ' + D.fmtClock(o.time) + '، ' + (t.name || '') + ' بـ' + o.price + ' د.أ ' + (t.per || '') + '. احجز من هون: ' + offerLink(o);
+      var share = 'عرض لحظة أخيرة من عطريقك: ' + D.routeName(o.from, o.to) + '، ' + D.fmtDate(o.date) + ' ' + D.fmtClock(o.time) + '، ' + (t.name || '') + ' بـ' + o.price + ' د.أ ' + (t.per || '') + '. احجز من هون: ' + offerLink(o);
       return '<article class="ocard' + (on ? '' : ' off') + '" data-oid="' + D.esc(o.id) + '"><h3><i style="background:' + D.tripColor(o.from, o.to) + '"></i>' + D.esc(D.routeName(o.from, o.to)) + '</h3>' +
         '<span class="meta">' + D.esc(D.fmtDate(o.date)) + '، ' + D.esc(D.fmtClock(o.time)) + ' · ' + D.esc(t.name || '') + '</span>' +
         '<div class="big"><b>' + D.esc(String(o.price)) + '</b><span class="meta">د.أ ' + D.esc(t.per || '') + '</span>' + (+o.was > +o.price ? '<s>' + D.esc(String(o.was)) + '</s>' : '') + '</div>' +
@@ -1275,7 +1275,7 @@
       seenWaiting = keys;
     }
     $('#inCnt').hidden = !n; $('#inCnt').textContent = n;
-    document.title = (n ? '(' + n + ') ' : '') + 'لوحة درب';
+    document.title = (n ? '(' + n + ') ' : '') + 'لوحة عطريقك';
     function grp(title, list, card) { return list.length ? '<section class="ingrp"><h2>' + title + '<span class="n">' + list.length + '</span></h2><div class="icards">' + list.map(card).join('') + '</div></section>' : ''; }
     $('#inbox').innerHTML = n ? grp('حجوزات جديدة', wb, bookingCard) + grp('سائقين بدهم يشتغلوا معك', wd, driverCard) + grp('مكاتب بدها تنضم', wo, officeCard)
       : '<p class="inempty">ما في شي بيستنى موافقتك هلّق. أول ما يوصل حجز أو سائق أو مكتب، بينزل هون لحاله.</p>';
@@ -1381,9 +1381,9 @@
   });
 
   /* ---------- alerts ---------- */
-  $('#ntfySub').href = 'ntfy://ntfy.sh/' + ALERT_TOPIC + '?display=' + encodeURIComponent('طلبات وصّل ودرب');
+  $('#ntfySub').href = 'ntfy://ntfy.sh/' + ALERT_TOPIC + '?display=' + encodeURIComponent('طلبات وصّل وعطريقك');
   $('#alertTest').addEventListener('click', function () {
-    fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: ALERT_TOPIC, title: 'درب · تجربة', message: 'هيك بيوصلك تنبيه الحجز الجديد.', priority: 4, tags: ['oncoming_automobile'] }) })
+    fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: ALERT_TOPIC, title: 'عطريقك · تجربة', message: 'هيك بيوصلك تنبيه الحجز الجديد.', priority: 4, tags: ['oncoming_automobile'] }) })
       .then(function (r) { $('#alertMsg').textContent = r.ok ? 'انبعت. لازم يوصلك هلّق عالموبايل.' : 'ما انبعت. جرّب كمان مرة.'; })
       .catch(function () { $('#alertMsg').textContent = 'ما انبعت. تأكد من النت.'; });
   });
