@@ -3,37 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>الدخول · درب</title>
-<meta name="description" content="ادخل لدرب: حسابك كمسافر (مش إجباري)، صفحة السائق، أو لوحة الإدارة.">
-<meta name="theme-color" content="#0D2B2E">
+<title>الدخول · عطريقك</title>
+<meta name="description" content="ادخل لعطريقك: حسابك كمسافر (مش إجباري)، صفحة السائق، أو لوحة الإدارة.">
+<meta name="theme-color" content="#0D3B4C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Lalezar&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=5">
 <style>
   /* three exits off the same road: each door is a road sign, in the colour of who it is for */
   main { padding: 54px 0 80px; background: linear-gradient(to bottom, var(--mist), var(--paper) 360px); }
   .gate-h { max-width: 640px; margin-bottom: 34px; }
-  .gate-h h1 { margin: 0 0 10px; font: 900 clamp(40px, 7vw, 68px)/1.05 var(--display); }
+  .gate-h h1 { margin: 0 0 10px; font: 400 clamp(40px, 7vw, 68px)/1.2 var(--brand); }
   .gate-h p { margin: 0; font-size: 18.5px; color: var(--text-2); }
   .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
   .door { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 26px 24px 22px; border-radius: 22px; text-decoration: none; color: #fff;
-    box-shadow: 0 24px 50px -30px rgba(8, 19, 21, .7), inset 0 0 0 4px rgba(255, 255, 255, .92), inset 0 0 0 7px rgba(0, 0, 0, .1); transition: transform .15s, box-shadow .15s; }
-  .door:hover { transform: translateY(-3px); box-shadow: 0 30px 60px -30px rgba(8, 19, 21, .8), inset 0 0 0 4px rgba(255, 255, 255, .92), inset 0 0 0 7px rgba(0, 0, 0, .1); }
+    box-shadow: 0 24px 50px -30px rgba(6, 36, 48, .7), inset 0 0 0 4px rgba(255, 255, 255, .92), inset 0 0 0 7px rgba(0, 0, 0, .1); transition: transform .15s, box-shadow .15s; }
+  .door:hover { transform: translateY(-3px); box-shadow: 0 30px 60px -30px rgba(6, 36, 48, .8), inset 0 0 0 4px rgba(255, 255, 255, .92), inset 0 0 0 7px rgba(0, 0, 0, .1); }
   .door:focus-visible { outline-offset: 4px; }
   .door .ico { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, .16); }
   .door .ico svg { width: 32px; height: 32px; }
-  .door h2 { margin: 6px 0 0; font: 900 40px/1.1 var(--display); }
+  .door h2 { margin: 6px 0 0; font: 400 40px/1.2 var(--brand); }
   .door p { margin: 0; font-size: 16.5px; line-height: 1.65; opacity: .92; }
   .door .go { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 16px; background: rgba(255, 255, 255, .95); color: var(--ink); }
   .door.trav { background: var(--sign); }
-  .door.drv { background: var(--lane); color: var(--ink); box-shadow: 0 24px 50px -30px rgba(8, 19, 21, .7), inset 0 0 0 4px var(--ink), inset 0 0 0 7px rgba(0, 0, 0, .08); }
-  .door.drv .ico { background: rgba(13, 43, 46, .1); }
+  .door.drv { background: var(--lane); color: var(--ink); box-shadow: 0 24px 50px -30px rgba(6, 36, 48, .7), inset 0 0 0 4px var(--ink), inset 0 0 0 7px rgba(0, 0, 0, .08); }
+  .door.drv .ico { background: rgba(13, 59, 76, .1); }
   .door.drv .go { background: var(--ink); color: #fff; }
   .door.adm { background: var(--ink); }
   .door .tag { position: absolute; top: 18px; inset-inline-end: 18px; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, .2); }
-  .door.drv .tag { background: rgba(13, 43, 46, .12); }
+  .door.drv .tag { background: rgba(13, 59, 76, .12); }
   .under { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 12px; font-size: 15px; color: var(--muted); }
   .under a { color: var(--sign-deep); }
   .signed { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 14px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line-soft); font-size: 15px; }
@@ -45,9 +45,9 @@
 <body>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">درب</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
+    <a class="brand" href="./" aria-label="عطريقك، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">عطريقك</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
     <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="./#routes">الخطوط والمعابر</a><a href="guide.html">دليل المعابر</a><a href="partners.html">اشتغل معنا</a></nav>
-    <a class="wa-btn" data-wa="مرحبا درب" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
+    <a class="wa-btn" data-wa="مرحبا عطريقك" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
   </div>
 </header>
@@ -81,7 +81,7 @@
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v4h-7zM4 13h7v7H4zm9-3h7v10h-7z"/></svg></span>
         <h2>إدارة</h2>
         <p>الحجوزات ودور السائقين، العروض، حالة المعابر والأسعار، والمكاتب.</p>
-        <span class="go">لوحة درب</span>
+        <span class="go">لوحة عطريقك</span>
       </a>
     </div>
     <div class="under">
@@ -95,10 +95,10 @@
 <div class="lanes" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap">
-    <p class="fine" style="margin-top:0;border-top:0;padding-top:0">درب منصة حجز بتوصلك بمكاتب السفريات والسائقين العموميين. <a href="terms.html">الشروط</a> و<a href="privacy.html">الخصوصية</a>.</p>
+    <p class="fine" style="margin-top:0;border-top:0;padding-top:0">عطريقك منصة حجز بتوصلك بمكاتب السفريات والسائقين العموميين. <a href="terms.html">الشروط</a> و<a href="privacy.html">الخصوصية</a>.</p>
   </div>
 </footer>
-<script src="assets/darb.js?v=4"></script>
+<script src="assets/darb.js?v=5"></script>
 <script>
 (function () {
   var D = window.DARB, u = D.me();

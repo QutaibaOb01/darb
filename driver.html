@@ -3,63 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>صفحة السائق · درب</title>
+<title>صفحة السائق · عطريقك</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#081315">
+<meta name="theme-color" content="#062430">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Lalezar&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=5">
 <style>
   /* a page for the road: dark so it does not blind at night, big buttons for a thumb, one thing to do at a time */
   body { background: var(--night); color: #fff; }
   .wrap.narrow { width: min(680px, 100% - 24px); }
-  .dtop { position: sticky; top: 0; z-index: 20; background: rgba(8, 19, 21, .92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .dtop { position: sticky; top: 0; z-index: 20; background: rgba(6, 36, 48, .92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255, 255, 255, .06); }
   .dtop .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
   .dtop .brand { color: #fff; }
   .dtop .brand-word { font-size: 26px; }
-  .dtop .tag { font-size: 13px; color: #9FB4AE; }
-  .dtop .who { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #C9D6D2; }
+  .dtop .tag { font-size: 13px; color: #9FADB4; }
+  .dtop .who { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #C9D2D6; }
   .dtop .who button { border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; border-radius: 10px; padding: 6px 12px; font-size: 14px; }
   main { padding: 18px 0 60px; }
-  .state-msg { text-align: center; padding: 56px 0; color: #CFE0DA; display: grid; gap: 14px; justify-items: center; }
-  .state-msg h1 { margin: 0; font: 900 clamp(32px, 8vw, 44px)/1.2 var(--display); color: #fff; }
+  .state-msg { text-align: center; padding: 56px 0; color: #CFDAE0; display: grid; gap: 14px; justify-items: center; }
+  .state-msg h1 { margin: 0; font: 400 clamp(32px, 8vw, 44px)/1.2 var(--brand); color: #fff; }
   .state-msg p { margin: 0; max-width: 46ch; }
   /* the way in */
   .door { position: relative; display: grid; gap: 18px; justify-items: center; text-align: center; padding: 46px 20px 64px; margin-top: 8px; border-radius: 28px; overflow: hidden;
     background: radial-gradient(120% 80% at 50% 0%, #174248, #0B2023 60%, #050C0D); }
   .door::after { content: ''; position: absolute; inset: auto 0 22px 0; height: 6px; background: repeating-linear-gradient(-90deg, var(--lane) 0 46px, transparent 46px 92px); animation: drv-lane 1.3s linear infinite; }
   @keyframes drv-lane { to { background-position: -92px 0; } }
-  .door h1 { margin: 0; font: 900 clamp(38px, 10vw, 56px)/1.05 var(--display); }
-  .door p { margin: 0; color: #B9CCC6; max-width: 40ch; font-size: 17px; }
+  .door h1 { margin: 0; font: 400 clamp(38px, 10vw, 56px)/1.2 var(--brand); }
+  .door p { margin: 0; color: #B9C6CC; max-width: 40ch; font-size: 17px; }
   .door .btn { min-height: 60px; padding: 12px 28px; font-size: 18px; border-radius: 16px; }
-  .door .fine { font-size: 14px; color: #8FA6A0; }
+  .door .fine { font-size: 14px; color: #8F9EA6; }
   .door .fine a { color: #fff; }
-  .btn-white { background: #fff; color: var(--ink); box-shadow: 0 6px 0 -2px #B9CCC6; }
-  .btn-white:hover { background: #F2F5F1; }
+  .btn-white { background: #fff; color: var(--ink); box-shadow: 0 6px 0 -2px #B9C6CC; }
+  .btn-white:hover { background: #F1F5F7; }
   /* who he is */
   .me { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 16px 18px; border-radius: 20px; background: rgba(255, 255, 255, .05); margin-bottom: 18px; }
   .me h1 { margin: 0; font: 900 28px/1.2 var(--display); }
-  .me span { color: #B9CCC6; font-size: 14.5px; }
+  .me span { color: #B9C6CC; font-size: 14.5px; }
   .me .lt-plate { grid-row: span 2; }
   .sec-t { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 12px; font: 800 20px/1.3 var(--display); }
-  .sec-t small { font: 400 14px var(--ui); color: #8FA6A0; }
-  .empty-j { padding: 22px; border-radius: 18px; background: rgba(255, 255, 255, .04); color: #B9CCC6; text-align: center; }
+  .sec-t small { font: 400 14px var(--ui); color: #8F9EA6; }
+  .empty-j { padding: 22px; border-radius: 18px; background: rgba(255, 255, 255, .04); color: #B9C6CC; text-align: center; }
   /* a trip */
   .job { display: grid; gap: 14px; padding: 18px; border-radius: 24px; background: var(--ink); margin-bottom: 16px; scroll-margin-top: 80px; border: 2px solid transparent; }
   .job.focus { border-color: var(--lane); }
   .job[data-state="pending"] { background: linear-gradient(160deg, #1C4A4F, var(--ink) 60%); }
   .job-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
   .job-h .code { font: 800 20px/1 var(--led); color: var(--lane); direction: ltr; }
-  .job-h .when { margin-inline-start: auto; font-size: 14px; color: #CFE0DA; }
+  .job-h .when { margin-inline-start: auto; font-size: 14px; color: #CFDAE0; }
   .chipst { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, .1); }
   .chipst.new { background: var(--lane); color: var(--ink); }
   .chipst.ok { background: var(--sign); }
   .chipst.go { background: var(--open); color: #04210F; }
-  .job h2 { margin: 0; font: 900 clamp(28px, 7vw, 38px)/1.15 var(--display); }
-  .vias { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 14px; color: #CFE0DA; }
+  .job h2 { margin: 0; font: 400 clamp(28px, 7vw, 38px)/1.2 var(--brand); }
+  .vias { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 14px; color: #CFDAE0; }
   .vias span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
   .facts { display: grid; border-radius: 16px; overflow: hidden; background: var(--paper); color: var(--ink); }
   .facts div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 11px 14px; font-size: 16px; }
@@ -78,7 +78,7 @@
   .why input[type="radio"] { width: 20px; height: 20px; accent-color: var(--lane); }
   .why input[type="text"] { min-height: 46px; border-radius: 12px; border: 0; padding: 8px 12px; font-size: 16px; color: var(--ink); }
   .contact { display: grid; gap: 10px; padding: 14px; border-radius: 18px; background: rgba(255, 255, 255, .06); }
-  .contact h3 { margin: 0; font: 800 17px/1.3 var(--display); color: #CFE0DA; }
+  .contact h3 { margin: 0; font: 800 17px/1.3 var(--display); color: #CFDAE0; }
   .person { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .person b { font-size: 19px; }
   .person .num { color: #fff; }
@@ -92,7 +92,7 @@
   .share .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .share .stats div { display: grid; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
   .share .stats b { font: 800 28px/1 var(--led); color: var(--lane); }
-  .share .stats span { font-size: 12.5px; color: #9FB4AE; }
+  .share .stats span { font-size: 12.5px; color: #9FADB4; }
   .share .map { height: 260px; border-radius: 16px; }
   .share-info, .share-foot { display: grid; gap: 10px; }
   .share .m-clock { display: none; }
@@ -107,16 +107,16 @@
   .done-card h3 { margin: 0; font: 900 24px/1.3 var(--display); }
   .done-card p { margin: 0; color: #E3EFEA; }
   .past { display: grid; gap: 8px; }
-  .past a, .past div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .04); color: #CFE0DA; text-decoration: none; font-size: 15px; }
-  .past .code { font: 700 17px/1 var(--led); color: #9FB4AE; direction: ltr; }
-  .past .r { margin-inline-start: auto; font-size: 13px; color: #8FA6A0; }
+  .past a, .past div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .04); color: #CFDAE0; text-decoration: none; font-size: 15px; }
+  .past .code { font: 700 17px/1 var(--led); color: #9FADB4; direction: ltr; }
+  .past .r { margin-inline-start: auto; font-size: 13px; color: #8F9EA6; }
   .err-box { padding: 12px 14px; border-radius: 14px; background: rgba(229, 67, 46, .16); color: #FFD9D2; }
 </style>
 </head>
 <body>
 <header class="dtop">
   <div class="wrap narrow">
-    <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="34" height="34"><span class="brand-word">درب</span></a>
+    <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="34" height="34"><span class="brand-word">عطريقك</span></a>
     <span class="tag">صفحة السائق</span>
     <div class="who" id="who" hidden><span id="whoName"></span><button type="button" id="outBtn">اطلع</button></div>
   </div>
@@ -131,15 +131,15 @@
     <p>ادخل بحساب Google اللي سجّلناه إلك. بتشوف الرحلات اللي إجتك وبترد عليها، وبتعطي أهل المسافر موقعك وإنت عالطريق.</p>
     <button class="btn btn-white" type="button" id="inBtn">ادخل بحساب Google</button>
     <p class="err-box" id="inErr" hidden></p>
-    <p class="fine">لسا ما سجّلناك؟ <a href="partners.html#driver">سجّل كسائق</a>، أو <a data-wa="مرحبا درب، أنا سائق وبدي أشتغل معكم" href="https://wa.me/962798313778" target="_blank" rel="noopener">ابعتلنا إيميلك عالواتساب</a>.</p>
+    <p class="fine">لسا ما سجّلناك؟ <a href="partners.html#driver">سجّل كسائق</a>، أو <a data-wa="مرحبا عطريقك، أنا سائق وبدي أشتغل معكم" href="https://wa.me/962798313778" target="_blank" rel="noopener">ابعتلنا إيميلك عالواتساب</a>.</p>
   </section>
 
   <section class="state-msg" id="stranger" hidden>
     <h1>هالإيميل مش مسجّل عنا</h1>
     <p id="strangerP">فايت بـ<b class="num" id="strangerEmail"></b>، وما في سائق بهالإيميل. إذا سجّلناك بإيميل تاني، اطلع وادخل فيه. وإذا لسا، سجّل من هون، وأول ما نوافق بتطلعلك رحلاتك.</p>
-    <p id="strangerBlocked" hidden>ما قدرنا نفتح رحلاتك هلّق. احكي درب ليتأكدوا من إعدادات الصفحة، وجرّب كمان شوي.</p>
+    <p id="strangerBlocked" hidden>ما قدرنا نفتح رحلاتك هلّق. احكي عطريقك ليتأكدوا من إعدادات الصفحة، وجرّب كمان شوي.</p>
     <a class="btn btn-go" id="strangerJoin" href="partners.html#driver">سجّل كسائق بهالإيميل</a>
-    <a class="btn btn-wa" id="strangerWa" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكي درب</a>
+    <a class="btn btn-wa" id="strangerWa" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكي عطريقك</a>
     <button class="btn btn-ghost" type="button" id="strangerOut">اطلع وجرّب حساب تاني</button>
   </section>
 
@@ -158,10 +158,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="assets/darb.js?v=4"></script>
-<script src="assets/map.js?v=4"></script>
-<script src="assets/roads.js?v=4"></script>
-<script src="assets/live-map.js?v=4"></script>
+<script src="assets/darb.js?v=5"></script>
+<script src="assets/map.js?v=5"></script>
+<script src="assets/roads.js?v=5"></script>
+<script src="assets/live-map.js?v=5"></script>
 <script>
 (function () {
   'use strict';
@@ -233,12 +233,12 @@
       $('#stranger h1').textContent = blocked ? 'صفحة السائقين لسا عم تتجهّز' : 'هالإيميل مش مسجّل عنا';
       $('#strangerP').hidden = blocked; $('#strangerBlocked').hidden = !blocked; $('#strangerJoin').hidden = blocked;
       $('#strangerJoin').href = 'partners.html?email=' + encodeURIComponent(email) + '#driver';
-      $('#strangerWa').href = D.waLink(blocked ? 'مرحبا درب، صفحة السائق ما فتحت معي. إيميلي: ' + email : 'مرحبا درب، أنا سائق وبدي أشتغل معكم. إيميلي: ' + email);
+      $('#strangerWa').href = D.waLink(blocked ? 'مرحبا عطريقك، صفحة السائق ما فتحت معي. إيميلي: ' + email : 'مرحبا عطريقك، أنا سائق وبدي أشتغل معكم. إيميلي: ' + email);
       return;
     }
     show('#app');
     var p = profile || {};
-    $('#meCard').innerHTML = '<div><h1>' + D.esc(p.name || user.displayName || '') + '</h1><span>' + D.esc([vehName(p.veh), p.office || (profile ? 'سائق عمومي' : '')].filter(Boolean).join(' · ')) + (p.trips ? ' · ' + p.trips + ' رحلات مع درب' : '') + '</span></div>' +
+    $('#meCard').innerHTML = '<div><h1>' + D.esc(p.name || user.displayName || '') + '</h1><span>' + D.esc([vehName(p.veh), p.office || (profile ? 'سائق عمومي' : '')].filter(Boolean).join(' · ')) + (p.trips ? ' · ' + p.trips + ' رحلات مع عطريقك' : '') + '</span></div>' +
       (p.plate ? '<span class="lt-plate"><small>رقم السيارة</small><b>' + D.esc(p.plate) + '</b></span>' : '') +
       (p.on === false ? '<span style="grid-column:1/-1;color:#FFC24D">إنت موقّف هلّق، ما رح يجيك دور لحد ما ترجع. احكينا إذا رجعت.</span>' : '');
     var live = jobs.filter(function (j) { var s = stateOf(j); return (s === 'accepted' || s === 'moving') && (j.date >= D.todayYMD(-2) || s === 'moving'); }).sort(byDate);
@@ -286,11 +286,11 @@
         '<a class="btn btn-ghost" href="tel:+' + num + '">اتصل</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + num + '?text=' + encodeURIComponent(waText) + '">واتساب</a></span></div>' : '';
     };
     var me = (profile && profile.name) || j.driverName || '', link = D.SITE_URL + 'follow.html#' + (j.live || '');
-    var hiCust = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق درب لرحلتك ' + routeOf(j) + ' ' + dayText(j.date) + (j.depart ? '، الانطلاق ' + j.depart : '') + '. هاد رقمي، احكيني إذا بدك شي.';
-    var hiFam = 'مرحبا، أنا ' + me + ' سائق درب، جايب ' + (c.name || 'المسافر') + ' ' + routeOf(j) + '. هلّق ببعتلكم موقعي المباشر هون عالواتساب' + (j.live ? '، ومن هالرابط كمان بتشوفوا وين صرنا وإيمتى منوصل: ' + link : '.');
+    var hiCust = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق عطريقك لرحلتك ' + routeOf(j) + ' ' + dayText(j.date) + (j.depart ? '، الانطلاق ' + j.depart : '') + '. هاد رقمي، احكيني إذا بدك شي.';
+    var hiFam = 'مرحبا، أنا ' + me + ' سائق عطريقك، جايب ' + (c.name || 'المسافر') + ' ' + routeOf(j) + '. هلّق ببعتلكم موقعي المباشر هون عالواتساب' + (j.live ? '، ومن هالرابط كمان بتشوفوا وين صرنا وإيمتى منوصل: ' + link : '.');
     var h = '<article class="job" id="job-' + D.esc(j.tk) + '" data-tk="' + D.esc(j.tk) + '" data-state="' + s + '">' +
       head(j, s === 'moving' ? '<span class="chipst go">عالطريق</span>' : '<span class="chipst ok">رحلتك</span>') + facts(j) +
-      '<div class="contact"><h3>المسافر</h3>' + (c.loading ? '<span>عم نجيب الاسم والرقم…</span>' : (person('', c.name, cust, hiCust) || '<span>ما وصلنا رقمه، احكي درب.</span>')) +
+      '<div class="contact"><h3>المسافر</h3>' + (c.loading ? '<span>عم نجيب الاسم والرقم…</span>' : (person('', c.name, cust, hiCust) || '<span>ما وصلنا رقمه، احكي عطريقك.</span>')) +
       (c.pin ? '<a class="btn btn-go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.pin) + '" style="min-height:52px">دلّني عالبيت</a>' : '') + '</div>';
     /* WhatsApp live location to the family, from his own phone: the steps, then the chat opens ready */
     var famLabel = fam ? 'أهل المسافر' : '';
@@ -298,7 +298,7 @@
       '<ol><li>اكبس الزر، بينفتح الواتساب والرسالة جاهزة. ابعتها.</li><li>بنفس المحادثة: كبسة المشبك 📎 (بالآيفون +) ثم «الموقع».</li><li>اختار «مشاركة الموقع المباشر»، وخلّيها 8 ساعات، وابعت.</li></ol>' +
       ((fam || cust) ? '<a class="btn btn-wa" target="_blank" rel="noopener" data-act="wa-live" href="https://wa.me/' + (fam || cust) + '?text=' + encodeURIComponent(fam ? hiFam : hiCust + (j.live ? ' ومن هالرابط بيتابعوا أهلك الرحلة: ' + link : '')) + '">' + (fam ? 'افتح واتساب ' + famLabel : 'افتح واتساب المسافر') + '</a>' : '') + '</div>';
     if (s === 'moving') h += '<div class="share" data-share="' + D.esc(j.tk) + '"><div class="share-info"></div><div class="map" data-map></div><div class="share-foot"></div></div>';
-    else h += '<div class="acts"><button class="btn btn-go" type="button" data-act="go">انطلقنا</button><p style="margin:0;color:#9FB4AE;font-size:14px;text-align:center">بتكبسها لما تتحرك. صفحة الأهل بتبلّش تورجيهم وين صرت.</p></div>';
+    else h += '<div class="acts"><button class="btn btn-go" type="button" data-act="go">انطلقنا</button><p style="margin:0;color:#9FADB4;font-size:14px;text-align:center">بتكبسها لما تتحرك. صفحة الأهل بتبلّش تورجيهم وين صرت.</p></div>';
     if (s === 'moving') h += '<div class="acts"><button class="btn btn-sign" type="button" data-act="arrive">' + (asking['arr' + j.tk] ? 'متأكد؟ اكبس كمان مرة' : 'وصلنا') + '</button></div>';
     return h + '</article>';
   }
@@ -306,7 +306,7 @@
   /* ---------- answering ---------- */
   function jobOf(el) { var c = el.closest('[data-tk]'); return c ? jobs.filter(function (j) { return j.tk === c.dataset.tk; })[0] : null; }
   function ping(j, verb, extra) {
-    D.alertOwner('درب · ' + (j.driverName || 'السائق') + ' ' + verb + ' ' + j.code, routeOf(j) + '، ' + D.fmtDate(j.date) + (extra ? '، ' + extra : ''));
+    D.alertOwner('عطريقك · ' + (j.driverName || 'السائق') + ' ' + verb + ' ' + j.code, routeOf(j) + '، ' + D.fmtDate(j.date) + (extra ? '، ' + extra : ''));
   }
   function answer(j, resp, reason) {
     busy[j.tk] = true; paint();

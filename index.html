@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>درب · سفر بري بين الأردن وسوريا ولبنان والسعودية</title>
+<title>عطريقك · سفر بري بين الأردن وسوريا ولبنان والسعودية</title>
 <meta name="description" content="احجز مقعد أو سيارة كاملة أو باص من عمّان والزرقاء وإربد للشام وبيروت والقريات وبالعكس، وشوف حالة المعابر على خريطة حيّة. التأكيد عالواتساب والدفع CliQ أو كاش.">
-<meta name="theme-color" content="#0D2B2E">
+<meta name="theme-color" content="#0D3B4C">
 <meta property="og:type" content="website">
-<meta property="og:title" content="درب · طالع لوين؟ الشام، بيروت، القريات">
+<meta property="og:title" content="عطريقك · طالع لوين؟ الشام، بيروت، القريات">
 <meta property="og:description" content="سفر بري بين الأردن وسوريا ولبنان والسعودية، والمعابر أول بأول.">
 <meta property="og:image" content="https://qutaibaob01.github.io/darb/og.png">
 <meta property="og:url" content="https://qutaibaob01.github.io/darb/">
@@ -19,8 +19,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Lalezar&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=5">
 <style>
   /* ---------- hero: the real map fills the screen, the question and the sign sit over it ---------- */
   .hero { position: relative; background: var(--night); }
@@ -28,11 +28,11 @@
   .hero .map { position: absolute; inset: 0; border-radius: 0; box-shadow: none; }
   .hero-over { position: relative; z-index: 2; min-height: inherit; display: grid; grid-template-columns: minmax(360px, 452px) 1fr; align-content: start; gap: 14px 0; padding-block: 24px 40px; pointer-events: none; }
   .hero-over > * { pointer-events: auto; grid-column: 1; }
-  .hero-copy { padding: 22px 24px 18px; border-radius: 22px; background: rgba(8, 19, 21, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .75); }
-  .hero h1 { margin: 0 0 8px; font: 900 clamp(50px, 5.4vw, 82px)/.98 var(--display); color: #fff; }
+  .hero-copy { padding: 22px 24px 18px; border-radius: 22px; background: rgba(6, 36, 48, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .75); }
+  .hero h1 { margin: 0 0 8px; font: 400 clamp(50px, 5.4vw, 82px)/1.12 var(--brand); color: #fff; }
   .hero h1 .q { color: var(--lane); }
-  .hero .lead { margin: 0; font-size: 16.5px; color: #D3E0DC; }
-  .live { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 12px 0 0; font-size: 13.5px; color: #B9CCC6; }
+  .hero .lead { margin: 0; font-size: 16.5px; color: #D3DCE0; }
+  .live { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 12px 0 0; font-size: 13.5px; color: #B9C6CC; }
   .live b { color: #fff; font-weight: 600; }
   .live a { color: var(--lane); font-weight: 600; }
   .dotlive { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF4D4D; margin-inline-end: 7px; vertical-align: 1px; animation: livep 1.8s infinite; }
@@ -127,20 +127,20 @@
   .board::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px); }
   .board-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 6px 6px 10px; scrollbar-width: none; }
   .board-tabs::-webkit-scrollbar { display: none; }
-  .board-tabs span { align-self: center; color: #7F958F; font-size: 14px; padding-inline-end: 6px; white-space: nowrap; }
-  .board-tabs button { flex: none; font: 700 23px/1 var(--led); color: #9EB4AE; background: transparent; border: 1.5px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 10px 16px 9px; }
+  .board-tabs span { align-self: center; color: #7F8E95; font-size: 14px; padding-inline-end: 6px; white-space: nowrap; }
+  .board-tabs button { flex: none; font: 700 23px/1 var(--led); color: #9EADB4; background: transparent; border: 1.5px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 10px 16px 9px; }
   .board-tabs button:hover { color: #fff; border-color: rgba(255, 255, 255, .3); }
   .board-tabs button[aria-selected="true"] { color: var(--night); background: var(--lane); border-color: var(--lane); }
   .brow { display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(0, 1.8fr) minmax(90px, .7fr) minmax(110px, .8fr) auto; align-items: center; gap: 14px; width: 100%; text-align: start; background: transparent; border: 0; border-top: 1px dashed rgba(255, 255, 255, .1); padding: 16px 12px; color: #fff; border-radius: 12px; }
   .brow:hover { background: rgba(255, 255, 255, .04); }
   .brow > span { display: block; }
-  .b-to { font: 800 34px/1 var(--led); color: var(--lane); text-shadow: 0 0 14px rgba(255, 198, 41, .45); }
-  .b-to small { display: block; margin-top: 6px; font: 400 13px/1 var(--ui); color: #8FA6A0; text-shadow: none; }
-  .b-via { display: flex !important; flex-wrap: wrap; gap: 8px 14px; font-size: 14.5px; color: #CFE0DA; }
+  .b-to { font: 800 34px/1 var(--led); color: var(--lane); text-shadow: 0 0 14px rgba(255, 182, 39, .45); }
+  .b-to small { display: block; margin-top: 6px; font: 400 13px/1 var(--ui); color: #8F9EA6; text-shadow: none; }
+  .b-via { display: flex !important; flex-wrap: wrap; gap: 8px 14px; font-size: 14.5px; color: #CFDAE0; }
   .b-via span { display: inline-flex; align-items: center; gap: 7px; }
   .b-via .light { width: 8px; height: 8px; }
   .b-time, .b-price { font: 700 26px/1 var(--led); color: #EAF3EF; white-space: nowrap; }
-  .b-time small, .b-price small { display: block; margin-top: 6px; font: 400 12.5px/1 var(--ui); color: #8FA6A0; }
+  .b-time small, .b-price small { display: block; margin-top: 6px; font: 400 12.5px/1 var(--ui); color: #8F9EA6; }
   .b-go { font: 600 15px/1 var(--ui); background: var(--sign); color: #fff; border-radius: 12px; padding: 12px 16px; white-space: nowrap; }
   .brow:hover .b-go { background: #00855A; }
   .brow.roll > span { animation: roll .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
@@ -152,12 +152,12 @@
   .xcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
   .xcard { border-radius: var(--r-m); padding: 18px 18px 16px; background: var(--ink-2); border: 1px solid rgba(255, 255, 255, .07); display: grid; gap: 8px; align-content: start; }
   .xcard h3 { margin: 0; font: 800 20px/1.3 var(--display); color: #fff; display: flex; align-items: center; gap: 10px; }
-  .xcard .sides { font-size: 13px; color: #8FA6A0; }
+  .xcard .sides { font-size: 13px; color: #8F9EA6; }
   .xcard .st { font: 800 34px/1 var(--led); color: var(--open); }
   .xcard[data-state="busy"] .st { color: var(--busy); }
   .xcard[data-state="closed"] .st { color: #FF6A55; }
-  .xcard p { margin: 0; font-size: 14.5px; color: #CFE0DA; line-height: 1.65; }
-  .xcard .when { font-size: 12.5px; color: #8FA6A0; }
+  .xcard p { margin: 0; font-size: 14.5px; color: #CFDAE0; line-height: 1.65; }
+  .xcard .when { font-size: 12.5px; color: #8F9EA6; }
   @media (max-width: 900px) { .xcards { grid-template-columns: 1fr; } }
 
   /* ---------- three vehicles ---------- */
@@ -187,11 +187,11 @@
   .offers-top .lead { margin: 0; color: var(--ink); }
   .offer-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(286px, 340px); gap: 14px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
   .offer { scroll-snap-align: start; display: grid; gap: 10px; align-content: start; border-radius: 22px; padding: 18px 18px 16px; background: var(--ink); color: #fff; box-shadow: 0 24px 44px -26px rgba(0, 0, 0, .75); }
-  .o-when { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #CFE0DA; }
+  .o-when { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #CFDAE0; }
   .o-when b { font: 700 19px/1 var(--led); color: var(--lane); }
   .offer h3 { margin: 0; display: flex; align-items: center; gap: 10px; font: 900 26px/1.2 var(--display); }
   .offer h3 i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-  .o-veh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #CFE0DA; }
+  .o-veh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #CFDAE0; }
   .o-veh svg { width: 48px; height: 23px; color: #fff; }
   .o-seats { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .o-seats i { width: 14px; height: 14px; border-radius: 4px; background: var(--lane); }
@@ -199,9 +199,9 @@
   .o-seats b { margin-inline-start: 6px; font-size: 14px; font-weight: 600; }
   .o-price { display: flex; align-items: baseline; gap: 8px; }
   .o-price b { font: 800 48px/1 var(--led); color: var(--lane); }
-  .o-price span { font-size: 14px; color: #CFE0DA; }
-  .o-price s { font: 600 24px/1 var(--led); color: #87A099; }
-  .o-note { margin: 0; font-size: 14px; color: #CFE0DA; }
+  .o-price span { font-size: 14px; color: #CFDAE0; }
+  .o-price s { font: 600 24px/1 var(--led); color: #8798A0; }
+  .o-note { margin: 0; font-size: 14px; color: #CFDAE0; }
   .offer .btn { width: 100%; }
 
   /* ---------- how it goes, four steps in order ---------- */
@@ -217,7 +217,7 @@
   .papers { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 22px; align-items: start; }
   .pick { display: grid; gap: 14px; position: sticky; top: 130px; }
   .pick .f select { font-weight: 600; }
-  .paper { border-radius: var(--r-l); padding: 26px; background: var(--paper); border: 1.5px solid var(--line-soft); box-shadow: 0 24px 50px -36px rgba(13, 43, 46, .4); }
+  .paper { border-radius: var(--r-l); padding: 26px; background: var(--paper); border: 1.5px solid var(--line-soft); box-shadow: 0 24px 50px -36px rgba(13, 59, 76, .4); }
   .paper h3 { margin: 0 0 14px; font: 800 24px/1.35 var(--display); }
   .paper ul { margin: 0; padding: 0 20px 0 0; display: grid; gap: 10px; }
   .paper li { line-height: 1.75; }
@@ -247,7 +247,7 @@
 
   /* ---------- for transport offices ---------- */
   .band { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center; }
-  .band h2 { margin: 0 0 8px; font: 900 clamp(30px, 4vw, 46px)/1.1 var(--display); }
+  .band h2 { margin: 0 0 8px; font: 400 clamp(30px, 4vw, 46px)/1.2 var(--brand); }
   .band p { margin: 0; max-width: 60ch; font-size: 17px; }
   @media (max-width: 760px) { .band { grid-template-columns: 1fr; } }
 
@@ -260,7 +260,7 @@
   .faq summary::after { content: "+"; margin-inline-start: auto; font: 700 28px/1 var(--led); color: var(--sign); }
   .faq details[open] summary::after { content: "−"; }
   .faq details p { margin: 0 0 18px; color: var(--text-2); }
-  .ask { border-radius: var(--r-l); padding: 26px; background: var(--ink); color: #D8E5E0; }
+  .ask { border-radius: var(--r-l); padding: 26px; background: var(--ink); color: #D8E1E5; }
   .ask h3 { margin: 0 0 8px; font: 800 24px/1.3 var(--display); color: #fff; }
   .ask p { margin: 0 0 16px; }
   @media (max-width: 900px) { .faqwrap { grid-template-columns: 1fr; } }
@@ -275,7 +275,7 @@
   .sum div:nth-child(odd) { background: var(--mist); }
   .sum .k { color: var(--muted); }
   .sum .v { font-weight: 500; }
-  .estbox { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-radius: var(--r-m); background: var(--ink); color: #CFE0DA; }
+  .estbox { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-radius: var(--r-m); background: var(--ink); color: #CFDAE0; }
   .estbox b { font: 800 36px/1 var(--led); color: var(--lane); }
   .estbox span { font-size: 14px; }
   .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
@@ -306,7 +306,7 @@
   .door-copy .lead { max-width: 46ch; }
   .door-fee { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 14px; border-radius: 999px; background: var(--sign-soft); color: var(--sign-deep); font-weight: 600; }
   .door-road { position: relative; display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 0; padding: 92px 26px 46px; border-radius: var(--r-l); background: var(--ink); color: #fff; overflow: hidden; }
-  .door-road::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 80% at 100% 0%, rgba(0, 112, 74, .35), transparent 70%), radial-gradient(50% 70% at 0% 100%, rgba(255, 198, 41, .14), transparent 70%); }
+  .door-road::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 80% at 100% 0%, rgba(20, 94, 120, .35), transparent 70%), radial-gradient(50% 70% at 0% 100%, rgba(255, 182, 39, .14), transparent 70%); }
   .dr-end { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; width: 96px; text-align: center; font-size: 14px; line-height: 1.35; }
   .dr-end .ico { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .6); }
   .dr-end.to .ico { background: var(--lane); }
@@ -318,7 +318,7 @@
   .dr-gate .booth { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 0; }
   .dr-gate .booth b { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 8px; background: var(--sign); color: #fff; font: 800 14px/1.2 var(--display); white-space: nowrap; box-shadow: inset 0 0 0 2px #fff, 0 8px 18px -8px rgba(0, 0, 0, .6); }
   .dr-gate .booth i { width: 10px; height: 10px; border-radius: 50%; background: var(--open); box-shadow: 0 0 10px var(--open); }
-  .dr-gate .booth::after { content: ''; width: 4px; height: 26px; background: #9FB4AE; }
+  .dr-gate .booth::after { content: ''; width: 4px; height: 26px; background: #9FADB4; }
   .dr-car { position: absolute; z-index: 3; top: calc(50% + 23px); right: 112px; width: 66px; transform: translate(50%, -64%); color: #fff; animation: dr-drive 9s ease-in-out infinite; }
   .dr-car svg { width: 66px; height: auto; transform: scaleX(1); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
   @keyframes dr-drive {
@@ -342,13 +342,13 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="v-gmc" viewBox="0 0 64 30"><path fill="currentColor" d="M2 21.5v-7c0-1.7 1.1-3.1 2.8-3.5l6.6-1.5L17 3.6C18 2.6 19.3 2 20.7 2H57c2.8 0 5 2.2 5 5v14.5c0 1.4-1.1 2.5-2.5 2.5h-55C3.1 24 2 22.9 2 21.5z"/><path d="M22 1.1h33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path fill="#fff" opacity=".88" d="M13.6 9.8l5.6-5.4h8.6v5.4zM30 4.4h12.5v5.4H30zM44.8 4.4h12.4v5.4H44.8z"/><rect x="2.6" y="12.6" width="3.2" height="2.2" rx="1" fill="#FFE08A"/><rect x="59" y="12.4" width="2.4" height="3.4" rx="1" fill="#E0322A"/><circle cx="15" cy="24" r="5.1" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="15" cy="24" r="1.8" fill="#fff"/><circle cx="49" cy="24" r="5.1" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="49" cy="24" r="1.8" fill="#fff"/></symbol>
   <symbol id="v-car" viewBox="0 0 64 30"><path fill="currentColor" d="M2 21v-3.6c0-1.5 1-2.8 2.5-3.2l9-2.3 6.6-6C21.3 4.7 22.8 4 24.5 4H40c1.6 0 3.1.6 4.2 1.8l5.6 5.9 8.6 1.6c2 .4 3.6 2.2 3.6 4.3V21c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".88" d="M16.6 11.6l5.4-5h7.6v5zM31.8 6.6h7.8c1 0 1.9.4 2.6 1.1l3.6 3.9H31.8z"/><rect x="26" y="1" width="6" height="3" rx="1" fill="#fff" stroke="currentColor" stroke-width=".8"/><rect x="2.6" y="15" width="3" height="2" rx="1" fill="#FFE08A"/><rect x="59.4" y="14.6" width="2.2" height="3" rx="1" fill="#E0322A"/><circle cx="14" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="14" cy="24" r="1.7" fill="#fff"/><circle cx="50" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="24" r="1.7" fill="#fff"/></symbol>
-  <symbol id="v-bus" viewBox="0 0 64 30"><path fill="currentColor" d="M2 21V5.5C2 3.6 3.6 2 5.5 2H59c1.7 0 3 1.3 3 3v16c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".88" d="M3.8 4.6h4.6v8.6H3.8zM10.4 4.6h6v6.2h-6zM18.2 4.6h6v6.2h-6zM26 4.6h6v6.2h-6zM33.8 4.6h6v6.2h-6zM41.6 4.6h6v6.2h-6zM49.4 4.6h6v6.2h-6z"/><rect x="2" y="13.6" width="60" height="2.4" fill="#FFC629"/><rect x="10.4" y="13.4" width="5" height="8.4" rx=".8" fill="#fff" opacity=".55"/><rect x="2.4" y="17" width="2.6" height="2.4" rx="1" fill="#FFE08A"/><circle cx="13" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="13" cy="24" r="1.7" fill="#fff"/><circle cx="51" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="51" cy="24" r="1.7" fill="#fff"/></symbol>
+  <symbol id="v-bus" viewBox="0 0 64 30"><path fill="currentColor" d="M2 21V5.5C2 3.6 3.6 2 5.5 2H59c1.7 0 3 1.3 3 3v16c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".88" d="M3.8 4.6h4.6v8.6H3.8zM10.4 4.6h6v6.2h-6zM18.2 4.6h6v6.2h-6zM26 4.6h6v6.2h-6zM33.8 4.6h6v6.2h-6zM41.6 4.6h6v6.2h-6zM49.4 4.6h6v6.2h-6z"/><rect x="2" y="13.6" width="60" height="2.4" fill="#FFB627"/><rect x="10.4" y="13.4" width="5" height="8.4" rx=".8" fill="#fff" opacity=".55"/><rect x="2.4" y="17" width="2.6" height="2.4" rx="1" fill="#FFE08A"/><circle cx="13" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="13" cy="24" r="1.7" fill="#fff"/><circle cx="51" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="51" cy="24" r="1.7" fill="#fff"/></symbol>
 </svg>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية">
+    <a class="brand" href="./" aria-label="عطريقك، الصفحة الرئيسية">
       <img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40">
-      <span><span class="brand-word">درب</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span>
+      <span><span class="brand-word">عطريقك</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span>
     </a>
     <nav class="nav" aria-label="الأقسام">
       <a href="#book">احجز</a>
@@ -360,7 +360,7 @@
       <a href="#mine" id="mineLink" hidden>حجوزاتي</a>
     </nav>
     <a class="me-btn" id="meBtn" href="login.html"><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.5-8 5.5V21h16v-1.5c0-3-3.6-5.5-8-5.5z"/></svg></span><span class="t">دخول</span></a>
-    <a class="wa-btn" data-wa="مرحبا درب، عندي سؤال" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
+    <a class="wa-btn" data-wa="مرحبا عطريقك، عندي سؤال" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
   </div>
   <div class="xbar" role="status" aria-label="حالة المعابر">
@@ -594,8 +594,8 @@
   <section class="offices" id="offices" hidden aria-labelledby="offTitle">
     <div class="wrap offices-top">
       <div>
-        <h2 class="h2" id="offTitle">مكاتب عالخط مع درب</h2>
-        <p class="lead">مكاتب سفريات وجمسات وباصات معروفة عالخطوط. بتحجز من درب، والمكتب نفسه بيوصلك، ونحنا معك لحد ما توصل.</p>
+        <h2 class="h2" id="offTitle">مكاتب عالخط مع عطريقك</h2>
+        <p class="lead">مكاتب سفريات وجمسات وباصات معروفة عالخطوط. بتحجز من عطريقك، والمكتب نفسه بيوصلك، ونحنا معك لحد ما توصل.</p>
       </div>
       <div class="off-count"><b class="num" id="offCount">0</b><span id="offCountTxt">مكاتب</span></div>
     </div>
@@ -606,7 +606,7 @@
     <div class="wrap band">
       <div>
         <h2>عندك مكتب سفريات، أو إنت سائق عمومي لحالك؟</h2>
-        <p>سجّل مع درب واستلم حجوزات جاهزة على خطوطك بين الأردن وسوريا ولبنان والسعودية، وبيجيك دورك بالترتيب. بتضل تشتغل متل ما بتشتغل، وعمولتنا بس عالحجز اللي بيكمل.</p>
+        <p>سجّل مع عطريقك واستلم حجوزات جاهزة على خطوطك بين الأردن وسوريا ولبنان والسعودية، وبيجيك دورك بالترتيب. بتضل تشتغل متل ما بتشتغل، وعمولتنا بس عالحجز اللي بيكمل.</p>
       </div>
       <a class="btn btn-ink" href="partners.html">سجّل معنا</a>
     </div>
@@ -628,7 +628,7 @@
         <aside class="ask">
           <h3>ما لقيت جوابك؟</h3>
           <p>اسألنا عالواتساب، منرد بسرعة. وإذا سؤالك عن الحدود، اكتبلنا جوازك ووين رايح.</p>
-          <a class="btn btn-go" data-wa="مرحبا درب، عندي سؤال" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg>اسألنا</a>
+          <a class="btn btn-go" data-wa="مرحبا عطريقك، عندي سؤال" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg>اسألنا</a>
         </aside>
       </div>
     </div>
@@ -640,7 +640,7 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">درب</span><span class="brand-sub">سفر بري بين الأردن وسوريا ولبنان والسعودية</span></span></a>
+        <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">عطريقك</span><span class="brand-sub">سفر بري بين الأردن وسوريا ولبنان والسعودية</span></span></a>
         <p>منوصلك بمكاتب السفريات على خطوط عمّان والزرقاء وإربد والشام وبيروت والقريات، ومنضل معك لحد ما توصل.</p>
       </div>
       <div>
@@ -649,10 +649,10 @@
       </div>
       <div>
         <h4>تواصل</h4>
-        <ul><li><a data-wa="مرحبا درب" href="https://wa.me/962798313778" target="_blank" rel="noopener">واتساب</a></li><li><a href="terms.html">شروط الحجز والإلغاء</a></li><li><a href="privacy.html">الخصوصية</a></li></ul>
+        <ul><li><a data-wa="مرحبا عطريقك" href="https://wa.me/962798313778" target="_blank" rel="noopener">واتساب</a></li><li><a href="terms.html">شروط الحجز والإلغاء</a></li><li><a href="privacy.html">الخصوصية</a></li></ul>
       </div>
     </div>
-    <p class="fine">درب منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. المعلومات عن المعابر والفيزا للتوضيح وبتتغير، تأكد منها قبل السفر.</p>
+    <p class="fine">عطريقك منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. المعلومات عن المعابر والفيزا للتوضيح وبتتغير، تأكد منها قبل السفر.</p>
   </div>
 </footer>
 
@@ -772,10 +772,10 @@
   </div>
 </dialog>
 
-<script src="assets/darb.js?v=4"></script>
-<script src="assets/map.js?v=4"></script>
-<script src="assets/roads.js?v=4"></script>
-<script src="assets/live-map.js?v=4"></script>
+<script src="assets/darb.js?v=5"></script>
+<script src="assets/map.js?v=5"></script>
+<script src="assets/roads.js?v=5"></script>
+<script src="assets/live-map.js?v=5"></script>
 <script>
 (function () {
   'use strict';
@@ -1219,7 +1219,7 @@
   }
   function message(b) {
     var L = [];
-    L.push(b.kind === 'trip' ? 'مرحبا درب، بدي احجز:' : 'مرحبا درب، بدي فندق ب' + C[b.toCity].name + ':');
+    L.push(b.kind === 'trip' ? 'مرحبا عطريقك، بدي احجز:' : 'مرحبا عطريقك، بدي فندق ب' + C[b.toCity].name + ':');
     L.push('رقم الحجز: ' + b.code);
     rows(b).forEach(function (x) { L.push(x[0] + ': ' + (x[2] ? '\u200E' + x[1] : x[1])); });
     if (b.kind === 'trip') {
@@ -1252,7 +1252,7 @@
   /* the record the family follows: only the trip, no names, no numbers, no prices */
   function liveDoc(b, now) { return { code: b.code, fromCity: b.fromCity, toCity: b.toCity, date: b.date, when: b.when, status: 'new', createdAt: now, by: 'site' }; }
   function followText(b) {
-    return 'أنا مسافر مع درب ' + D.routeName(b.fromCity, b.toCity) + ' يوم ' + D.fmtDate(b.date) + '. من هالرابط بتشوفوا وين صرت عالطريق، ومين السائق، وإيمتى بوصل: ' + D.SITE_URL + 'follow.html#' + b.live;
+    return 'أنا مسافر مع عطريقك ' + D.routeName(b.fromCity, b.toCity) + ' يوم ' + D.fmtDate(b.date) + '. من هالرابط بتشوفوا وين صرت عالطريق، ومين السائق، وإيمتى بوصل: ' + D.SITE_URL + 'follow.html#' + b.live;
   }
   $('#sendBtn').addEventListener('click', function (e) {
     if (!$('#bAgree').checked) { e.preventDefault(); $('#fAgree').style.color = 'var(--closed)'; $('#bAgree').focus(); D.toast('لازم توافق عالشروط لنكمل'); return; }
@@ -1265,7 +1265,7 @@
     putOr('track', b.track, trackDoc(b, now), ['live', 'door']);
     if (b.live) D.putDoc('live', b.live, liveDoc(b, now)).catch(function () { });
     if (!draft.sent) {
-      D.alertOwner('درب · ' + (b.kind === 'trip' ? 'حجز جديد ' : 'طلب فندق ') + b.code,
+      D.alertOwner('عطريقك · ' + (b.kind === 'trip' ? 'حجز جديد ' : 'طلب فندق ') + b.code,
         b.kind === 'trip' ? (b.offer ? 'عرض · ' : '') + D.routeName(b.fromCity, b.toCity) + '، ' + D.fmtDate(b.date) + '، ' + typeName(b.type) + ' × ' + b.pax : C[b.toCity].name + '، ' + D.fmtDate(b.date) + '، ' + b.nights + ' ليالي');
     }
     draft.sent = true;
