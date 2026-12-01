@@ -159,8 +159,9 @@ service cloud.firestore {
     match /partners/{id} {
       allow read, update, delete: if owner();
       allow create: if owner() || (id.matches('^p[A-Za-z0-9]{8,20}$')
-        && request.resource.data.keys().hasOnly(['kind', 'office', 'person', 'phone', 'email', 'city', 'count', 'fleet', 'routes', 'license', 'notes', 'status', 'source', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['kind', 'office', 'person', 'phone', 'email', 'veh', 'plate', 'firm', 'city', 'count', 'fleet', 'routes', 'license', 'notes', 'status', 'source', 'createdAt'])
         && request.resource.data.get('kind', 'office') in ['office', 'driver'] && str(request.resource.data.get('email', ''), 120)
+        && request.resource.data.get('veh', '') in ['', 'gmc', 'car', 'bus'] && str(request.resource.data.get('plate', ''), 40) && str(request.resource.data.get('firm', ''), 80)
         && str(request.resource.data.office, 80) && request.resource.data.office.size() >= 2
         && str(request.resource.data.person, 80) && str(request.resource.data.phone, 24) && str(request.resource.data.city, 40)
         && num(request.resource.data.count, 0, 500)
