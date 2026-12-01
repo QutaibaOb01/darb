@@ -3,57 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سجّل مكتبك مع درب · حجوزات جاهزة على خط عمّان–الشام</title>
-<meta name="description" content="عندك مكتب سفريات أو جمسات أو باصات بين الأردن وسوريا؟ سجّل مع درب واستلم حجوزات جاهزة بتفاصيلها. العمولة بس عالحجز اللي بيكمل.">
-<meta name="theme-color" content="#0F6A4F">
+<title>سجّل مكتبك مع درب · حجوزات جاهزة على خطوطك</title>
+<meta name="description" content="عندك مكتب سفريات أو جمسات أو باصات بين الأردن وسوريا ولبنان والسعودية؟ سجّل مع درب واستلم حجوزات جاهزة بتفاصيلها. العمولة بس عالحجز اللي بيكمل.">
+<meta name="theme-color" content="#0D2B2E">
 <meta property="og:title" content="سجّل مكتبك مع درب">
 <meta property="og:image" content="https://qutaibaob01.github.io/darb/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@500..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=2">
 <style>
-  main { padding: 30px 0 20px; }
+  main { padding: 44px 0 60px; background: linear-gradient(to bottom, var(--mist), var(--paper) 480px); }
   .p { display: grid; grid-template-columns: 1fr minmax(340px, 470px); gap: 44px; align-items: start; }
   @media (max-width: 920px) { .p { grid-template-columns: 1fr; gap: 26px; } }
-  h1 { margin: 0 0 12px; font: 700 clamp(36px, 5.5vw, 58px)/1.12 var(--signface); }
+  h1 { margin: 0 0 14px; font: 900 clamp(40px, 6vw, 72px)/1.05 var(--display); }
   .gets { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 18px; }
   .gets li { display: grid; grid-template-columns: 46px 1fr; gap: 14px; }
-  .gets .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--sign-soft); color: var(--sign); display: flex; align-items: center; justify-content: center; }
+  .gets .ico { width: 46px; height: 46px; border-radius: 14px; background: var(--ink); color: var(--lane); display: flex; align-items: center; justify-content: center; }
   .gets .ico svg { width: 24px; height: 24px; }
-  .gets b { display: block; font-weight: 600; font-size: 17px; }
-  .gets span { color: var(--asphalt); font-size: 15px; }
-  form.card { display: grid; gap: 14px; }
-  form h2 { margin: 0; font: 700 24px/1.3 var(--signface); }
+  .gets b { display: block; font: 800 19px/1.4 var(--display); }
+  .gets span { color: var(--text-2); font-size: 15px; }
+  form.card { display: grid; gap: 14px; box-shadow: 0 30px 60px -40px rgba(13, 43, 46, .5); }
+  form h2 { margin: 0; font: 900 28px/1.3 var(--display); }
   .sent { text-align: center; display: grid; gap: 12px; justify-items: center; }
   .sent .badge { width: 60px; height: 60px; border-radius: 50%; background: var(--sign); color: #fff; display: flex; align-items: center; justify-content: center; }
   .sent .badge svg { width: 32px; height: 32px; }
-  .phone-row { display: grid; grid-template-columns: 130px 1fr; gap: 8px; }
+  .phone-row { display: grid; grid-template-columns: 136px 1fr; gap: 8px; }
   .phone-row input { direction: ltr; text-align: right; }
 </style>
 </head>
 <body>
 <div id="sprite"></div>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="38" height="38"><span><span class="brand-word">درب</span><span class="brand-sub">عمّان ⇄ الشام</span></span></a>
-    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="guide.html">دليل المعبر</a><a href="./#hotels">فنادق الشام</a><a href="partners.html" aria-current="page">للمكاتب</a></nav>
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">درب</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
+    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="./#routes">الخطوط والمعابر</a><a href="guide.html">دليل المعابر</a><a href="./#hotels">فنادق</a><a href="partners.html" aria-current="page">للمكاتب</a></nav>
     <a class="wa-btn" data-wa="مرحبا درب، عندي مكتب سفريات وبدي أسجّل" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
+  </div>
+  <div class="xbar" role="status" aria-label="حالة المعابر">
+    <div class="wrap">
+      <a href="guide.html#now" data-cross="jaber"><i class="light" data-cross-light></i><b>جابر<span class="lg">–نصيب</span></b><span data-cross-text>مفتوح</span></a>
+      <a href="guide.html#now" data-cross="masnaa"><i class="light" data-cross-light></i><b>المصنع</b><span data-cross-text>مفتوح</span></a>
+      <a href="guide.html#now" data-cross="omari"><i class="light" data-cross-light></i><b>العمري<span class="lg">–الحديثة</span></b><span data-cross-text>مفتوح</span></a>
+      <a class="more" href="guide.html">قبل ما تطلع</a>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="p">
     <div>
-      <h1>استلم حجوزات جاهزة على خط عمّان–الشام</h1>
-      <p class="lead">درب بيجمع المسافرين بين الأردن وسوريا ببقعة وحدة. إنت بتضل تشتغل متل ما بتشتغل بسياراتك وسوّاقينك، ونحنا منجيبلك الركاب بكل تفاصيلهم.</p>
+      <h1>استلم حجوزات جاهزة على خطوطك</h1>
+      <p class="lead">درب بيجمع المسافرين بين الأردن وسوريا ولبنان والسعودية ببقعة وحدة. إنت بتضل تشتغل متل ما بتشتغل بسياراتك وسوّاقينك، ونحنا منجيبلك الركاب بكل تفاصيلهم.</p>
       <ul class="gets">
         <li><span class="ico"><svg><use href="assets/icons.svg#i-user"/></svg></span><div><b>الحجز بيوصلك كامل</b><span>عدد الركاب وجوازاتهم وشنطهم واليوم والوقت ونقطة الانطلاق، قبل ما تحكي مع حدا.</span></div></li>
-        <li><span class="ico"><svg><use href="assets/icons.svg#i-shield"/></svg></span><div><b>منسأل عن الأوراق قبل</b><span>إذا الراكب بدو موافقة لدخول الأردن ومش معه، منعرف قبل ما يوصلك.</span></div></li>
-        <li><span class="ico"><svg><use href="assets/icons.svg#i-gate"/></svg></span><div><b>حالة المعبر عند الكل</b><span>إذا سكّر المعبر، الزبون بيعرف من صفحة حجزه ومنرتب التأجيل معك.</span></div></li>
+        <li><span class="ico"><svg><use href="assets/icons.svg#i-shield"/></svg></span><div><b>منسأل عن الأوراق قبل</b><span>إذا الراكب بدو موافقة لدخول الأردن أو فيزا للسعودية أو شروط لبنان، منعرف قبل ما يوصلك.</span></div></li>
+        <li><span class="ico"><svg><use href="assets/icons.svg#i-gate"/></svg></span><div><b>حالة المعابر عند الكل</b><span>إذا سكّر معبر، الزبون بيعرف من صفحة حجزه ومنرتب التأجيل معك.</span></div></li>
         <li><span class="ico"><svg><use href="assets/icons.svg#i-check"/></svg></span><div><b>بلا اشتراك</b><span>العمولة بس عالحجز اللي بيكمل، ومنتفق سوا عطريقة الحساب.</span></div></li>
       </ul>
     </div>
@@ -65,13 +73,13 @@
         <label class="f" id="fPerson"><span>اسمك</span><input id="pPerson" maxlength="80" autocomplete="name"><span class="err">اكتب اسمك</span></label>
         <div class="f" id="fPhone"><span>رقم الواتساب</span>
           <div class="phone-row">
-            <select id="pCc" aria-label="مفتاح البلد"><option value="962">‎+962 الأردن</option><option value="963">‎+963 سوريا</option><option value="">رقم دولي تاني</option></select>
+            <select id="pCc" aria-label="مفتاح البلد"><option value="962">&lrm;+962 الأردن</option><option value="963">&lrm;+963 سوريا</option><option value="961">&lrm;+961 لبنان</option><option value="966">&lrm;+966 السعودية</option><option value="">رقم دولي تاني</option></select>
             <input id="pPhone" type="tel" inputmode="tel" maxlength="24" placeholder="79 123 4567" aria-label="الرقم">
           </div>
           <span class="err">اكتب رقم واتساب صحيح</span>
         </div>
         <div class="grid2">
-          <label class="f"><span>وين مكتبك؟</span><select id="pCity"><option>عمّان</option><option>إربد</option><option>الزرقاء</option><option>المفرق</option><option>الرمثا</option><option>الشام</option><option>درعا</option><option>مدينة تانية</option></select></label>
+          <label class="f"><span>وين مكتبك؟</span><select id="pCity"><option>عمّان</option><option>الزرقاء</option><option>إربد</option><option>المفرق</option><option>الرمثا</option><option>الشام</option><option>درعا</option><option>بيروت</option><option>شتورة</option><option>القريات</option><option>مدينة تانية</option></select></label>
           <label class="f"><span>كم سيارة أو باص تقريباً؟</span><input id="pCount" type="number" inputmode="numeric" min="1" max="500" placeholder="مثلاً 5"></label>
         </div>
         <div class="f"><span>شو عندك؟</span>
@@ -84,10 +92,12 @@
         </div>
         <div class="f"><span>على أي خطوط بتشتغل؟</span>
           <div class="choice" id="pRoutes">
-            <label><input type="checkbox" value="عمّان–الشام" checked><span>عمّان–الشام</span></label>
-            <label><input type="checkbox" value="إربد–الشام"><span>إربد–الشام</span></label>
-            <label><input type="checkbox" value="عمّان–حمص وحلب"><span>عمّان–حمص وحلب</span></label>
-            <label><input type="checkbox" value="المطار–الشام"><span>مطار الملكة علياء–الشام</span></label>
+            <label><input type="checkbox" value="الأردن–سوريا" checked><span>الأردن–سوريا</span></label>
+            <label><input type="checkbox" value="الأردن–لبنان"><span>الأردن–لبنان</span></label>
+            <label><input type="checkbox" value="الأردن–السعودية"><span>الأردن–السعودية</span></label>
+            <label><input type="checkbox" value="سوريا–لبنان"><span>سوريا–لبنان</span></label>
+            <label><input type="checkbox" value="سوريا ولبنان–السعودية عبر الأردن"><span>سوريا ولبنان–السعودية عبر الأردن</span></label>
+            <label><input type="checkbox" value="المطارات"><span>توصيل مطارات</span></label>
           </div>
         </div>
         <label class="f"><span>رقم الترخيص <small style="color:var(--muted)">(إذا عندك)</small></span><input id="pLicense" maxlength="40" placeholder="ترخيص هيئة تنظيم النقل البري أو الترخيص السوري"></label>
@@ -104,13 +114,14 @@
   </div>
 </main>
 
+<div class="lanes" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap">
-    <p class="fine">درب منصة حجز بتوصل المسافرين بمكاتب السفريات على خط عمّان–الشام. <a href="terms.html">الشروط</a> · <a href="privacy.html">الخصوصية</a></p>
+    <p class="fine" style="margin-top:0;border-top:0;padding-top:0">درب منصة حجز بتوصل المسافرين بمكاتب السفريات بين الأردن وسوريا ولبنان والسعودية. <a href="terms.html">الشروط</a> و<a href="privacy.html">الخصوصية</a>.</p>
   </div>
 </footer>
 
-<script src="assets/darb.js?v=1"></script>
+<script src="assets/darb.js?v=2"></script>
 <script>
 (function () {
   'use strict';

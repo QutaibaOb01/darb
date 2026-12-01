@@ -3,47 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دليل معبر جابر–نصيب: شو بيلزمك قبل ما تطلع · درب</title>
-<meta name="description" content="حالة معبر جابر–نصيب، الموافقات والفيزا حسب جوازك، نقطة الانطلاق بعمّان، والطريق من عمّان للشام. مع مصدر لكل معلومة.">
-<meta name="theme-color" content="#0F6A4F">
-<meta property="og:title" content="دليل معبر جابر–نصيب · درب">
-<meta property="og:description" content="شو بيلزمك عالحدود حسب جوازك، وحالة المعبر أول بأول.">
+<title>دليل المعابر: جابر، المصنع، العمري · درب</title>
+<meta name="description" content="حالة معابر جابر–نصيب والمصنع والعمري–الحديثة، وشو بيلزمك عالحدود حسب جوازك ووين رايح: سوريا، لبنان، السعودية، الأردن. مع تاريخ ومصدر لكل معلومة.">
+<meta name="theme-color" content="#0D2B2E">
+<meta property="og:title" content="دليل المعابر · درب">
+<meta property="og:description" content="شو بيلزمك عالحدود حسب جوازك، وحالة كل معبر أول بأول.">
 <meta property="og:image" content="https://qutaibaob01.github.io/darb/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@500..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=2">
 <style>
-  main { padding: 30px 0 20px; }
-  .g { display: grid; grid-template-columns: 220px 1fr; gap: 44px; align-items: start; }
+  .ghead { background: var(--ink); color: #DCE8E3; padding: 46px 0 40px; }
+  .ghead h1 { margin: 0 0 10px; font: 900 clamp(44px, 7vw, 84px)/1 var(--display); color: #fff; }
+  .ghead p { margin: 0; max-width: 64ch; color: #B9CCC6; }
+  .glive { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+  .glive a { display: grid; gap: 6px; padding: 16px; border-radius: var(--r-m); background: var(--night); text-decoration: none; color: #DCE8E3; border: 1px solid rgba(255, 255, 255, .06); }
+  .glive b { display: flex; align-items: center; gap: 9px; font: 800 19px/1.3 var(--display); color: #fff; }
+  .glive .st { font: 800 30px/1 var(--led); color: var(--open); }
+  .glive a[data-state="busy"] .st { color: var(--busy); }
+  .glive a[data-state="closed"] .st { color: #FF6A55; }
+  .glive .when { font-size: 12.5px; color: #8FA6A0; }
+  @media (max-width: 760px) { .glive { grid-template-columns: 1fr; } }
+  main { padding: 40px 0 30px; }
+  .g { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
   .toc { position: sticky; top: 130px; display: grid; gap: 2px; font-size: 15px; }
-  .toc a { text-decoration: none; color: var(--asphalt); padding: 7px 12px; border-radius: 10px; border-inline-start: 3px solid transparent; }
-  .toc a:hover { background: var(--line-soft); }
+  .toc a { text-decoration: none; color: var(--text-2); padding: 7px 12px; border-radius: 10px; border-inline-start: 3px solid transparent; }
+  .toc a:hover { background: var(--mist); }
   .toc a.on { border-inline-start-color: var(--sign); color: var(--sign-deep); font-weight: 600; background: var(--sign-soft); }
   @media (max-width: 900px) { .g { grid-template-columns: 1fr; gap: 0; } .toc { display: none; } }
-  h1 { margin: 0 0 10px; font: 700 clamp(34px, 5vw, 54px)/1.15 var(--signface); }
   .reviewed { color: var(--muted); font-size: 14px; margin: 0 0 26px; }
-  article section { padding: 26px 0 30px; border-top: 1px solid var(--line); }
+  article section { padding: 28px 0 32px; border-top: 1.5px solid var(--line-soft); }
   article section:first-of-type { border-top: 0; padding-top: 0; }
-  article h2 { margin: 0 0 12px; font: 700 28px/1.3 var(--signface); scroll-margin-top: 130px; }
-  article h3 { margin: 18px 0 8px; font: 600 19px/1.4 var(--ui); }
-  article p, article li { max-width: 68ch; }
+  article h2 { margin: 0 0 12px; font: 900 34px/1.25 var(--display); scroll-margin-top: 130px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  article h2 .tag { font: 700 20px/1 var(--led); padding: 6px 10px 5px; border-radius: 10px; background: var(--ink); color: var(--lane); }
+  article h3 { margin: 22px 0 8px; font: 800 21px/1.4 var(--display); }
+  article p, article li { max-width: 70ch; }
   article ul { padding-inline-start: 22px; margin: 0; display: grid; gap: 10px; }
   .src { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
   .src a { color: var(--muted); }
-  .live { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 18px; border-radius: var(--r-m); background: var(--paper); border: 1px solid var(--line-soft); }
-  .live b { font-size: 18px; }
-  .live .muted { color: var(--muted); font-size: 14px; }
-  .path { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 0; }
-  .path li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding-bottom: 16px; position: relative; max-width: none; }
-  .path li::before { content: ""; width: 14px; height: 14px; margin: 6px auto 0; border-radius: 50%; background: var(--paper); border: 3px solid var(--basalt); position: relative; z-index: 1; }
-  .path li::after { content: ""; position: absolute; top: 22px; bottom: -4px; inset-inline-start: 12px; width: 3px; background: repeating-linear-gradient(to bottom, var(--asphalt) 0 9px, var(--lane) 9px 15px); }
+  .path { list-style: none; padding: 0 !important; margin: 14px 0 0; display: grid; gap: 0 !important; }
+  .path li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding-bottom: 14px; position: relative; max-width: none; }
+  .path li::before { content: ""; width: 14px; height: 14px; margin: 6px auto 0; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); position: relative; z-index: 1; }
+  .path li::after { content: ""; position: absolute; top: 22px; bottom: -4px; inset-inline-start: 12px; width: 3px; background: repeating-linear-gradient(to bottom, var(--ink) 0 9px, var(--lane) 9px 15px); }
   .path li:last-child::after { display: none; }
   .path li.gate::before { border-color: var(--sign); background: var(--lane); }
   .path b { display: block; }
-  .path span { color: var(--asphalt); font-size: 15px; }
+  .path span { color: var(--text-2); font-size: 15px; }
+  .roads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .roads .card h3 { margin-top: 0; }
+  @media (max-width: 760px) { .roads { grid-template-columns: 1fr; } }
   .fees { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; max-width: 560px; }
   .fees th, .fees td { text-align: start; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); }
   .fees th { font-weight: 600; color: var(--muted); font-size: 14px; }
@@ -57,96 +68,102 @@
 <body>
 <div id="sprite"></div>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="38" height="38"><span><span class="brand-word">درب</span><span class="brand-sub">عمّان ⇄ الشام</span></span></a>
-    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="guide.html" aria-current="page">دليل المعبر</a><a href="./#hotels">فنادق الشام</a><a href="partners.html">للمكاتب</a></nav>
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">درب</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
+    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="./#routes">الخطوط والمعابر</a><a href="guide.html" aria-current="page">دليل المعابر</a><a href="./#hotels">فنادق</a><a href="partners.html">للمكاتب</a></nav>
     <a class="wa-btn" data-wa="مرحبا درب، عندي سؤال عن الحدود" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>اسألنا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
   </div>
-  <div class="wrap border-strip" role="status"><span class="light" data-border-light></span><b data-border-text>المعبر مفتوح</b><span class="when" data-border-when></span></div>
 </header>
+
+<div class="ghead">
+  <div class="wrap">
+    <h1>دليل المعابر</h1>
+    <p>كل اللي بيلزمك تعرفه قبل ما تطلع بين الأردن وسوريا ولبنان والسعودية، حسب جوازك ووين رايح. تحت كل معلومة تاريخها ومصدرها.</p>
+    <div class="glive" id="now">
+      <a href="#syria" data-cross="jaber"><b><i class="light" data-cross-light></i>جابر–نصيب</b><span class="st" data-cross-text="long">مفتوح</span><span class="when" data-cross-when></span></a>
+      <a href="#lebanon" data-cross="masnaa"><b><i class="light" data-cross-light></i>المصنع</b><span class="st" data-cross-text="long">مفتوح</span><span class="when" data-cross-when></span></a>
+      <a href="#saudi" data-cross="omari"><b><i class="light" data-cross-light></i>العمري–الحديثة</b><span class="st" data-cross-text="long">مفتوح</span><span class="when" data-cross-when></span></a>
+    </div>
+  </div>
+</div>
 
 <main class="wrap">
   <div class="g">
     <nav class="toc" aria-label="محتوى الدليل">
-      <a href="#now">المعبر هلّق</a>
-      <a href="#road">الطريق</a>
-      <a href="#jo">جواز أردني</a>
-      <a href="#sy">جواز سوري</a>
-      <a href="#other">جنسية تانية</a>
+      <a href="#roads">الطرق</a>
+      <a href="#syria">سوريا: جابر–نصيب</a>
+      <a href="#lebanon">لبنان: المصنع</a>
+      <a href="#saudi">السعودية: العمري–الحديثة</a>
+      <a href="#jordan">دخول الأردن</a>
       <a href="#amman">الانطلاق من عمّان</a>
       <a href="#bring">شو تاخد معك</a>
       <a href="#sources">المصادر</a>
     </nav>
     <article>
-      <h1>دليل معبر جابر–نصيب</h1>
-      <p class="reviewed">كل اللي بيلزمك تعرفه قبل ما تطلع من عمّان عالشام أو بالعكس، وتحت كل معلومة مصدرها. آخر مراجعة: 1 كانون الأول 2026. القرارات بتتغير بسرعة، فتأكد قبل ما تسافر.</p>
+      <p class="reviewed">آخر مراجعة: 1 كانون الأول 2026. القرارات بتتغير بسرعة، فتأكد قبل ما تسافر، وشوف حالة المعابر فوق.</p>
 
-      <section id="now">
-        <h2>المعبر هلّق</h2>
-        <div class="live"><span class="light" data-border-light></span><b data-border-text>المعبر مفتوح</b><span class="muted" data-border-when></span></div>
-        <p data-border-note style="color:var(--asphalt)"></p>
-        <h3>آخر إغلاق</h3>
-        <p>يوم الثلاثاء 27 تشرين الأول 2026 سكّرت الهيئة العامة للمنافذ والجمارك السورية معبر نصيب بالاتجاهين، بعد غارات جوية أردنية بجنوب سوريا. ورجعت الحركة لطبيعتها الصبح يوم الأربعاء 28 تشرين الأول، بعد اتصال بين وزيري خارجية البلدين.
+      <section id="roads">
+        <h2>الطرق</h2>
+        <p>الأردن بالنص: من الشام وبيروت للقريات الطريق بيمرق بالأردن، من جابر–نصيب لحد العمري–الحديثة.</p>
+        <div class="roads">
+          <div class="card"><h3>عمّان ← الشام</h3>
+            <ol class="path">
+              <li><div><b>عمّان، الزرقاء، المفرق</b><span>الطريق الدولي باتجاه الشمال. من إربد بتنزلوا عالرمثا.</span></div></li>
+              <li class="gate"><div><b>جابر–نصيب</b><span>ختم الخروج من الأردن، بعدين الدخول لسوريا والجمارك.</span></div></li>
+              <li><div><b>درعا، الشام</b><span>حوالي 200 كم من عمّان، بين 3 و5 ساعات.</span></div></li>
+            </ol></div>
+          <div class="card"><h3>عمّان ← بيروت</h3>
+            <ol class="path">
+              <li class="gate"><div><b>جابر–نصيب</b><span>بتعبر لسوريا متل طريق الشام.</span></div></li>
+              <li><div><b>الشام</b><span>بتكملوا غرب، عطريق بيروت.</span></div></li>
+              <li class="gate"><div><b>جديدة يابوس، المصنع</b><span>الخروج من سوريا والدخول للبنان.</span></div></li>
+              <li><div><b>شتورة، بيروت</b><span>حوالي 310 كم من عمّان، بين 6 و8 ساعات.</span></div></li>
+            </ol></div>
+          <div class="card"><h3>عمّان ← القريات</h3>
+            <ol class="path">
+              <li><div><b>عمّان، الزرقاء، الأزرق</b><span>الطريق الصحراوي شرقاً.</span></div></li>
+              <li class="gate"><div><b>العمري–الحديثة</b><span>العمري على بعد حوالي 155 كم من عمّان، والحديثة أكبر منفذ بري بالسعودية.</span></div></li>
+              <li><div><b>القريات</b><span>حوالي 36 كم بعد الحديثة. كل الطريق بين 3 و4 ساعات.</span></div></li>
+            </ol></div>
+          <div class="card"><h3>الشام ← بيروت</h3>
+            <ol class="path">
+              <li><div><b>الشام</b><span>الانطلاق عادةً من كراج السومرية أو من عندك.</span></div></li>
+              <li class="gate"><div><b>جديدة يابوس، المصنع</b><span>الخروج من سوريا والدخول للبنان.</span></div></li>
+              <li><div><b>بيروت</b><span>حوالي 115 كم، بين ساعتين و4 حسب الحدود.</span></div></li>
+            </ol></div>
+        </div>
+        <p class="src" style="margin-top:12px">مسافات العمري والحديثة: <a href="https://rahhal.wego.com/blog/%D9%85%D9%86%D9%81%D8%B0-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9-%D9%85%D9%81%D8%AA%D9%88%D8%AD/" target="_blank" rel="noopener">ويجو رحّال، تشرين الأول 2026</a>. باقي الأوقات تقريبية وبتعتمد عالزحمة عالحدود.</p>
+      </section>
+
+      <section id="syria">
+        <h2>سوريا <span class="tag">جابر–نصيب</span></h2>
+        <p>آخر إغلاق: يوم الثلاثاء 27 تشرين الأول 2026 سكّرت الهيئة العامة للمنافذ والجمارك السورية معبر نصيب بالاتجاهين بعد غارات جوية أردنية بجنوب سوريا، ورجعت الحركة لطبيعتها الصبح يوم الأربعاء 28 تشرين الأول.
           <span class="src">المصدر: <a href="https://www.syria.tv/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D8%B9%D9%84%D9%86-%D8%B9%D9%88%D8%AF%D8%A9-%D8%AD%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%B9%D8%A8%D8%B1-%D9%85%D8%B9%D8%A8%D8%B1-%D9%86%D8%B5%D9%8A%D8%A8-%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF%D9%8A-%D8%A5%D9%84%D9%89-%D8%B7%D8%A8%D9%8A%D8%B9%D8%AA%D9%87%D8%A7" target="_blank" rel="noopener">تلفزيون سوريا، 28 تشرين الأول 2026</a></span></p>
-        <h3>ساعات العمل</h3>
         <p>مركز حدود جابر من الجهة الأردنية شغّال 24 ساعة باليوم، من 23 آذار 2025.
           <span class="src">المصدر: <a href="https://www.almamlakatv.com/news/164370" target="_blank" rel="noopener">قناة المملكة، آذار 2025</a></span></p>
-        <p>هالإغلاق ما كان الأول. لهيك قبل ما تطلع، شوف حالة المعبر بأعلى الصفحة. منحدّثها كل ما يصير شي.</p>
-      </section>
-
-      <section id="road">
-        <h2>الطريق</h2>
-        <p>حوالي 200 كم بين عمّان والشام. بالسيارة بتاخد عادةً بين 3 و5 ساعات حسب الزحمة عالحدود، والباص أطول لأنو بيخلّص إجراءات كل الركاب سوا.</p>
-        <ol class="path">
-          <li><div><b>عمّان</b><span>الانطلاق من مركز النقل الدولي جنب دوار الشرق الأوسط، أو من المكان اللي منأكدلك ياه.</span></div></li>
-          <li><div><b>الزرقاء والمفرق</b><span>الطريق الدولي باتجاه الشمال.</span></div></li>
-          <li class="gate"><div><b>جابر، الجهة الأردنية</b><span>ختم الخروج من الأردن، أو الدخول إذا جاي من الشام.</span></div></li>
-          <li class="gate"><div><b>نصيب، الجهة السورية</b><span>ختم الدخول لسوريا، والفيزا إذا جنسيتك عليها رسوم، والجمارك.</span></div></li>
-          <li><div><b>درعا</b><span>أول مدينة بعد الحدود.</span></div></li>
-          <li><div><b>الشام</b><span>بينزّلوك بالمنطقة اللي متفقين عليها.</span></div></li>
-        </ol>
-      </section>
-
-      <section id="jo">
-        <h2>إذا جوازك أردني</h2>
+        <h3>جواز أردني</h3>
         <ul>
-          <li>ما بتحتاج موافقة مسبقة لتسافر براً عسوريا عن طريق جابر، إلا إذا عليك مانع أمني. هيك صار من 25 أيار 2025.
+          <li>ما بتحتاج موافقة مسبقة لتسافر براً عسوريا، إلا إذا عليك مانع أمني. هيك صار من 25 أيار 2025، والسفر بالنقل العام: تكسي سفريات أو باص.
             <span class="src">المصدر: <a href="https://www.almamlakatv.com/news/169782" target="_blank" rel="noopener">قناة المملكة عن كتاب وزارة الداخلية، أيار 2025</a></span></li>
-          <li>وزارة الداخلية قالت إنو سفر الأردنيين عسوريا بيكون بالنقل العام، مش بسياراتهم الخاصة. يعني تكسي سفريات أو باص.
-            <span class="src">المصدر نفسه</span></li>
           <li>ما في رسوم فيزا سورية على الأردنيين. قرار الرسوم اللي بلّش يتطبق 6 تموز 2025 حط الأردن مع لبنان وماليزيا وموريتانيا بالفئة المعفاة.
             <span class="src">المصدر: <a href="https://english.enabbaladi.net/archives/2025/07/highest-fees-for-iranians-syria-sets-entry-visa-fees-for-foreigners/" target="_blank" rel="noopener">عنب بلدي، تموز 2025</a></span></li>
-          <li>خلّي جواز سفرك معك وتأكد إنو ساري المفعول.</li>
         </ul>
-      </section>
-
-      <section id="sy">
-        <h2>إذا جوازك سوري</h2>
-        <h3>جاي عالأردن</h3>
+        <h3>جواز سوري</h3>
         <ul>
-          <li>لازم يكون معك موافقة مسبقة لتدخل الأردن. بـ 12 نيسان 2026 نفت الهيئة العامة للمنافذ والجمارك السورية خبر انتشر عن الدخول عالأردن بالهوية الشخصية بلا موافقة، وقالت إنو ما تغيّر شي بالإجراءات.
-            <span class="src">المصدر: <a href="https://www.enabbaladi.net/804049/" target="_blank" rel="noopener">عنب بلدي، نيسان 2026</a></span></li>
-          <li>في فئات معفاة من الموافقة المسبقة: الأساتذة السوريين بالجامعات الأردنية، والطلاب السوريين بالجامعات وكليات المجتمع الأردنية. هيك قررت وزارة الداخلية الأردنية بـ 29 نيسان 2025.
-            <span class="src">المصدر: <a href="https://www.enabbaladi.net/751414/" target="_blank" rel="noopener">عنب بلدي، نيسان 2025</a></span></li>
-          <li>المجموعات السياحية السورية بيدخلوا بكفالة مكاتب سياحة وسفر مرخّصة، والزيارة شهر واحد بس.
-            <span class="src">المصدر: <a href="https://www.almamlakatv.com/news/165295" target="_blank" rel="noopener">قناة المملكة، آذار 2025</a></span></li>
+          <li>راجع عبلدك: بتحتاج جواز أو وثيقة سفر سارية. إذا عندك وضع خاص (لاجئ، جواز منتهي)، تأكد من السفارة السورية أو المفوضية قبل ما تطلع.
+            <span class="src">المصدر: <a href="https://help.unhcr.org/jordan/voluntary-return-to-syria/" target="_blank" rel="noopener">المفوضية، صفحة العودة الطوعية</a></span></li>
         </ul>
-        <p class="note warn" style="margin-top:14px">إذا جاي عالأردن وما معك موافقة، احكينا قبل ما تحجز. ما منأكد حجز لحدا منعرف إنو ما رح يقدر يعبر.</p>
-        <h3>رايح عسوريا</h3>
+        <h3>جواز لبناني</h3>
         <ul>
-          <li>بتحتاج جواز أو وثيقة سفر سارية.</li>
-          <li>إذا عندك وضع خاص (لاجئ، جواز منتهي)، تأكد من السفارة السورية بعمّان أو المفوضية قبل ما تطلع، لأنو المتطلبات بتتغير.
-            <span class="src">المفوضية بتنصح بالتأكد من السفارة مباشرة: <a href="https://help.unhcr.org/jordan/voluntary-return-to-syria/" target="_blank" rel="noopener">صفحة العودة الطوعية</a></span></li>
+          <li>من 2025 صار دخول اللبنانيين لسوريا بشروط محددة بتحددها هيئة المنافذ، متل الإقامة السارية بسوريا. قلّنا وضعك قبل ما تحجز.
+            <span class="src">المصدر: <a href="https://www.aljazeera.net/politics/2026/3/15/%d9%85%d8%b3%d8%a4%d9%88%d9%84-%d8%b3%d9%88%d8%b1%d9%8a-%d9%8a%d9%83%d8%b4%d9%81-%d9%84%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-%d9%86%d8%aa-%d9%84%d8%a7-%d9%86%d8%b2%d9%88%d8%ad-%d9%85%d9%86" target="_blank" rel="noopener">الجزيرة نت، 15 آذار 2026</a></span></li>
         </ul>
-      </section>
-
-      <section id="other">
-        <h2>إذا جنسيتك تانية</h2>
+        <h3>جنسية تانية</h3>
         <ul>
           <li>أغلب الجنسيات بتاخد فيزا سورية عالحدود، وبتدفعها كاش بالدولار. السعر بيعتمد عجنسيتك.
             <span class="src">المصدر: <a href="https://www.visaverge.com/questions/complete-guide-how-to-get-a-visa-for-syria/" target="_blank" rel="noopener">VisaVerge، كانون الثاني 2026</a></span></li>
-          <li>أمثلة من قرار تموز 2025 لبعض الجنسيات العربية:
+          <li>أمثلة من قرار تموز 2025:
             <table class="fees">
               <thead><tr><th>الجنسية</th><th>رسم الفيزا</th></tr></thead>
               <tbody>
@@ -157,26 +174,92 @@
                 <tr><td>العراق، الإمارات</td><td class="num">250 $</td></tr>
               </tbody>
             </table>
-            <span class="src">المصدر: <a href="https://thisisbeirut.com.lb/articles/1317542/visas-for-syria-lebanese-citizens-exempt-from-fees-for-a-six-month-stay" target="_blank" rel="noopener">This is Beirut</a>. الأرقام ممكن تكون تغيّرت لبعض الجنسيات، وبتشرين الثاني 2026 رجعت سوريا عن قيود جديدة على الأميركيين مثلاً.</span></li>
+            <span class="src">المصدر: <a href="https://thisisbeirut.com.lb/articles/1317542/visas-for-syria-lebanese-citizens-exempt-from-fees-for-a-six-month-stay" target="_blank" rel="noopener">This is Beirut</a>. الأرقام ممكن تكون تغيّرت لبعض الجنسيات.</span></li>
           <li>حاملي الجواز الإسرائيلي ممنوعين يدخلوا سوريا، وأي ختم إسرائيلي بالجواز ممكن يمنعك.
             <span class="src">المصدر: <a href="https://www.inyourpocket.com/damascus/visas-red-tape_81028f" target="_blank" rel="noopener">In Your Pocket، 2026</a></span></li>
-          <li>دخول الأردن كمان بيعتمد على جنسيتك. تأكد قبل ما تطلع.</li>
         </ul>
+      </section>
+
+      <section id="lebanon">
+        <h2>لبنان <span class="tag">المصنع</span></h2>
+        <p class="note stop">بـ9 نيسان 2026 دعت وزارة الخارجية الأردنية المواطنين لعدم السفر للبنان «بالوقت الراهن» بسبب التطورات بالمنطقة. لحد آخر مراجعة ما لقينا إعلان برفع هالدعوة، فتأكد من الخارجية قبل ما تطلع.
+          <span class="src">المصدر: <a href="https://www.khaberni.com/news/798097-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%AA%D8%AF%D8%B9%D9%88-%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D9%8A%D9%86--%D8%A7%D9%84%D9%89-%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D9%89-%D9%84%D8%A8%D9%86%D8%A7%D9%86" target="_blank" rel="noopener">خبرني، 9 نيسان 2026</a></span></p>
+        <p>بـ4 و5 نيسان 2026 وقفت الحركة على معبر جديدة يابوس–المصنع بعد إنذار إسرائيلي بقصفه، ورجع لبنان شغّل المعبر بـ8 نيسان. وبتشرين الأول 2026 عرضت الحكومة اللبنانية خطة لإعادة بناء المعبر لأنو عم يعاني من الزحمة وضيق المكان.
+          <span class="src">المصادر: <a href="https://www.trtarabi.com/article/601dc5f47e4b" target="_blank" rel="noopener">TRT عربي، 5 نيسان 2026</a>، <a href="https://www.syria.tv/tag/%D9%85%D8%B9%D8%A8%D8%B1-%D8%A7%D9%84%D9%85%D8%B5%D9%86%D8%B9" target="_blank" rel="noopener">تلفزيون سوريا، 8 نيسان 2026</a>، <a href="https://www.almodon.com/economy/2026/10/13/%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%85%D8%B9%D8%A8%D8%B1-%D8%A7%D9%84%D9%85%D8%B5%D9%86%D8%B9-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%8A%D9%86%D8%AA%D8%B8%D8%B1-%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A" target="_blank" rel="noopener">المدن، 13 تشرين الأول 2026</a></span></p>
+        <h3>جواز أردني</h3>
+        <ul>
+          <li>الأمن العام اللبناني بيعطي الأردني سمة دخول ببلاش لـ3 شهور، بيختمها عالحدود، وفيه يمددها لسنة ببلاش.
+            <span class="src">المصدر: <a href="https://general-security.gov.lb/en/posts/38" target="_blank" rel="noopener">المديرية العامة للأمن العام اللبناني</a></span></li>
+          <li>عالطريق بتعبر سوريا، وشروط سوريا للأردني فوق: بلا موافقة وبلا رسوم.</li>
+        </ul>
+        <h3>جواز سوري</h3>
+        <ul>
+          <li>بـ23 أيلول 2026 أعلن الأمن العام اللبناني قواعد جديدة لدخول السوريين، ضمن فئات محددة لكل وحدة أوراقها ومدتها. منها: إقامة عربية أو أجنبية سارية لشهر، تذكرة طيران من بيروت خلال 24 ساعة، موعد بسفارة، علاج، دراسة، ملكية عقار، والد أو زوج أو ولد لبناني، أعضاء النقابات، والتجار والمستثمرين.
+            <span class="src">المصدر: <a href="https://english.enabbaladi.net/archives/2026/09/lebanon-sets-new-entry-rules-for-syrians/" target="_blank" rel="noopener">عنب بلدي، أيلول 2026</a></span></li>
+          <li>قلّنا فئتك قبل ما تحجز، ومنتأكد معك إنك رح تقدر تعبر.</li>
+        </ul>
+        <h3>جواز سعودي أو خليجي</h3>
+        <ul>
+          <li>سمة ببلاش لـ6 شهور عالحدود اللبنانية. وعالطريق بتعبر سوريا، يعني بدك فيزا سورية حسب جنسيتك.
+            <span class="src">المصدر: <a href="https://general-security.gov.lb/en/posts/38" target="_blank" rel="noopener">المديرية العامة للأمن العام اللبناني</a></span></li>
+        </ul>
+        <h3>جواز لبناني</h3>
+        <ul><li>راجع عبلدك بهويتك أو جوازك. بس عالطريق من الأردن بتعبر سوريا، ودخول اللبنانيين لسوريا صار بشروط.</li></ul>
+      </section>
+
+      <section id="saudi">
+        <h2>السعودية <span class="tag">العمري–الحديثة</span></h2>
+        <p>منفذ الحديثة بمحافظة القريات أكبر منفذ بري بالسعودية، وبيقابله مركز حدود العمري بالأردن. لحد 12 تشرين الأول 2026 ما أعلنت الجهات الرسمية إغلاقه.
+          <span class="src">المصادر: <a href="https://saudipedia.com/%D8%A3%D9%8A%D9%86-%D9%8A%D9%82%D8%B9-%D9%85%D9%86%D9%81%D8%B0-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%D8%9F" target="_blank" rel="noopener">سعوديبيديا</a>، <a href="https://rahhal.wego.com/blog/%D9%85%D9%86%D9%81%D8%B0-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9-%D9%85%D9%81%D8%AA%D9%88%D8%AD/" target="_blank" rel="noopener">ويجو رحّال، تشرين الأول 2026</a></span></p>
+        <h3>جواز أردني</h3>
+        <ul>
+          <li>بدك فيزا سعودية قبل ما تطلع، ما في فيزا عالحدود. الجواز الأردني مش من الجنسيات اللي بتطلع الفيزا السياحية الإلكترونية العادية.</li>
+          <li>من تموز 2026 صار في «فيزا الباقة السياحية»: فيزا إلكترونية للأردنيين مع حجز رحلة من شركة معتمدة. وفي كمان فيزا الزيارة العائلية والعمرة والعمل.
+            <span class="src">المصدر: <a href="https://visasnews.com/en/saudi-arabia-tourist-e-visa-now-available-through-travel-packages-for-7-nationalities/" target="_blank" rel="noopener">VisasNews، تموز 2026</a></span></li>
+        </ul>
+        <h3>جواز سوري أو لبناني</h3>
+        <ul>
+          <li>بدك فيزا سعودية (زيارة أو عمرة أو عمل) قبل ما تطلع.</li>
+          <li>وإذا طالع من سوريا أو لبنان، بتعبر الأردن عالطريق، والسوري بدّو موافقة لدخول الأردن (شوف «دخول الأردن» تحت).</li>
+        </ul>
+        <h3>جواز سعودي</h3>
+        <ul><li>راجع عبلدك بهويتك أو جوازك، ودخولك عالأردن بلا فيزا.</li></ul>
+        <h3>جنسية تانية</h3>
+        <ul><li>في 66 جنسية بتطلع فيزا سياحية إلكترونية، والباقي من السفارة أو بفيزا زيارة أو عمرة. قلّنا جنسيتك ومنتأكدلك.</li></ul>
+      </section>
+
+      <section id="jordan">
+        <h2>دخول الأردن</h2>
+        <h3>جواز سوري</h3>
+        <ul>
+          <li>لازم يكون معك موافقة مسبقة لتدخل الأردن. بـ12 نيسان 2026 نفت الهيئة العامة للمنافذ والجمارك السورية خبر الدخول عالأردن بالهوية الشخصية بلا موافقة.
+            <span class="src">المصدر: <a href="https://www.enabbaladi.net/804049/" target="_blank" rel="noopener">عنب بلدي، نيسان 2026</a></span></li>
+          <li>الفئات المعفاة: الأساتذة والطلاب السوريين بالجامعات وكليات المجتمع الأردنية (من 29 نيسان 2025)، والمجموعات السياحية بكفالة مكاتب مرخّصة لشهر واحد.
+            <span class="src">المصادر: <a href="https://www.enabbaladi.net/751414/" target="_blank" rel="noopener">عنب بلدي، نيسان 2025</a>، <a href="https://www.almamlakatv.com/news/165295" target="_blank" rel="noopener">قناة المملكة، آذار 2025</a></span></li>
+        </ul>
+        <p class="note warn" style="margin-top:14px">إذا جاي عالأردن أو عابر منه وما معك موافقة، احكينا قبل ما تحجز. ما منأكد حجز لحدا منعرف إنو ما رح يقدر يعبر.</p>
+        <h3>جواز لبناني أو سعودي أو خليجي</h3>
+        <ul>
+          <li>بتدخل الأردن بلا فيزا لحد 3 شهور خلال 6 شهور.
+            <span class="src">المصدر: <a href="https://en.wikipedia.org/wiki/Visa_policy_of_Jordan" target="_blank" rel="noopener">ويكيبيديا، سياسة التأشيرات الأردنية</a></span></li>
+        </ul>
+        <h3>جنسية تانية</h3>
+        <ul><li>كتير جنسيات بتاخد فيزا الأردن عالحدود بـ40 دينار، وجنسيات بدها فيزا مسبقة. تأكد قبل ما تطلع.</li></ul>
       </section>
 
       <section id="amman">
         <h2>الانطلاق من عمّان</h2>
         <p>هيئة تنظيم النقل البري حددت إنو سيارات السفريات اللي رايحة عسوريا أو جاية منها تحمّل وتنزّل الركاب عند مركز النقل الدولي للركاب، جنب دوار الشرق الأوسط، وبخط سير محدد. المركز اشتغل من 2 كانون الثاني 2025.
           <span class="src">المصدر: <a href="https://www.almamlakatv.com/news/159236" target="_blank" rel="noopener">قناة المملكة عن هيئة تنظيم النقل البري، كانون الثاني 2025</a></span></p>
-        <p>يعني بأغلب الحالات ما في «من الباب للباب» بعمّان. منأكدلك نقطة الانطلاق بالضبط مع الحجز.</p>
+        <p>يعني رحلات سوريا ولبنان بأغلب الحالات بتطلع من هناك، مش من باب البيت. منأكدلك نقطة الانطلاق بالضبط مع الحجز.</p>
       </section>
 
       <section id="bring">
         <h2>شو تاخد معك</h2>
         <ul class="checklist">
-          <li>جواز سفر ساري.</li>
-          <li>الموافقة المسبقة إذا جنسيتك بدها موافقة.</li>
-          <li>دولارات كاش لرسوم الفيزا السورية إذا جنسيتك عليها رسوم.</li>
+          <li>جواز سفر ساري، أو وثيقة سفر.</li>
+          <li>الموافقة أو الفيزا المطلوبة لجنسيتك ولكل بلد عطريقك.</li>
+          <li>دولارات كاش لرسوم أي فيزا بتندفع عالحدود.</li>
           <li>صورة عن جوازك وأوراقك على موبايلك.</li>
           <li>موبايل مشحون ورقم الحجز.</li>
         </ul>
@@ -186,18 +269,29 @@
       <section id="sources" class="sources">
         <h2>المصادر</h2>
         <ol>
-          <li><a href="https://www.syria.tv/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D8%B9%D9%84%D9%86-%D8%B9%D9%88%D8%AF%D8%A9-%D8%AD%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%B9%D8%A8%D8%B1-%D9%85%D8%B9%D8%A8%D8%B1-%D9%86%D8%B5%D9%8A%D8%A8-%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF%D9%8A-%D8%A5%D9%84%D9%89-%D8%B7%D8%A8%D9%8A%D8%B9%D8%AA%D9%87%D8%A7" target="_blank" rel="noopener">تلفزيون سوريا: عودة حركة المسافرين والتجارة عبر معبر نصيب (28 تشرين الأول 2026)</a></li>
-          <li><a href="https://www.almamlakatv.com/news/164370" target="_blank" rel="noopener">المملكة: إدامة عمل مركز حدود جابر 24 ساعة (آذار 2025)</a></li>
-          <li><a href="https://www.almamlakatv.com/news/169782" target="_blank" rel="noopener">المملكة: السماح للأردنيين بالسفر براً إلى سوريا بلا موافقة مسبقة (25 أيار 2025)</a></li>
+          <li><a href="https://www.syria.tv/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D8%B9%D9%84%D9%86-%D8%B9%D9%88%D8%AF%D8%A9-%D8%AD%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%B9%D8%A8%D8%B1-%D9%85%D8%B9%D8%A8%D8%B1-%D9%86%D8%B5%D9%8A%D8%A8-%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF%D9%8A-%D8%A5%D9%84%D9%89-%D8%B7%D8%A8%D9%8A%D8%B9%D8%AA%D9%87%D8%A7" target="_blank" rel="noopener">تلفزيون سوريا: عودة الحركة عبر معبر نصيب (28 تشرين الأول 2026)</a></li>
+          <li><a href="https://www.almamlakatv.com/news/164370" target="_blank" rel="noopener">المملكة: مركز حدود جابر 24 ساعة (آذار 2025)</a></li>
+          <li><a href="https://www.almamlakatv.com/news/169782" target="_blank" rel="noopener">المملكة: سفر الأردنيين براً إلى سوريا بلا موافقة مسبقة (25 أيار 2025)</a></li>
           <li><a href="https://english.enabbaladi.net/archives/2025/07/highest-fees-for-iranians-syria-sets-entry-visa-fees-for-foreigners/" target="_blank" rel="noopener">Enab Baladi: Syria sets entry visa fees for foreigners (تموز 2025)</a></li>
-          <li><a href="https://www.enabbaladi.net/804049/" target="_blank" rel="noopener">عنب بلدي: لا صحة لدخول السوريين إلى الأردن بالهوية الشخصية (12 نيسان 2026)</a></li>
-          <li><a href="https://www.enabbaladi.net/751414/" target="_blank" rel="noopener">عنب بلدي: الأردن يعلن عن تسهيلات لدخول فئات من السوريين (29 نيسان 2025)</a></li>
-          <li><a href="https://www.almamlakatv.com/news/165295" target="_blank" rel="noopener">المملكة: السماح بدخول المجموعات السياحية السورية (29 آذار 2025)</a></li>
-          <li><a href="https://www.almamlakatv.com/news/159236" target="_blank" rel="noopener">المملكة: تحديد مسار مركبات السفريات القادمة من سوريا أو العراق (كانون الثاني 2025)</a></li>
           <li><a href="https://thisisbeirut.com.lb/articles/1317542/visas-for-syria-lebanese-citizens-exempt-from-fees-for-a-six-month-stay" target="_blank" rel="noopener">This is Beirut: Visas for Syria</a></li>
           <li><a href="https://www.visaverge.com/questions/complete-guide-how-to-get-a-visa-for-syria/" target="_blank" rel="noopener">VisaVerge: Syria visa guide (كانون الثاني 2026)</a></li>
           <li><a href="https://www.inyourpocket.com/damascus/visas-red-tape_81028f" target="_blank" rel="noopener">In Your Pocket: Syria visas (2026)</a></li>
           <li><a href="https://help.unhcr.org/jordan/voluntary-return-to-syria/" target="_blank" rel="noopener">المفوضية: العودة الطوعية إلى سوريا</a></li>
+          <li><a href="https://www.aljazeera.net/politics/2026/3/15/%d9%85%d8%b3%d8%a4%d9%88%d9%84-%d8%b3%d9%88%d8%b1%d9%8a-%d9%8a%d9%83%d8%b4%d9%81-%d9%84%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-%d9%86%d8%aa-%d9%84%d8%a7-%d9%86%d8%b2%d9%88%d8%ad-%d9%85%d9%86" target="_blank" rel="noopener">الجزيرة نت: شروط دخول اللبنانيين إلى سوريا (15 آذار 2026)</a></li>
+          <li><a href="https://general-security.gov.lb/en/posts/38" target="_blank" rel="noopener">الأمن العام اللبناني: سمات الدخول للرعايا العرب</a></li>
+          <li><a href="https://english.enabbaladi.net/archives/2026/09/lebanon-sets-new-entry-rules-for-syrians/" target="_blank" rel="noopener">Enab Baladi: Lebanon sets new entry rules for Syrians (أيلول 2026)</a></li>
+          <li><a href="https://www.khaberni.com/news/798097-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%AA%D8%AF%D8%B9%D9%88-%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D9%8A%D9%86--%D8%A7%D9%84%D9%89-%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D9%89-%D9%84%D8%A8%D9%86%D8%A7%D9%86" target="_blank" rel="noopener">خبرني: الخارجية تدعو الأردنيين إلى عدم السفر إلى لبنان (9 نيسان 2026)</a></li>
+          <li><a href="https://www.trtarabi.com/article/601dc5f47e4b" target="_blank" rel="noopener">TRT عربي: إنذار بإخلاء معبر المصنع (5 نيسان 2026)</a></li>
+          <li><a href="https://www.syria.tv/tag/%D9%85%D8%B9%D8%A8%D8%B1-%D8%A7%D9%84%D9%85%D8%B5%D9%86%D8%B9" target="_blank" rel="noopener">تلفزيون سوريا: أخبار معبر المصنع (نيسان 2026)</a></li>
+          <li><a href="https://www.almodon.com/economy/2026/10/13/%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%85%D8%B9%D8%A8%D8%B1-%D8%A7%D9%84%D9%85%D8%B5%D9%86%D8%B9-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%8A%D9%86%D8%AA%D8%B8%D8%B1-%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A" target="_blank" rel="noopener">المدن: تطوير معبر المصنع (13 تشرين الأول 2026)</a></li>
+          <li><a href="https://saudipedia.com/%D8%A3%D9%8A%D9%86-%D9%8A%D9%82%D8%B9-%D9%85%D9%86%D9%81%D8%B0-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%D8%9F" target="_blank" rel="noopener">سعوديبيديا: أين يقع منفذ الحديثة؟</a></li>
+          <li><a href="https://rahhal.wego.com/blog/%D9%85%D9%86%D9%81%D8%B0-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9-%D9%85%D9%81%D8%AA%D9%88%D8%AD/" target="_blank" rel="noopener">ويجو رحّال: هل منفذ الحديثة مفتوح؟ (تشرين الأول 2026)</a></li>
+          <li><a href="https://visasnews.com/en/saudi-arabia-tourist-e-visa-now-available-through-travel-packages-for-7-nationalities/" target="_blank" rel="noopener">VisasNews: Saudi tourist visa through travel packages (تموز 2026)</a></li>
+          <li><a href="https://www.enabbaladi.net/804049/" target="_blank" rel="noopener">عنب بلدي: لا صحة لدخول السوريين إلى الأردن بالهوية الشخصية (12 نيسان 2026)</a></li>
+          <li><a href="https://www.enabbaladi.net/751414/" target="_blank" rel="noopener">عنب بلدي: تسهيلات لدخول فئات من السوريين إلى الأردن (29 نيسان 2025)</a></li>
+          <li><a href="https://www.almamlakatv.com/news/165295" target="_blank" rel="noopener">المملكة: دخول المجموعات السياحية السورية (29 آذار 2025)</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Visa_policy_of_Jordan" target="_blank" rel="noopener">Wikipedia: Visa policy of Jordan</a></li>
+          <li><a href="https://www.almamlakatv.com/news/159236" target="_blank" rel="noopener">المملكة: مسار مركبات السفريات القادمة من سوريا (كانون الثاني 2025)</a></li>
         </ol>
         <p class="note" style="margin-top:16px">هاد الدليل للتوضيح، مش بديل عن الجهات الرسمية. إذا لقيت معلومة تغيّرت، خبّرنا عالواتساب ومنصلّحها.</p>
       </section>
@@ -205,13 +299,14 @@
   </div>
 </main>
 
+<div class="lanes" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap">
-    <p class="fine">درب منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. <a href="terms.html">الشروط</a> · <a href="privacy.html">الخصوصية</a></p>
+    <p class="fine" style="margin-top:0;border-top:0;padding-top:0">درب منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. <a href="terms.html">الشروط</a> و<a href="privacy.html">الخصوصية</a>.</p>
   </div>
 </footer>
 
-<script src="assets/darb.js?v=1"></script>
+<script src="assets/darb.js?v=2"></script>
 <script>
   (function () {
     var links = Array.prototype.slice.call(document.querySelectorAll('.toc a')), secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });

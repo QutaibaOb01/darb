@@ -5,116 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حجزك · درب</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0F6A4F">
+<meta name="theme-color" content="#0D2B2E">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@500..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=2">
 <style>
-  main { padding: 28px 0 40px; }
-  .tk { display: grid; grid-template-columns: 1fr minmax(300px, 380px); gap: 24px; align-items: start; }
+  main { padding: 30px 0 70px; background: linear-gradient(to bottom, var(--mist), var(--paper) 420px); }
+  .codechip { display: inline-flex; gap: 10px; align-items: center; padding: 6px 14px; border-radius: 12px; background: var(--ink); color: #A9BDB7; font-size: 14px; }
+  .codechip b { font: 800 24px/1 var(--led); letter-spacing: .04em; color: var(--lane); direction: ltr; }
+  h1 { margin: 16px 0 8px; font: 900 clamp(40px, 6.5vw, 72px)/1.05 var(--display); }
+  .sub { margin: 0 0 26px; font-size: 18.5px; color: var(--text-2); max-width: 60ch; }
+  .tk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 390px); gap: 24px; align-items: start; }
   @media (max-width: 900px) { .tk { grid-template-columns: 1fr; } }
-  .codechip { display: inline-flex; gap: 8px; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-  .codechip b { font: 700 15px/1 var(--ui); letter-spacing: .03em; color: var(--basalt); direction: ltr; }
-  h1 { margin: 14px 0 8px; font: 700 clamp(34px, 5.5vw, 52px)/1.15 var(--signface); }
-  .sub { margin: 0 0 24px; font-size: 18px; color: var(--asphalt); max-width: 60ch; }
-  .tl { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 0; }
-  .tl li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; position: relative; padding-bottom: 18px; }
-  .tl li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; margin: 6px auto 0; background: var(--paper); border: 3px solid var(--line); position: relative; z-index: 1; }
-  .tl li::after { content: ""; position: absolute; top: 22px; bottom: -2px; inset-inline-start: 16px; width: 2px; background: var(--line); }
-  .tl li:last-child::after { display: none; }
-  .tl li.done::before { background: var(--sign); border-color: var(--sign); }
-  .tl li.done::after { background: var(--sign); }
-  .tl li.now::before { background: var(--lane); border-color: var(--basalt); }
-  .tl b { display: block; font-weight: 600; }
-  .tl span { color: var(--muted); font-size: 14px; }
-  .tl li.todo b { color: var(--faint); font-weight: 500; }
-  .facts { display: grid; gap: 0; }
-  .facts div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 16px; }
+  .routecard { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px; border-radius: var(--r-l); background: var(--ink); color: #DCE8E3; margin-bottom: 18px; }
+  .routecard .map { aspect-ratio: 607 / 780; border-radius: 18px; }
+  .routecard h2 { margin: 0 0 6px; font: 900 32px/1.2 var(--display); color: #fff; }
+  .routecard .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14.5px; }
+  .routecard .meta .t { font: 700 22px/1 var(--led); color: var(--lane); }
+  .routecard .meta .x { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+  .routecard .meta .x .light { width: 8px; height: 8px; }
+  @media (max-width: 600px) { .routecard { grid-template-columns: 1fr; } .routecard .map { max-height: 380px; aspect-ratio: auto; height: 380px; } }
+  .tl { list-style: none; margin: 0 0 18px; padding: 18px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; border-radius: var(--r-l); background: var(--paper); border: 1.5px solid var(--line-soft); }
+  .tl li { display: grid; gap: 8px; justify-items: start; position: relative; }
+  .tl li::before { content: ""; width: 100%; height: 6px; border-radius: 3px; background: var(--line-soft); }
+  .tl li.done::before { background: var(--sign); }
+  .tl li.now::before { background: var(--lane); }
+  .tl b { font-weight: 600; font-size: 14.5px; }
+  .tl li.todo b { color: var(--muted); font-weight: 500; }
+  @media (max-width: 600px) { .tl { grid-auto-flow: row; padding: 16px; } .tl li { grid-template-columns: 6px 1fr; align-items: center; gap: 12px; } .tl li::before { width: 6px; height: 26px; } }
+  .facts { display: grid; }
+  .facts div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 16px; }
   .facts div:last-child { border-bottom: 0; }
   .facts .k { color: var(--muted); }
   .facts .v { font-weight: 500; }
   .side { display: grid; gap: 16px; }
-  .side h2 { margin: 0 0 10px; font: 600 18px/1.4 var(--ui); }
-  .paybox .amount { font: 700 34px/1.1 var(--signface); margin: 4px 0 10px; }
-  .alias { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--stone); margin: 10px 0; }
-  .alias b { font-size: 18px; direction: ltr; }
-  .alias button { margin-inline-start: auto; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 6px 12px; font-size: 14px; }
-  .bstat { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-  .muted { color: var(--muted); font-size: 14px; }
-  .empty { text-align: center; padding: 60px 0; }
-  .empty h1 { font-size: 34px; }
+  .side h2 { margin: 0 0 10px; font: 800 20px/1.4 var(--display); }
+  .paybox { background: var(--sign); color: #fff; border: 0; }
+  .paybox h2 { color: #fff; }
+  .paybox .amount { font: 800 54px/1 var(--led); color: var(--lane); margin: 4px 0 12px; }
+  .paybox .muted { color: rgba(255, 255, 255, .8); }
+  .alias { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .2); margin: 10px 0; }
+  .alias b { font-size: 19px; direction: ltr; }
+  .alias button { margin-inline-start: auto; border: 0; background: #fff; color: var(--sign-deep); border-radius: 10px; padding: 7px 14px; font-size: 14px; font-weight: 600; }
+  .paid { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
+  .xl { display: grid; gap: 12px; }
+  .xl .row { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--mist); }
+  .xl .row b { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+  .xl .st { font: 800 22px/1 var(--led); color: #127A3D; }
+  .xl .row[data-state="busy"] .st { color: #9A6200; }
+  .xl .row[data-state="closed"] .st { color: #B5301F; }
+  .muted { color: var(--muted); font-size: 14px; margin: 0; }
+  .empty { text-align: center; padding: 70px 0; }
+  .empty h1 { font-size: 40px; }
 </style>
 </head>
 <body>
 <div id="sprite"></div>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="38" height="38"><span><span class="brand-word">درب</span><span class="brand-sub">عمّان ⇄ الشام</span></span></a>
-    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="guide.html">دليل المعبر</a><a href="./#hotels">فنادق الشام</a></nav>
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">درب</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
+    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="./#routes">الخطوط والمعابر</a><a href="guide.html">دليل المعابر</a><a href="./#hotels">فنادق</a></nav>
     <a class="wa-btn" id="helpTop" data-wa="مرحبا درب" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
   </div>
-  <div class="wrap border-strip" role="status"><span class="light" data-border-light></span><b data-border-text>المعبر مفتوح</b><span class="when" data-border-when></span><a href="guide.html">قبل ما تطلع</a></div>
+  <div class="xbar" role="status" aria-label="حالة المعابر">
+    <div class="wrap">
+      <a href="guide.html#now" data-cross="jaber"><i class="light" data-cross-light></i><b>جابر<span class="lg">–نصيب</span></b><span data-cross-text>مفتوح</span></a>
+      <a href="guide.html#now" data-cross="masnaa"><i class="light" data-cross-light></i><b>المصنع</b><span data-cross-text>مفتوح</span></a>
+      <a href="guide.html#now" data-cross="omari"><i class="light" data-cross-light></i><b>العمري<span class="lg">–الحديثة</span></b><span data-cross-text>مفتوح</span></a>
+      <a class="more" href="guide.html">قبل ما تطلع</a>
+    </div>
+  </div>
 </header>
 
-<main class="wrap">
-  <div id="loading" class="empty"><p class="muted">عم نجيب حجزك…</p></div>
+<main>
+  <div class="wrap">
+    <div id="loading" class="empty"><p class="muted">عم نجيب حجزك…</p></div>
 
-  <div id="missing" class="empty" hidden>
-    <h1>ما لقينا هالحجز</h1>
-    <p class="sub" style="margin-inline:auto">إذا لسا باعته هلّق، استنى دقيقة وحدّث الصفحة. وإذا الرابط ناقص، احكينا عالواتساب ومنبعتلك ياه.</p>
-    <a class="btn btn-sign" data-wa="مرحبا درب، ما عم يفتح معي رابط حجزي" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكينا</a>
-  </div>
+    <div id="missing" class="empty" hidden>
+      <h1>ما لقينا هالحجز</h1>
+      <p class="sub" style="margin-inline:auto">إذا لسا باعته هلّق، استنى دقيقة وحدّث الصفحة. وإذا الرابط ناقص، احكينا عالواتساب ومنبعتلك ياه.</p>
+      <a class="btn btn-sign" data-wa="مرحبا درب، ما عم يفتح معي رابط حجزي" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكينا</a>
+    </div>
 
-  <div id="view" hidden>
-    <span class="codechip">حجز <b id="code"></b></span>
-    <h1 id="head"></h1>
-    <p class="sub" id="sub"></p>
-    <div class="tk">
-      <div>
-        <ol class="tl" id="tl"></ol>
-        <section class="card"><h2 class="sr">تفاصيل الحجز</h2><div class="facts" id="facts"></div></section>
+    <div id="view" hidden>
+      <span class="codechip">حجز <b id="code"></b></span>
+      <h1 id="head"></h1>
+      <p class="sub" id="sub"></p>
+      <div class="tk">
+        <div>
+          <section class="routecard" id="routeCard" hidden>
+            <div class="map" id="miniMap"></div>
+            <div>
+              <h2 id="routeName"></h2>
+              <div class="meta" id="routeMeta"></div>
+            </div>
+          </section>
+          <ol class="tl" id="tl"></ol>
+          <section class="card"><h2 class="sr">تفاصيل الحجز</h2><div class="facts" id="facts"></div></section>
+        </div>
+        <aside class="side">
+          <section class="card paybox" id="paybox" hidden></section>
+          <section class="card" id="xcard">
+            <h2 id="xTitle">المعابر عطريقك</h2>
+            <div class="xl" id="xlist"></div>
+            <p style="margin:12px 0 0"><a href="guide.html">شو بيلزمك عالحدود</a></p>
+          </section>
+          <section class="card">
+            <h2>بدك شي؟</h2>
+            <p class="muted" style="margin-bottom:12px">احكينا عالواتساب وقلّنا رقم حجزك.</p>
+            <a class="btn btn-wa" id="helpBtn" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg>احكينا عن هالحجز</a>
+          </section>
+        </aside>
       </div>
-      <aside class="side">
-        <section class="card paybox" id="paybox" hidden></section>
-        <section class="card">
-          <h2>المعبر هلّق</h2>
-          <p class="bstat"><span class="light" data-border-light></span><span data-border-text>المعبر مفتوح</span></p>
-          <p class="muted" data-border-note></p>
-          <p class="muted" data-border-when></p>
-          <a href="guide.html">شو بيلزمك عالحدود</a>
-        </section>
-        <section class="card">
-          <h2>بدك شي؟</h2>
-          <p class="muted">احكينا عالواتساب وقلّنا رقم حجزك.</p>
-          <a class="btn btn-wa" id="helpBtn" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg>احكينا عن هالحجز</a>
-        </section>
-      </aside>
     </div>
   </div>
 </main>
 
+<div class="lanes" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap">
     <p>خلّي هالصفحة عندك، بتتحدّث لحالها كل ما يصير شي بحجزك.</p>
-    <p class="fine">درب منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. <a href="terms.html">الشروط</a> · <a href="privacy.html">الخصوصية</a></p>
+    <p class="fine">درب منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. <a href="terms.html">الشروط</a> و<a href="privacy.html">الخصوصية</a>.</p>
   </div>
 </footer>
 
-<script src="assets/darb.js?v=1"></script>
+<script src="assets/darb.js?v=2"></script>
+<script src="assets/map.js?v=2"></script>
 <script>
 (function () {
   'use strict';
-  var D = window.DARB, $ = function (s) { return document.querySelector(s); };
-  var CITY = { 'amm-dam': ['عمّان', 'الشام'], 'dam-amm': ['الشام', 'عمّان'] };
-  var TYPE = { seat: 'مقعد بجمس', car: 'الجمس كلّو', bus: 'باص', hotel: 'فندق بالشام' };
+  var D = window.DARB, C = D.CITIES, $ = function (s) { return document.querySelector(s); };
+  var TYPE = { seat: 'مقعد', car: 'سيارة كاملة', bus: 'باص', hotel: 'فندق' };
   var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'ما بتفرق' };
   var BUDGET = { '<30': 'أقل من 30 $', '30-60': 'بين 30 و60 $', '60-120': 'بين 60 و120 $', '120+': 'أكتر من 120 $' };
   var tk = (location.hash || '').slice(1).replace(/[^A-Za-z0-9_-]/g, '');
-  var last = null, tries = 0;
+  var last = null, tries = 0, map = null, ends = null;
 
   var STEPS = {
     trip: [['new', 'وصل طلبك'], ['confirmed', 'تأكد الحجز'], ['paid', 'الدفع'], ['onway', 'انطلقتوا'], ['done', 'وصلتوا']],
@@ -123,7 +152,7 @@
   var HEAD = {
     trip: {
       new: ['وصلنا طلبك', 'عم نحكي مع المكتب، ومنرجعلك عالواتساب بالموعد ونقطة الانطلاق والسعر النهائي.'],
-      confirmed: ['حجزك تأكد', 'كل التفاصيل تحت. إذا الدفع CliQ، حوّل المبلغ لنثبّتلك المقعد.'],
+      confirmed: ['حجزك تأكد', 'كل التفاصيل تحت. إذا الدفع CliQ، حوّل المبلغ لنثبّتلك الحجز.'],
       paid: ['كل شي جاهز', 'وصلنا الدفع. كون بنقطة الانطلاق قبل الموعد بربع ساعة ومعك جوازك.'],
       onway: ['إنتو عالطريق', 'الله معكم. إذا صار شي، احكينا عالواتساب.'],
       done: ['وصلتوا بالسلامة', 'الحمد لله عالسلامة. شكراً إنك سافرت مع درب.'],
@@ -133,35 +162,62 @@
       new: ['وصلنا طلبك', 'عم ندوّرلك عفنادق على قدّ ميزانيتك، ومنبعتلك الخيارات عالواتساب.'],
       confirmed: ['بعتنالك الخيارات', 'شوف الواتساب واختار الفندق اللي بيعجبك.'],
       paid: ['فندقك تأكد', 'التفاصيل تحت. إذا بدك شي قبل ما توصل، احكينا.'],
-      done: ['أهلا وسهلا', 'نتمنالك كانت إقامة حلوة بالشام.'],
+      done: ['أهلا وسهلا', 'نتمنالك كانت إقامة حلوة.'],
       cancelled: ['انلغى الطلب', 'إذا بدك نحجزلك من جديد، احكينا.']
     }
   };
-
+  /* bookings made before Beirut and Qurayyat only knew a direction */
+  function endsOf(t) {
+    if (C[t.fromCity] && C[t.toCity]) return [t.fromCity, t.toCity];
+    if (t.dir === 'dam-amm') return ['dam', 'amm'];
+    if (t.dir === 'amm-dam') return ['amm', 'dam'];
+    return null;
+  }
   function row(k, v) { return v ? '<div><span class="k">' + D.esc(k) + '</span><span class="v">' + v + '</span></div>' : ''; }
+  function paintCrossings() {
+    var ids = ends ? D.crossingsFor(ends[0], ends[1]) : D.CROSS_ORDER;
+    $('#xTitle').textContent = ends ? 'المعابر عطريقك' : 'المعابر هلّق';
+    $('#xlist').innerHTML = ids.map(function (id) {
+      var x = D.cross(id);
+      return '<div class="row" data-state="' + x.state + '"><b><i class="light ' + x.state + '"></i>' + D.esc(D.CROSSINGS[id].name) + '</b><span class="st">' + D.CROSS_LONG[x.state] + '</span>' +
+        (x.note ? '<p class="muted">' + D.esc(x.note) + '</p>' : '') + (x.at ? '<p class="muted">آخر تحديث ' + D.esc(D.fmtWhen(x.at)) + '</p>' : '') + '</div>';
+    }).join('');
+  }
   function paint(t) {
     var kind = t.kind === 'hotel' ? 'hotel' : 'trip', st = HEAD[kind][t.status] ? t.status : 'new';
+    ends = kind === 'trip' ? endsOf(t) : null;
     document.title = 'حجز ' + t.code + ' · درب';
     $('#code').textContent = t.code;
     $('#head').textContent = HEAD[kind][st][0];
     $('#sub').textContent = HEAD[kind][st][1];
     var order = STEPS[kind].map(function (s) { return s[0]; }), at = order.indexOf(st);
-    $('#tl').innerHTML = st === 'cancelled' ? '<li class="now"><div><b>انلغى</b></div></li>' : STEPS[kind].map(function (s, i) {
+    $('#tl').innerHTML = st === 'cancelled' ? '<li class="now"><b>انلغى</b></li>' : STEPS[kind].map(function (s, i) {
       var cls = i < at || (i === at && st === 'done') ? 'done' : i === at ? 'now' : 'todo';
-      return '<li class="' + cls + '"><div><b>' + s[1] + '</b></div></li>';
+      return '<li class="' + cls + '"><b>' + s[1] + '</b></li>';
     }).join('');
+
+    $('#routeCard').hidden = !ends;
+    if (ends) {
+      var m = D.routeMeta(ends[0], ends[1]);
+      $('#routeName').textContent = D.routeName(ends[0], ends[1]);
+      $('#routeMeta').innerHTML = D.crossingsFor(ends[0], ends[1]).map(function (id) { return '<span class="x"><i class="light ' + D.cross(id).state + '"></i>' + D.esc(D.CROSSINGS[id].name) + '</span>'; }).join('') +
+        '<span class="t">' + D.esc(D.hoursText(m.h)) + '</span><span class="t">' + m.km + ' كم</span>';
+      if (!map) map = D.Map($('#miniMap'), { traffic: 2, only: ends, legend: false, label: 'طريق رحلتك' });
+      map.select(ends[0], ends[1]);
+    }
 
     var f = '';
     if (kind === 'trip') {
-      f += row('الرحلة', D.esc(CITY[t.dir] ? CITY[t.dir][0] + ' ← ' + CITY[t.dir][1] : ''));
+      f += row('الرحلة', D.esc(ends ? D.routeName(ends[0], ends[1]) : ''));
       f += row('اليوم', D.esc(D.fmtDate(t.date)));
       f += row(t.depart ? 'الانطلاق' : 'الوقت', D.esc(t.depart || WHEN[t.when] || ''));
       f += row('الطريقة', D.esc(TYPE[t.type] + (t.type === 'car' ? '، ' + t.pax + ' ركاب' : ' × ' + t.pax)));
       f += row(t.meet ? 'نقطة الانطلاق' : 'من', D.esc(t.meet || t.from));
       f += row('لـ', D.esc(t.to));
       f += row('المكتب', D.esc(t.operator));
-      if (t.driver) f += row('السائق', D.esc(t.driver).replace(/(\+?\d[\d\s]{6,}\d)/, function (m) { return '<a href="tel:' + m.replace(/\s/g, '') + '" class="num">' + m + '</a>'; }));
+      if (t.driver) f += row('السائق', D.esc(t.driver).replace(/(\+?\d[\d\s]{6,}\d)/, function (x) { return '<a href="tel:' + x.replace(/\s/g, '') + '" class="num">' + x + '</a>'; }));
     } else {
+      f += row('المدينة', D.esc(C[t.toCity] ? C[t.toCity].name : 'الشام'));
       f += row('الوصول', D.esc(D.fmtDate(t.date)));
       f += row('الليالي', D.esc(String(t.nights || '')));
       f += row('الأشخاص', D.esc(String(t.pax || '')));
@@ -178,8 +234,8 @@
     var pb = $('#paybox'), show = kind === 'trip' && t.price && st !== 'cancelled';
     pb.hidden = !show;
     if (show) {
-      if (t.paid) pb.innerHTML = '<h2>الدفع</h2><p class="bstat"><svg width="22" height="22" style="color:var(--open)"><use href="#i-check"/></svg>وصلنا ' + D.esc(D.money(t.price)) + '، شكراً.</p>';
-      else if (t.pay === 'cash') pb.innerHTML = '<h2>الدفع</h2><div class="amount">' + D.esc(D.money(t.price)) + '</div><p>بتدفعهم كاش عند الانطلاق.</p>';
+      if (t.paid) pb.innerHTML = '<h2>الدفع</h2><p class="paid"><svg width="24" height="24"><use href="#i-check"/></svg>وصلنا ' + D.esc(D.money(t.price)) + '، شكراً.</p>';
+      else if (t.pay === 'cash') pb.innerHTML = '<h2>الدفع</h2><div class="amount">' + D.esc(D.money(t.price)) + '</div><p class="muted">بتدفعهم كاش عند الانطلاق.</p>';
       else {
         var alias = (t.cliq || '').trim();
         pb.innerHTML = '<h2>حوّل بـ CliQ</h2><div class="amount">' + D.esc(D.money(t.price)) + '</div>' +
@@ -188,10 +244,12 @@
         var cb = $('#copyAlias'); if (cb) cb.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(alias) : Promise.reject()).then(function () { D.toast('انتسخ الاسم'); }).catch(function () { D.toast(alias); }); });
       }
     }
+    paintCrossings();
     var help = 'مرحبا درب، بخصوص حجز ' + t.code;
     $('#helpBtn').href = D.waLink(help); $('#helpTop').dataset.wa = help; $('#helpTop').href = D.waLink(help);
     $('#loading').hidden = true; $('#missing').hidden = true; $('#view').hidden = false;
   }
+  D.onSettings(function () { if (last) paintCrossings(); });
 
   function load() {
     if (!tk || tk.length !== 22) { $('#loading').hidden = true; $('#missing').hidden = false; return; }

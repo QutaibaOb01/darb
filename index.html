@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>درب · احجز سفرك بين عمّان والشام</title>
-<meta name="description" content="احجز مقعد بجمس أو سيارة كاملة أو باص بين عمّان والشام بالاتجاهين، وشوف حالة معبر جابر–نصيب قبل ما تطلع. التأكيد عالواتساب والدفع CliQ أو كاش.">
-<meta name="theme-color" content="#0F6A4F">
+<title>درب · سفر بري بين الأردن وسوريا ولبنان والسعودية</title>
+<meta name="description" content="احجز مقعد أو سيارة كاملة أو باص من عمّان والزرقاء وإربد للشام وبيروت والقريات وبالعكس، وشوف حالة المعابر على خريطة حيّة. التأكيد عالواتساب والدفع CliQ أو كاش.">
+<meta name="theme-color" content="#0D2B2E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="درب · طالع عالشام؟ احجز مقعدك">
-<meta property="og:description" content="جمس أو سيارة كاملة أو باص بين عمّان والشام، وحالة المعبر أول بأول.">
+<meta property="og:title" content="درب · طالع لوين؟ الشام، بيروت، القريات">
+<meta property="og:description" content="سفر بري بين الأردن وسوريا ولبنان والسعودية، والمعابر أول بأول.">
 <meta property="og:image" content="https://qutaibaob01.github.io/darb/og.png">
 <meta property="og:url" content="https://qutaibaob01.github.io/darb/">
 <meta property="og:locale" content="ar_JO">
@@ -19,43 +19,60 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@500..700&display=swap">
-<link rel="stylesheet" href="assets/darb.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=2">
 <style>
-  /* ---------- hero: the headline, and the booking form drawn as a highway sign ---------- */
-  .hero { padding: 36px 0 28px; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr minmax(360px, 480px); grid-template-areas: "intro sign" "facts sign"; column-gap: 48px; row-gap: 0; align-items: center; }
-  .hero .intro { grid-area: intro; align-self: end; }
-  .hero .sign { grid-area: sign; }
-  .hero .facts { grid-area: facts; align-self: start; }
-  .hero h1 { margin: 0 0 14px; font: 700 clamp(44px, 7vw, 76px)/1.08 var(--signface); letter-spacing: 0; }
+  /* ---------- hero: the question, the sign, and the map ---------- */
+  .hero { padding: 34px 0 64px; background: linear-gradient(to bottom, var(--mist), var(--paper) 70%); }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); grid-template-areas: "copy map" "sign map"; gap: 0 44px; align-items: start; }
+  .hero-copy { grid-area: copy; padding-top: 8px; }
+  .hero-sign { grid-area: sign; }
+  .hero-map { grid-area: map; position: relative; }
+  .hero h1 { margin: 0 0 12px; font: 900 clamp(56px, 8vw, 104px)/.98 var(--display); color: var(--ink); }
   .hero h1 .q { color: var(--sign); }
-  .hero .lead { margin-bottom: 22px; }
-  .facts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
-  @media (max-width: 920px) { .facts { margin-top: 0; } }
-  .facts li { display: flex; gap: 10px; align-items: flex-start; color: var(--asphalt); font-size: 16px; }
-  .facts svg { width: 22px; height: 22px; color: var(--sign); flex: none; margin-top: 3px; }
-  @media (max-width: 920px) { .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "intro" "sign" "facts"; row-gap: 22px; } .hero { padding-top: 20px; } .hero .lead { margin-bottom: 0; } }
+  .hero .lead { margin-bottom: 22px; font-size: 18.5px; }
+  .hero-map { display: flex; justify-content: center; }
+  .hero .map { aspect-ratio: 607 / 780; height: min(calc(100vh - 128px), 860px); min-height: 560px; max-width: 100%; box-shadow: 0 40px 80px -40px rgba(13, 43, 46, .55); }
+  @media (max-width: 980px) {
+    .hero { padding-top: 18px; }
+    .hero-in { grid-template-columns: 1fr; grid-template-areas: "copy" "map" "sign"; gap: 18px; }
+    .hero-map { margin-inline: -8px; flex-direction: column; }
+    .hero .map { height: auto; width: 100%; min-height: 0; border-radius: 22px; }
+  }
+  .chip { position: relative; margin: -30px auto 0; width: max-content; max-width: calc(100% - 28px); z-index: 2; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; padding-inline-start: 16px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .55); font-size: 14px; }
+  .chip b { font: 800 17px/1.2 var(--display); white-space: nowrap; }
+  .chip .meta { color: #B9CCC6; white-space: nowrap; }
+  .chip .btn { min-height: 38px; padding: 6px 16px; border-radius: 999px; font-size: 14px; box-shadow: none; }
+  @media (min-width: 981px) { .chip { display: none; } }
+  @media (max-width: 420px) { .chip .meta { display: none; } }
 
-  .sign { background: var(--sign); color: #fff; border-radius: 20px; padding: 9px; box-shadow: 0 18px 40px rgba(10, 80, 59, .28); }
-  .sign-in { border: 3px solid #fff; border-radius: 13px; padding: 18px 18px 16px; display: grid; gap: 16px; }
-  .sign-head { display: flex; align-items: center; gap: 12px; }
-  .sign-route { display: flex; align-items: center; gap: 10px; font: 700 30px/1.1 var(--signface); }
-  .sign-route svg { width: 34px; height: 22px; }
-  .swap { width: 44px; height: 44px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .55); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+  /* ---------- the booking sign ---------- */
+  .sign { background: var(--sign); color: #fff; border-radius: 24px; padding: 10px; box-shadow: 0 26px 60px -24px rgba(0, 86, 58, .7); }
+  .sign-in { border: 3px solid #fff; border-radius: 16px; padding: 18px 18px 16px; display: grid; gap: 16px; }
+  .od { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 10px; }
+  .od label { display: block; min-width: 0; }
+  .od label > span { display: block; font-size: 13px; color: rgba(255, 255, 255, .8); margin-bottom: 2px; }
+  .od select { appearance: none; -webkit-appearance: none; width: 100%; border: 0; border-bottom: 2px solid rgba(255, 255, 255, .45); border-radius: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat left 2px center; color: #fff; font: 900 32px/1.25 var(--display); padding: 0 0 6px 24px; cursor: pointer; }
+  .od select:focus-visible { outline: 3px solid var(--lane); outline-offset: 3px; }
+  .od select option, .od select optgroup { color: var(--ink); background: #fff; font: 400 16px var(--ui); }
+  .swap { width: 46px; height: 46px; margin-bottom: 6px; border-radius: 14px; border: 2px solid rgba(255, 255, 255, .5); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
   .swap:hover { background: rgba(255, 255, 255, .12); }
   .swap svg { width: 22px; height: 22px; }
-  .sign-km { margin-inline-start: auto; font: 600 22px/1 var(--signface); white-space: nowrap; }
-  .sign-km small { font-size: 15px; font-weight: 500; }
+  .via { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; color: rgba(255, 255, 255, .9); }
+  .via .x { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; background: rgba(0, 0, 0, .2); }
+  .via .x i { width: 8px; height: 8px; }
+  .via .t { font: 700 20px/1 var(--led); color: var(--lane); }
   .sign fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .sign legend, .sign .lbl { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .85); margin-bottom: 8px; padding: 0; }
   .plates { display: flex; flex-wrap: wrap; gap: 8px; }
   .plates label { position: relative; }
   .plates input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  .plates span { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 14px; border-radius: 10px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); font-size: 15px; }
+  .plates span { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 14px; border-radius: 12px; background: rgba(255, 255, 255, .1); border: 1.5px solid rgba(255, 255, 255, .26); font-size: 15px; }
   .plates input:checked + span { background: #fff; color: var(--sign-deep); border-color: #fff; font-weight: 600; }
   .plates input:focus-visible + span { outline: 3px solid var(--lane); outline-offset: 2px; }
+  .plates input:disabled + span { opacity: .45; cursor: not-allowed; }
   .plates span svg { width: 20px; height: 20px; }
+  .plates .p { font: 700 17px/1 var(--led); opacity: .9; }
   @media (max-width: 560px) {
     #dayPlates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     #dayPlates label, #typePlates label { display: block; min-width: 0; }
@@ -63,283 +80,304 @@
     #dayPlates span { justify-content: center; text-align: center; padding: 6px 4px; font-size: 14px; line-height: 1.3; }
     #dayPlates span svg { display: none; }
     #typePlates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    #typePlates span { flex-direction: column; justify-content: center; text-align: center; gap: 4px; min-height: 68px; padding: 8px 4px; font-size: 14px; line-height: 1.3; }
+    #typePlates span { flex-direction: column; justify-content: center; text-align: center; gap: 3px; min-height: 76px; padding: 8px 4px; font-size: 14px; line-height: 1.3; }
     #typePlates span svg { width: 24px; height: 24px; }
     .sign-in { padding: 16px 14px 14px; }
-    .sign-route { font-size: 26px; }
+    .od select { font-size: 27px; }
   }
-  .plates .from { font-size: 12px; opacity: .8; font-weight: 400; }
-  .sign input[type="date"] { min-height: 44px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .35); background: #fff; color: var(--basalt); padding: 6px 10px; font-size: 15px; }
+  .sign input[type="date"] { min-height: 44px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .35); background: #fff; color: var(--ink); padding: 6px 10px; font-size: 15px; margin-top: 8px; }
   .sign .daytxt { font-size: 14px; color: rgba(255, 255, 255, .85); margin-top: 6px; min-height: 22px; }
   .sign-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .stepper { display: inline-flex; align-items: center; border-radius: 10px; background: #fff; color: var(--basalt); }
-  .stepper button { width: 44px; height: 44px; border: 0; background: transparent; font-size: 22px; color: var(--sign-deep); }
-  .stepper output { min-width: 38px; text-align: center; font: 600 18px/1 var(--ui); }
-  .sign .go { width: 100%; min-height: 54px; font-size: 18px; }
-  .sign .go .est { font-weight: 500; opacity: .85; }
-  .sign-note { margin: 0; font-size: 13px; color: rgba(255, 255, 255, .8); line-height: 1.6; }
-  .sign-note.warnline { color: #fff; font-weight: 600; background: rgba(210, 64, 46, .9); border-radius: 8px; padding: 6px 10px; }
+  .stepper { display: inline-flex; align-items: center; border-radius: 12px; background: #fff; color: var(--ink); }
+  .stepper button { width: 46px; height: 46px; border: 0; background: transparent; font-size: 22px; color: var(--sign-deep); }
+  .stepper output { min-width: 38px; text-align: center; font: 700 22px/1 var(--led); }
+  .sign .go { width: 100%; min-height: 58px; font-size: 18px; border-radius: 14px; }
+  .sign .go .est { font: 800 22px/1 var(--led); }
+  .sign-note { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, .85); line-height: 1.6; }
+  .sign-note.warnline { color: #fff; font-weight: 600; background: rgba(229, 67, 46, .92); border-radius: 10px; padding: 8px 12px; }
 
-  /* ---------- the route, stop by stop, with the border in the middle ---------- */
-  .route { background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--r-l); padding: 22px 24px 18px; }
-  .route-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-  .route-top h2 { margin: 0; font: 600 18px/1.4 var(--ui); }
-  .route-top .meta { margin-inline-start: auto; color: var(--muted); font-size: 14px; }
-  .stops { list-style: none; margin: 0 0 10px; padding: 0; display: flex; justify-content: space-between; gap: 6px; font-size: 14px; color: var(--asphalt); }
-  .stops li { flex: 1; text-align: center; position: relative; }
-  .stops li:first-child { text-align: start; } .stops li:last-child { text-align: end; }
-  .stops li.city { font: 700 18px/1.3 var(--signface); color: var(--basalt); }
-  .stops li.gate { font-weight: 600; color: var(--basalt); }
-  .road { position: relative; }
-  .road .asphalt { height: 16px; }
-  .road .gatemark { position: absolute; top: -6px; inset-inline-start: 58.33%; transform: translateX(50%); width: 4px; height: 28px; border-radius: 2px; background: var(--basalt); }
-  .stops li.gate .light { display: inline-block; vertical-align: middle; margin-inline-end: 7px; width: 9px; height: 9px; }
-  .road .car { position: absolute; top: -9px; width: 34px; height: 34px; color: var(--basalt); inset-inline-start: 0; }
-  .road .car svg { width: 34px; height: 34px; background: var(--lane); border-radius: 50%; padding: 5px; color: var(--basalt); }
-  .road .car.go { animation: drive 3.6s cubic-bezier(.45, .05, .25, 1) .4s both; }
-  .road .car.back { inset-inline-start: auto; inset-inline-end: 0; }
-  .road .car.back.go { animation: driveBack 3.6s cubic-bezier(.45, .05, .25, 1) .4s both; }
-  @keyframes drive { from { inset-inline-start: 0; } to { inset-inline-start: var(--stop, calc(100% - 34px)); } }
-  @keyframes driveBack { from { inset-inline-end: 0; } to { inset-inline-end: var(--stop, calc(100% - 34px)); } }
-  .route-foot { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 16px; font-size: 15px; color: var(--asphalt); }
-  .route-foot .note-txt { color: var(--muted); }
-  @media (max-width: 640px) { .stops li.mid { display: none; } .route { padding: 18px 16px 14px; } }
+  /* ---------- the routes board ---------- */
+  .board-top { display: flex; align-items: end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+  .board-top .lead { margin: 0; }
+  .board { position: relative; background: var(--night); border-radius: var(--r-l); padding: 10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 70px -40px rgba(0, 0, 0, .8); }
+  .board::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px); }
+  .board-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 6px 6px 10px; scrollbar-width: none; }
+  .board-tabs::-webkit-scrollbar { display: none; }
+  .board-tabs span { align-self: center; color: #7F958F; font-size: 14px; padding-inline-end: 6px; white-space: nowrap; }
+  .board-tabs button { flex: none; font: 700 23px/1 var(--led); color: #9EB4AE; background: transparent; border: 1.5px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 10px 16px 9px; }
+  .board-tabs button:hover { color: #fff; border-color: rgba(255, 255, 255, .3); }
+  .board-tabs button[aria-selected="true"] { color: var(--night); background: var(--lane); border-color: var(--lane); }
+  .brow { display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(0, 1.8fr) minmax(90px, .7fr) minmax(110px, .8fr) auto; align-items: center; gap: 14px; width: 100%; text-align: start; background: transparent; border: 0; border-top: 1px dashed rgba(255, 255, 255, .1); padding: 16px 12px; color: #fff; border-radius: 12px; }
+  .brow:hover { background: rgba(255, 255, 255, .04); }
+  .brow > span { display: block; }
+  .b-to { font: 800 34px/1 var(--led); color: var(--lane); text-shadow: 0 0 14px rgba(255, 198, 41, .45); }
+  .b-to small { display: block; margin-top: 6px; font: 400 13px/1 var(--ui); color: #8FA6A0; text-shadow: none; }
+  .b-via { display: flex !important; flex-wrap: wrap; gap: 8px 14px; font-size: 14.5px; color: #CFE0DA; }
+  .b-via span { display: inline-flex; align-items: center; gap: 7px; }
+  .b-via .light { width: 8px; height: 8px; }
+  .b-time, .b-price { font: 700 26px/1 var(--led); color: #EAF3EF; white-space: nowrap; }
+  .b-time small, .b-price small { display: block; margin-top: 6px; font: 400 12.5px/1 var(--ui); color: #8FA6A0; }
+  .b-go { font: 600 15px/1 var(--ui); background: var(--sign); color: #fff; border-radius: 12px; padding: 12px 16px; white-space: nowrap; }
+  .brow:hover .b-go { background: #00855A; }
+  .brow.roll > span { animation: roll .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  @keyframes roll { from { transform: translateY(55%); opacity: 0; clip-path: inset(0 0 100% 0); } to { transform: none; opacity: 1; clip-path: inset(0); } }
+  @media (max-width: 760px) {
+    .brow { grid-template-columns: 1fr auto; grid-template-areas: "to price" "via via" "time go"; gap: 10px 12px; padding: 16px 10px; }
+    .b-to { grid-area: to; font-size: 30px; } .b-price { grid-area: price; text-align: end; } .b-via { grid-area: via; } .b-time { grid-area: time; font-size: 22px; } .b-go { grid-area: go; }
+  }
+  .xcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .xcard { border-radius: var(--r-m); padding: 18px 18px 16px; background: var(--ink-2); border: 1px solid rgba(255, 255, 255, .07); display: grid; gap: 8px; align-content: start; }
+  .xcard h3 { margin: 0; font: 800 20px/1.3 var(--display); color: #fff; display: flex; align-items: center; gap: 10px; }
+  .xcard .sides { font-size: 13px; color: #8FA6A0; }
+  .xcard .st { font: 800 34px/1 var(--led); color: var(--open); }
+  .xcard[data-state="busy"] .st { color: var(--busy); }
+  .xcard[data-state="closed"] .st { color: #FF6A55; }
+  .xcard p { margin: 0; font-size: 14.5px; color: #CFE0DA; line-height: 1.65; }
+  .xcard .when { font-size: 12.5px; color: #8FA6A0; }
+  @media (max-width: 900px) { .xcards { grid-template-columns: 1fr; } }
 
-  /* ---------- what you can book ---------- */
+  /* ---------- three ways to ride ---------- */
   .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .kind { display: flex; flex-direction: column; gap: 10px; }
-  .kind .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--sign-soft); color: var(--sign); display: flex; align-items: center; justify-content: center; }
-  .kind .ico svg { width: 26px; height: 26px; }
-  .kind h3 { margin: 0; font: 700 22px/1.3 var(--signface); }
-  .kind p { margin: 0; color: var(--asphalt); }
-  .kind .price { margin-top: auto; padding-top: 8px; font-size: 15px; color: var(--muted); }
-  .kind .price b { font: 700 26px/1 var(--signface); color: var(--basalt); }
+  .kind { display: flex; flex-direction: column; gap: 10px; border-radius: var(--r-l); padding: 26px; background: var(--paper); border: 1.5px solid var(--line-soft); }
+  .kind .ico { width: 54px; height: 54px; border-radius: 16px; background: var(--ink); color: var(--lane); display: flex; align-items: center; justify-content: center; }
+  .kind .ico svg { width: 30px; height: 30px; }
+  .kind h3 { margin: 4px 0 0; font: 800 25px/1.25 var(--display); }
+  .kind p { margin: 0; color: var(--text-2); }
+  .kind .price { margin-top: auto; padding-top: 10px; color: var(--muted); font-size: 15px; }
+  .kind .price b { font: 800 44px/1 var(--led); color: var(--ink); }
+  .kind.off { opacity: .6; }
   .kind .btn { margin-top: 6px; }
+  .route-line { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; background: var(--ink); color: #fff; font: 800 17px/1.3 var(--display); }
+  .route-line i { width: 10px; height: 10px; border-radius: 50%; background: var(--route, var(--lane)); }
   @media (max-width: 860px) { .kinds { grid-template-columns: 1fr; } }
 
-  /* ---------- how it goes: four steps in order ---------- */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; position: relative; }
-  .steps li { counter-increment: s; padding: 0 0 0 18px; position: relative; }
-  .steps li::before { content: counter(s); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--basalt); color: var(--lane); font: 700 18px/1 var(--signface); margin-bottom: 14px; position: relative; z-index: 1; }
-  .steps li::after { content: ""; position: absolute; top: 19px; inset-inline-start: 40px; inset-inline-end: 0; height: 2px; background: repeating-linear-gradient(to left, var(--line) 0 10px, transparent 10px 18px); }
-  .steps li:last-child::after { display: none; }
-  .steps h3 { margin: 0 0 6px; font: 600 18px/1.4 var(--ui); }
-  .steps p { margin: 0; color: var(--asphalt); font-size: 15px; }
-  @media (max-width: 860px) {
-    .steps { grid-template-columns: 1fr; gap: 22px; }
-    .steps li { padding: 0 54px 0 0; }
-    .steps li::before { position: absolute; inset-inline-start: 0; top: 0; margin: 0; }
-    .steps li::after { top: 44px; bottom: -22px; inset-inline-start: 19px; width: 2px; height: auto; background: repeating-linear-gradient(to bottom, var(--line) 0 8px, transparent 8px 14px); }
-  }
+  /* ---------- how it goes, four steps in order ---------- */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 24px 22px 22px; background: var(--paper); border-radius: var(--r-l); }
+  .steps li::before { content: counter(s); display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 16px; background: var(--ink); color: var(--lane); font: 800 30px/1 var(--led); margin-bottom: 16px; }
+  .steps h3 { margin: 0 0 6px; font: 800 21px/1.3 var(--display); }
+  .steps p { margin: 0; color: var(--text-2); font-size: 15.5px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
 
-  /* ---------- before you go: by passport ---------- */
-  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--line-soft); margin-bottom: 18px; flex-wrap: wrap; }
-  .tabs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-size: 15px; color: var(--asphalt); min-height: 40px; }
-  .tabs button[aria-selected="true"] { background: var(--paper); color: var(--basalt); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
-  .pass { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
-  .pass ul { margin: 0; padding: 0 20px 0 0; display: grid; gap: 10px; }
-  .pass li { line-height: 1.7; }
-  .pass .src { font-size: 13px; color: var(--muted); }
-  @media (max-width: 860px) { .pass { grid-template-columns: 1fr; } }
+  /* ---------- papers: what each passport needs at each border ---------- */
+  .papers { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .pick { display: grid; gap: 14px; position: sticky; top: 130px; }
+  .pick .f select { font-weight: 600; }
+  .paper { border-radius: var(--r-l); padding: 26px; background: var(--paper); border: 1.5px solid var(--line-soft); box-shadow: 0 24px 50px -36px rgba(13, 43, 46, .4); }
+  .paper h3 { margin: 0 0 14px; font: 800 24px/1.35 var(--display); }
+  .paper ul { margin: 0; padding: 0 20px 0 0; display: grid; gap: 10px; }
+  .paper li { line-height: 1.75; }
+  .paper .note { margin-top: 16px; }
+  .paper .more { display: inline-block; margin-top: 14px; font-weight: 600; }
+  @media (max-width: 860px) { .papers { grid-template-columns: 1fr; } .pick { position: static; grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .pick { grid-template-columns: 1fr; } }
 
-  /* ---------- hotels in Damascus ---------- */
-  .hotels { display: grid; grid-template-columns: 1fr minmax(320px, 430px); gap: 32px; align-items: start; }
-  .areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
-  .areas b { display: block; font: 600 17px/1.4 var(--ui); }
-  .areas span { color: var(--asphalt); font-size: 15px; }
-  .hotel-form { display: grid; gap: 14px; }
+  /* ---------- hotels ---------- */
+  .hotels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 36px; align-items: start; }
+  .seg { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(0, 0, 0, .2); margin-bottom: 22px; }
+  .seg button { border: 0; background: transparent; color: #DCEBF4; padding: 9px 22px; border-radius: 999px; font: 800 18px/1.2 var(--display); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--sea-deep); }
+  .areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+  .areas b { display: block; font: 800 18px/1.4 var(--display); color: #fff; }
+  .areas span { color: #CFE3EF; font-size: 15px; }
+  .hotel-form { display: grid; gap: 14px; color: var(--ink); }
   @media (max-width: 920px) { .hotels { grid-template-columns: 1fr; } .areas { grid-template-columns: 1fr; } }
 
-  /* ---------- for transport offices ---------- */
-  .band { background: var(--basalt); color: #E8EBEE; border-radius: var(--r-l); padding: 34px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; position: relative; overflow: hidden; }
-  .band h2 { margin: 0 0 6px; font: 700 30px/1.25 var(--signface); color: #fff; }
-  .band p { margin: 0; max-width: 58ch; }
-  .band::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(to left, var(--lane) 0 26px, transparent 26px 44px); opacity: .9; }
-  @media (max-width: 760px) { .band { grid-template-columns: 1fr; padding: 26px 22px 30px; } }
-
-  /* ---------- my bookings on this phone ---------- */
+  /* ---------- my bookings ---------- */
   .mine { display: grid; gap: 10px; }
-  .mine a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-m); background: var(--paper); border: 1px solid var(--line-soft); text-decoration: none; color: var(--basalt); }
+  .mine a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--r-m); background: var(--paper); border: 1.5px solid var(--line-soft); text-decoration: none; color: var(--ink); flex-wrap: wrap; }
   .mine a:hover { border-color: var(--line); }
-  .mine .code { font: 700 16px/1 var(--ui); direction: ltr; }
-  .mine .what { color: var(--asphalt); font-size: 15px; }
-  .mine .go-txt { margin-inline-start: auto; color: var(--sign); font-size: 14px; font-weight: 500; }
+  .mine .code { font: 800 24px/1 var(--led); direction: ltr; }
+  .mine .what { color: var(--text-2); font-size: 15px; }
+  .mine .go-txt { margin-inline-start: auto; color: var(--sign); font-size: 14px; font-weight: 600; }
+
+  /* ---------- for transport offices ---------- */
+  .band { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center; }
+  .band h2 { margin: 0 0 8px; font: 900 clamp(30px, 4vw, 46px)/1.1 var(--display); }
+  .band p { margin: 0; max-width: 60ch; font-size: 17px; }
+  @media (max-width: 760px) { .band { grid-template-columns: 1fr; } }
 
   /* ---------- questions ---------- */
   .faqwrap { display: grid; grid-template-columns: minmax(0, 820px) 1fr; gap: 28px; align-items: start; }
   .faq { display: grid; gap: 10px; }
-  .ask h3 { margin: 0 0 6px; font: 700 21px/1.3 var(--signface); }
-  .ask p { margin: 0 0 14px; color: var(--asphalt); }
-  @media (max-width: 900px) { .faqwrap { grid-template-columns: 1fr; } }
-  .faq details { background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--r-m); padding: 0 18px; }
-  .faq summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 600; display: flex; gap: 12px; align-items: center; }
+  .faq details { background: var(--paper); border: 1.5px solid var(--line-soft); border-radius: var(--r-m); padding: 0 20px; }
+  .faq summary { list-style: none; cursor: pointer; padding: 17px 0; font-weight: 600; display: flex; gap: 12px; align-items: center; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; margin-inline-start: auto; font: 400 24px/1 var(--ui); color: var(--sign); }
+  .faq summary::after { content: "+"; margin-inline-start: auto; font: 700 28px/1 var(--led); color: var(--sign); }
   .faq details[open] summary::after { content: "−"; }
-  .faq details p { margin: 0 0 16px; color: var(--asphalt); }
+  .faq details p { margin: 0 0 18px; color: var(--text-2); }
+  .ask { border-radius: var(--r-l); padding: 26px; background: var(--ink); color: #D8E5E0; }
+  .ask h3 { margin: 0 0 8px; font: 800 24px/1.3 var(--display); color: #fff; }
+  .ask p { margin: 0 0 16px; }
+  @media (max-width: 900px) { .faqwrap { grid-template-columns: 1fr; } }
 
   /* ---------- the booking sheet ---------- */
   .stepbar { display: flex; gap: 6px; padding: 12px 20px 0; }
-  .stepbar i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-soft); }
+  .stepbar i { flex: 1; height: 5px; border-radius: 3px; background: var(--line-soft); }
   .stepbar i.on { background: var(--sign); }
   .pane { display: grid; gap: 16px; }
-  .sum { display: grid; gap: 0; border: 1px solid var(--line-soft); border-radius: var(--r-m); overflow: hidden; }
+  .sum { display: grid; border: 1.5px solid var(--line-soft); border-radius: var(--r-m); overflow: hidden; }
   .sum div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 14px; font-size: 15px; }
-  .sum div:nth-child(odd) { background: #FAFAF8; }
-  .sum dt, .sum .k { color: var(--muted); }
+  .sum div:nth-child(odd) { background: var(--mist); }
+  .sum .k { color: var(--muted); }
   .sum .v { font-weight: 500; }
-  .estbox { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-radius: var(--r-m); background: var(--stone); }
-  .estbox b { font: 700 28px/1 var(--signface); }
-  .estbox span { color: var(--muted); font-size: 14px; }
+  .estbox { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-radius: var(--r-m); background: var(--ink); color: #CFE0DA; }
+  .estbox b { font: 800 36px/1 var(--led); color: var(--lane); }
+  .estbox span { font-size: 14px; }
   .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
   .agree input { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--sign); flex: none; }
   .done { text-align: center; display: grid; gap: 14px; justify-items: center; padding: 10px 0; }
-  .done .badge { width: 64px; height: 64px; border-radius: 50%; background: var(--sign); color: #fff; display: flex; align-items: center; justify-content: center; }
-  .done .badge svg { width: 34px; height: 34px; }
-  .done h3 { margin: 0; font: 700 26px/1.3 var(--signface); }
-  .done .codebig { font: 700 28px/1 var(--ui); letter-spacing: .04em; direction: ltr; color: var(--sign-deep); }
-  .done ol { text-align: start; margin: 0; padding-inline-start: 22px; color: var(--asphalt); display: grid; gap: 6px; }
-  .phone-row { display: grid; grid-template-columns: 130px 1fr; gap: 8px; }
+  .done .badge { width: 68px; height: 68px; border-radius: 50%; background: var(--sign); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .done .badge svg { width: 36px; height: 36px; }
+  .done h3 { margin: 0; font: 900 28px/1.3 var(--display); }
+  .done .codebig { font: 800 40px/1 var(--led); letter-spacing: .04em; direction: ltr; color: var(--sign-deep); }
+  .done ol { text-align: start; margin: 0; padding-inline-start: 22px; color: var(--text-2); display: grid; gap: 6px; }
+  .phone-row { display: grid; grid-template-columns: 136px 1fr; gap: 8px; }
   .phone-row select { padding-inline: 8px; }
   .phone-row input { direction: ltr; text-align: right; }
+  .routebox { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--r-m); background: var(--mist); font-size: 14.5px; }
+  .routebox b { font: 800 19px/1.3 var(--display); }
+  .routebox .x { display: inline-flex; align-items: center; gap: 6px; }
+  .routebox .x .light { width: 8px; height: 8px; box-shadow: none; }
 </style>
 </head>
 <body>
 <div id="sprite"></div>
 <header class="top">
-  <div class="wrap">
+  <div class="wrap top-row">
     <a class="brand" href="./" aria-label="درب، الصفحة الرئيسية">
-      <img class="brand-mark" src="assets/mark.svg" alt="" width="38" height="38">
-      <span><span class="brand-word">درب</span><span class="brand-sub">عمّان ⇄ الشام</span></span>
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40">
+      <span><span class="brand-word">درب</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span>
     </a>
     <nav class="nav" aria-label="الأقسام">
       <a href="#book">احجز</a>
-      <a href="guide.html">دليل المعبر</a>
-      <a href="#hotels">فنادق الشام</a>
+      <a href="#routes">الخطوط والمعابر</a>
+      <a href="#papers">الأوراق</a>
+      <a href="guide.html">دليل المعابر</a>
+      <a href="#hotels">فنادق</a>
       <a href="partners.html">للمكاتب</a>
       <a href="#mine" id="mineLink" hidden>حجوزاتي</a>
     </nav>
     <a class="wa-btn" data-wa="مرحبا درب، عندي سؤال" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg><span>احكينا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22"><use href="assets/icons.svg#i-menu"/></svg></button>
   </div>
-  <div class="wrap border-strip" role="status">
-    <span class="light" data-border-light></span>
-    <b data-border-text>المعبر مفتوح</b>
-    <span class="when" data-border-when></span>
-    <a href="guide.html">قبل ما تطلع</a>
+  <div class="xbar" role="status" aria-label="حالة المعابر">
+    <div class="wrap">
+      <a href="#routes" data-cross="jaber"><i class="light" data-cross-light></i><b>جابر<span class="lg">–نصيب</span></b><span data-cross-text>مفتوح</span></a>
+      <a href="#routes" data-cross="masnaa"><i class="light" data-cross-light></i><b>المصنع</b><span data-cross-text>مفتوح</span></a>
+      <a href="#routes" data-cross="omari"><i class="light" data-cross-light></i><b>العمري<span class="lg">–الحديثة</span></b><span data-cross-text>مفتوح</span></a>
+      <a class="more" href="guide.html">قبل ما تطلع</a>
+    </div>
   </div>
 </header>
 
 <main>
-  <p class="wrap note warn" data-notice hidden></p>
+  <p class="wrap note warn" data-notice hidden style="margin-top:14px"></p>
 
   <section class="hero" id="book">
-    <div class="wrap">
-      <div class="intro">
-        <h1 id="heroTitle"><span class="q">طالع</span> عالشام؟</h1>
-        <p class="lead">احجز مقعد بجمس، أو الجمس كلّو إلك ولعيلتك، أو باص. منأكدلك الموعد ونقطة الانطلاق والسعر عالواتساب، وبتدفع CliQ أو كاش.</p>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1 id="heroTitle">طالع <span class="q">لوين؟</span></h1>
+        <p class="lead">من عمّان والزرقاء وإربد للشام وبيروت والقريات، وبالعكس. اختار مدينتك عالخريطة، ومنأكدلك الموعد والسعر عالواتساب.</p>
       </div>
-        <ul class="facts">
-          <li><svg><use href="assets/icons.svg#i-gate"/></svg><span>بتعرف حالة معبر جابر–نصيب قبل ما تطلع، ومنحدّثها أول بأول.</span></li>
-          <li><svg><use href="assets/icons.svg#i-shield"/></svg><span>ما بتدفع ولا قرش قبل ما يتأكد حجزك وتعرف السعر النهائي.</span></li>
-          <li><svg><use href="assets/icons.svg#i-chat"/></svg><span>إنسان بيرد عليك عالواتساب من الحجز لحد ما توصل.</span></li>
-        </ul>
 
-      <form class="sign" id="tripForm" novalidate aria-label="احجز رحلة">
-        <div class="sign-in">
-          <div class="sign-head">
-            <span class="sign-route" id="signRoute"><b data-from>عمّان</b><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M33 11H4M11 3 3 11l8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-to>الشام</b></span>
-            <button type="button" class="swap" id="swapBtn" aria-label="اعكس الاتجاه"><svg><use href="assets/icons.svg#i-swap"/></svg></button>
-            <span class="sign-km"><span class="num">200</span> <small>كم</small></span>
+      <div class="hero-map">
+        <div class="map" id="map"></div>
+        <div class="chip" id="chip"><b id="chipRoute">عمّان ← الشام</b><span class="meta" id="chipMeta"></span><a class="btn btn-go" href="#tripForm">احجز</a></div>
+      </div>
+
+      <div class="hero-sign">
+        <form class="sign" id="tripForm" novalidate aria-label="احجز رحلة">
+          <div class="sign-in">
+            <div class="od">
+              <label><span>من</span><select id="fromSel" aria-label="من وين طالع"></select></label>
+              <button type="button" class="swap" id="swapBtn" aria-label="اعكس الاتجاه"><svg><use href="assets/icons.svg#i-swap"/></svg></button>
+              <label><span>لـ</span><select id="toSel" aria-label="لوين رايح"></select></label>
+            </div>
+            <div class="via" id="via"></div>
+
+            <fieldset>
+              <legend>إيمتى؟</legend>
+              <div class="plates" id="dayPlates">
+                <label><input type="radio" name="day" value="0" checked><span>اليوم</span></label>
+                <label><input type="radio" name="day" value="1"><span>بكرا</span></label>
+                <label><input type="radio" name="day" value="2"><span>بعد بكرا</span></label>
+                <label><input type="radio" name="day" value="x"><span><svg><use href="assets/icons.svg#i-cal"/></svg>يوم تاني</span></label>
+              </div>
+              <input type="date" id="dayPick" aria-label="اختار اليوم" hidden>
+              <div class="daytxt" id="dayTxt"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>كيف بدك تسافر؟</legend>
+              <div class="plates" id="typePlates">
+                <label><input type="radio" name="type" value="seat" checked><span><svg><use href="assets/icons.svg#i-seat"/></svg>مقعد<b class="p" data-plate-price="seat"></b></span></label>
+                <label><input type="radio" name="type" value="car"><span><svg><use href="assets/icons.svg#i-car"/></svg>سيارة كاملة<b class="p" data-plate-price="car"></b></span></label>
+                <label><input type="radio" name="type" value="bus"><span><svg><use href="assets/icons.svg#i-bus"/></svg>باص<b class="p" data-plate-price="bus"></b></span></label>
+              </div>
+            </fieldset>
+
+            <div class="sign-row">
+              <span class="lbl" id="paxLbl">كم شخص؟</span>
+              <div class="stepper" role="group" aria-labelledby="paxLbl">
+                <button type="button" data-pax="-1" aria-label="أقل">−</button>
+                <output id="paxOut" aria-live="polite">1</output>
+                <button type="button" data-pax="1" aria-label="أكتر">+</button>
+              </div>
+            </div>
+
+            <button class="btn btn-go go" type="submit">كمّل الحجز <span class="est" id="estTxt"></span></button>
+            <p class="sign-note" id="signNote">السعر تقريبي، ومنأكدلك السعر النهائي قبل ما تدفع.</p>
           </div>
+        </form>
+      </div>
+    </div>
+  </section>
 
-          <fieldset>
-            <legend>إيمتى؟</legend>
-            <div class="plates" id="dayPlates">
-              <label><input type="radio" name="day" value="0" checked><span>اليوم</span></label>
-              <label><input type="radio" name="day" value="1"><span>بكرا</span></label>
-              <label><input type="radio" name="day" value="2"><span>بعد بكرا</span></label>
-              <label><input type="radio" name="day" value="x"><span><svg><use href="assets/icons.svg#i-cal"/></svg>يوم تاني</span></label>
-            </div>
-            <input type="date" id="dayPick" aria-label="اختار اليوم" hidden>
-            <div class="daytxt" id="dayTxt"></div>
-          </fieldset>
-
-          <fieldset>
-            <legend>كيف بدك تسافر؟</legend>
-            <div class="plates" id="typePlates">
-              <label><input type="radio" name="type" value="seat" checked><span><svg><use href="assets/icons.svg#i-seat"/></svg>مقعد بجمس</span></label>
-              <label><input type="radio" name="type" value="car"><span><svg><use href="assets/icons.svg#i-car"/></svg>الجمس كلّو</span></label>
-              <label><input type="radio" name="type" value="bus"><span><svg><use href="assets/icons.svg#i-bus"/></svg>باص</span></label>
-            </div>
-          </fieldset>
-
-          <div class="sign-row">
-            <span class="lbl" id="paxLbl">كم شخص؟</span>
-            <div class="stepper" role="group" aria-labelledby="paxLbl">
-              <button type="button" data-pax="-1" aria-label="أقل">−</button>
-              <output id="paxOut" aria-live="polite">1</output>
-              <button type="button" data-pax="1" aria-label="أكتر">+</button>
-            </div>
-          </div>
-
-          <button class="btn btn-go go" type="submit">كمّل الحجز <span class="est" id="estTxt"></span></button>
-          <p class="sign-note" id="signNote">السعر تقريبي، ومنأكدلك السعر النهائي قبل ما تدفع.</p>
+  <section class="sec sec-ink" id="routes">
+    <div class="wrap">
+      <div class="board-top">
+        <div>
+          <h2 class="h2">لوحة الخطوط</h2>
+          <p class="lead">اختار منين طالع، وشوف لوين فيك تروح، وأي معبر عطريقك، وقديش بتاخد وبتكلّف. كل الخطوط بتمرق بالأردن أو بتطلع منه.</p>
         </div>
-      </form>
-    </div>
-  </section>
-
-  <section class="wrap" aria-label="الطريق وحالة المعبر">
-    <div class="route">
-      <div class="route-top">
-        <h2>الطريق اليوم</h2>
-        <span class="pill" data-border-pill>المعبر مفتوح</span>
-        <span class="meta">بين 3 و5 ساعات بالسيارة حسب الحدود</span>
       </div>
-      <ol class="stops" id="stops">
-        <li class="city">عمّان</li>
-        <li class="mid">الزرقاء</li>
-        <li class="mid">المفرق</li>
-        <li class="gate"><span class="light" data-border-light></span>جابر | نصيب</li>
-        <li class="mid">درعا</li>
-        <li class="city">الشام</li>
-      </ol>
-      <div class="road" aria-hidden="true">
-        <div class="asphalt"></div>
-        <span class="gatemark"></span>
-        <span class="car" id="car"><svg><use href="assets/icons.svg#i-car"/></svg></span>
+      <div class="board">
+        <div class="board-tabs" role="tablist" aria-label="طالع من" id="boardTabs"><span>طالع من</span></div>
+        <div id="boardRows"></div>
       </div>
-      <div class="route-foot">
-        <span data-border-note class="note-txt"></span>
-        <span data-border-when class="note-txt"></span>
+      <div class="xcards">
+        <article class="xcard" data-cross="jaber"><h3><i class="light" data-cross-light></i>جابر–نصيب</h3><span class="sides">جابر بالأردن ونصيب بسوريا</span><span class="st" data-cross-text="long">مفتوح</span><p data-cross-note></p><span class="when" data-cross-when></span></article>
+        <article class="xcard" data-cross="masnaa"><h3><i class="light" data-cross-light></i>المصنع</h3><span class="sides">جديدة يابوس بسوريا والمصنع بلبنان</span><span class="st" data-cross-text="long">مفتوح</span><p data-cross-note></p><span class="when" data-cross-when></span></article>
+        <article class="xcard" data-cross="omari"><h3><i class="light" data-cross-light></i>العمري–الحديثة</h3><span class="sides">العمري بالأردن والحديثة بالسعودية</span><span class="st" data-cross-text="long">مفتوح</span><p data-cross-note></p><span class="when" data-cross-when></span></article>
       </div>
     </div>
   </section>
 
-  <section class="block" id="kinds">
+  <section class="sec" id="kinds">
     <div class="wrap">
-      <h2 class="kicker-h">شو بتحجز؟</h2>
-      <p class="lead">تلات طرق للطريق نفسه. الأسعار هون بداية، والسعر النهائي بيعتمد عاليوم والمكتب، ومنقلّك ياه قبل ما تدفع.</p>
+      <h2 class="h2">شو بتحجز؟</h2>
+      <p class="lead">تلات طرق لنفس الطريق. الأسعار لخط <span class="route-line" id="kindsRoute"><i></i>عمّان ← الشام</span> وهي بداية، والسعر النهائي منقلّك ياه قبل ما تدفع.</p>
       <div class="kinds">
-        <article class="card kind">
+        <article class="kind" data-kind="seat">
           <span class="ico"><svg><use href="assets/icons.svg#i-seat"/></svg></span>
-          <h3>مقعد بجمس</h3>
-          <p>بتقعد مع ركاب تانيين بجمس مكيّف، وبتطلعوا سوا بموعد محدد. أرخص من الجمس الكامل وأسرع من الباص.</p>
+          <h3>مقعد</h3>
+          <p>بتقعد مع ركاب تانيين بجمس أو سيارة مكيّفة، وبتطلعوا سوا بموعد محدد. أرخص من السيارة الكاملة وأسرع من الباص.</p>
           <p class="price">من <b class="num" data-price="seat">30</b> د.أ للشخص</p>
           <button class="btn btn-sign" type="button" data-pick="seat">احجز مقعد</button>
         </article>
-        <article class="card kind">
+        <article class="kind" data-kind="car">
           <span class="ico"><svg><use href="assets/icons.svg#i-car"/></svg></span>
-          <h3>الجمس كلّو إلك</h3>
-          <p>سيارة لإلك ولعيلتك لحد 6 ركاب، بتختاروا وقت الطلعة، وبتوقفوا عالطريق براحتكم.</p>
+          <h3>سيارة كاملة</h3>
+          <p>سيارة إلك ولعيلتك لحد 6 ركاب، بتختاروا وقت الطلعة، وبتوقفوا عالطريق براحتكم.</p>
           <p class="price">من <b class="num" data-price="car">120</b> د.أ للسيارة</p>
           <button class="btn btn-sign" type="button" data-pick="car">احجز سيارة</button>
         </article>
-        <article class="card kind">
+        <article class="kind" data-kind="bus">
           <span class="ico"><svg><use href="assets/icons.svg#i-bus"/></svg></span>
           <h3>باص</h3>
-          <p>الأوفر. باصات بتطلع بمواعيد ثابتة، بس الرحلة أطول لأنو إجراءات الباص عالحدود بتاخد وقت.</p>
+          <p>الأوفر، بمواعيد ثابتة. الرحلة أطول لأنو إجراءات الباص عالحدود بتاخد وقت.</p>
           <p class="price">من <b class="num" data-price="bus">15</b> د.أ للشخص</p>
           <button class="btn btn-sign" type="button" data-pick="bus">احجز بالباص</button>
         </article>
@@ -347,71 +385,47 @@
     </div>
   </section>
 
-  <section class="block" id="how">
+  <section class="sec sec-sand" id="how">
     <div class="wrap">
-      <h2 class="kicker-h">كيف بتمشي الحجزة؟</h2>
+      <h2 class="h2">كيف بتمشي الحجزة؟</h2>
       <p class="lead">من أول كبسة لحد ما توصل، كل شي واضح وكل شي عالواتساب.</p>
       <ol class="steps">
-        <li><h3>بتختار</h3><p>الاتجاه واليوم وطريقة السفر وعدد الركاب، وبتبعتلنا الطلب.</p></li>
+        <li><h3>بتختار</h3><p>منين ولوين، واليوم، وطريقة السفر وعدد الركاب، وبتبعتلنا الطلب.</p></li>
         <li><h3>منأكدلك</h3><p>منحكي مع المكتب ومنرجعلك عالواتساب بالموعد ونقطة الانطلاق والسعر النهائي.</p></li>
-        <li><h3>بتدفع</h3><p>CliQ بعد التأكيد، أو كاش عند الانطلاق إذا هيك اخترت.</p></li>
-        <li><h3>بتطلع</h3><p>صفحة حجزك بتوريك تفاصيل رحلتك وحالة المعبر، ونحنا معك لحد ما توصل.</p></li>
+        <li><h3>بتدفع</h3><p>CliQ بعد التأكيد، أو كاش عند الانطلاق إذا هيك اخترت. كل الدفع بالأردن.</p></li>
+        <li><h3>بتطلع</h3><p>صفحة حجزك بتوريك تفاصيل الرحلة وحالة كل معبر عطريقك، ونحنا معك لحد ما توصل.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="block" id="before">
+  <section class="sec" id="papers">
     <div class="wrap">
-      <h2 class="kicker-h">قبل ما تطلع</h2>
-      <p class="lead">شو بيلزمك عالحدود بيختلف حسب جوازك. هاد ملخص، والتفاصيل مع المصادر بدليل المعبر.</p>
-      <div class="tabs" role="tablist" aria-label="جوازك">
-        <button role="tab" aria-selected="true" aria-controls="p-jo" id="t-jo">جواز أردني</button>
-        <button role="tab" aria-selected="false" aria-controls="p-sy" id="t-sy">جواز سوري</button>
-        <button role="tab" aria-selected="false" aria-controls="p-ot" id="t-ot">جنسية تانية</button>
-      </div>
-      <div class="card">
-        <div role="tabpanel" id="p-jo" aria-labelledby="t-jo" class="pass">
-          <ul>
-            <li>ما بتحتاج موافقة مسبقة لتطلع عسوريا براً. هيك صار من أيار 2025.</li>
-            <li>بتسافر بالنقل العام، يعني تكسي سفريات أو باص، مش بسيارتك الخاصة.</li>
-            <li>ما في رسوم فيزا سورية على الأردنيين، من تموز 2025.</li>
-            <li>خلّي جواز سفرك معك وتأكد إنو ساري.</li>
-          </ul>
-          <p class="note">مركز حدود جابر شغّال 24 ساعة من آذار 2025.<br><a href="guide.html#jo">التفاصيل والمصادر</a></p>
+      <h2 class="h2">شو بيلزمك عالحدود؟</h2>
+      <p class="lead">بيختلف حسب جوازك ووين رايح. اختار، وبيطلعلك الملخص. التفاصيل مع التواريخ والمصادر بدليل المعابر.</p>
+      <div class="papers">
+        <div class="pick">
+          <label class="f"><span>جوازك</span><select id="pNat">
+            <option value="jo">أردني</option><option value="sy">سوري</option><option value="lb">لبناني</option><option value="sa">سعودي</option><option value="other">جنسية تانية</option>
+          </select></label>
+          <label class="f"><span>رايح على</span><select id="pDest">
+            <option value="sy">سوريا (الشام)</option><option value="lb">لبنان (بيروت)</option><option value="sa">السعودية (القريات)</option><option value="jo">الأردن</option>
+          </select></label>
         </div>
-        <div role="tabpanel" id="p-sy" aria-labelledby="t-sy" class="pass" hidden>
-          <ul>
-            <li>رايح عسوريا: بتحتاج جواز أو وثيقة سفر سارية.</li>
-            <li>جاي عالأردن: لازم يكون معك موافقة مسبقة لدخول الأردن، إلا إذا كنت من الفئات المعفاة متل طلاب الجامعات الأردنية.</li>
-            <li>بنيسان 2026 نفت هيئة المنافذ السورية خبر الدخول عالأردن بالهوية الشخصية بلا موافقة.</li>
-          </ul>
-          <p class="note warn">إذا جاي عالأردن وما معك موافقة، احكينا قبل ما تحجز.<br><a href="guide.html#sy">التفاصيل والمصادر</a></p>
-        </div>
-        <div role="tabpanel" id="p-ot" aria-labelledby="t-ot" class="pass" hidden>
-          <ul>
-            <li>أغلب الجنسيات بتاخد فيزا سورية عالحدود، وبتدفعها كاش بالدولار.</li>
-            <li>سعر الفيزا بيختلف كتير حسب الجنسية، وتغيّر أكتر من مرة بآخر سنة.</li>
-            <li>دخول الأردن كمان بيعتمد على جنسيتك.</li>
-          </ul>
-          <p class="note warn">قلّنا جنسيتك ومنتأكدلك من الشروط قبل ما تحجز.<br><a href="guide.html#other">التفاصيل والمصادر</a></p>
-        </div>
+        <article class="paper" id="paperOut" aria-live="polite"></article>
       </div>
     </div>
   </section>
 
-  <section class="block" id="hotels">
+  <section class="sec sec-sea" id="hotels">
     <div class="wrap hotels">
       <div>
-        <h2 class="kicker-h">بدك تنام بالشام؟</h2>
+        <h2 class="h2">بدك تنام هناك؟</h2>
         <p class="lead">قلّنا وين بتحب تكون وقديش ميزانيتك، ومنبعتلك خيارات فنادق عالواتساب مع الأسعار. بتختار، ومنحجزلك.</p>
-        <ul class="areas">
-          <li><b>الشام القديمة</b><span>بيوت شامية قديمة صارت فنادق، جنب الجامع الأموي والأسواق.</span></li>
-          <li><b>باب توما والقصاع</b><span>عطرف الشام القديمة، مطاعم وقهاوي وسهرات.</span></li>
-          <li><b>المالكي وأبو رمانة</b><span>أحياء هادية وراقية بقلب المدينة.</span></li>
-          <li><b>الشعلان والحمرا</b><span>بالوسط، المحلات والمطاعم مشي.</span></li>
-          <li><b>المرجة والبحصة</b><span>قريبة من الأسواق، وأسعارها أرخص.</span></li>
-          <li><b>المزة</b><span>حي كبير غرب المدينة، عالأوتوستراد.</span></li>
-        </ul>
+        <div class="seg" role="group" aria-label="المدينة">
+          <button type="button" data-hcity="dam" aria-pressed="true">الشام</button>
+          <button type="button" data-hcity="bey" aria-pressed="false">بيروت</button>
+        </div>
+        <ul class="areas" id="areas"></ul>
       </div>
       <form class="card hotel-form" id="hotelForm" novalidate aria-label="اطلب فندق">
         <div class="grid2 keep2">
@@ -420,77 +434,75 @@
         </div>
         <div class="grid2 keep2">
           <label class="f"><span>كم شخص؟</span><select id="hGuests"></select></label>
-          <label class="f"><span>وين؟</span><select id="hArea">
-            <option>ما بتفرق</option><option>الشام القديمة</option><option>باب توما والقصاع</option><option>المالكي وأبو رمانة</option><option>الشعلان والحمرا</option><option>المرجة والبحصة</option><option>المزة</option>
-          </select></label>
+          <label class="f"><span>وين؟</span><select id="hArea"></select></label>
         </div>
         <label class="f"><span>الميزانية لليلة</span><select id="hBudget">
           <option value="<30">أقل من 30 $</option><option value="30-60" selected>بين 30 و60 $</option><option value="60-120">بين 60 و120 $</option><option value="120+">أكتر من 120 $</option>
         </select></label>
-        <button class="btn btn-sign" type="submit"><svg><use href="assets/icons.svg#i-bed"/></svg>كمّل طلب الفندق</button>
+        <button class="btn btn-sign" type="submit"><svg><use href="assets/icons.svg#i-bed"/></svg><span id="hotelBtnTxt">كمّل طلب الفندق</span></button>
       </form>
     </div>
   </section>
 
-  <section class="block" id="mine" hidden>
+  <section class="sec sec-mist" id="mine" hidden>
     <div class="wrap">
-      <h2 class="kicker-h">حجوزاتي</h2>
+      <h2 class="h2">حجوزاتي</h2>
       <p class="lead">الحجوزات اللي بعتّها من هالجهاز. اكبس على أي وحدة لتشوف وين صارت.</p>
       <div class="mine" id="mineList"></div>
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="band">
-        <div>
-          <h2>عندك مكتب سفريات أو جمسات؟</h2>
-          <p>سجّل مكتبك مع درب واستلم حجوزات جاهزة على خط عمّان–الشام. بتضل تشتغل متل ما بتشتغل، وعمولتنا بس عالحجز اللي بيكمل.</p>
-        </div>
-        <a class="btn btn-go" href="partners.html">سجّل مكتبك</a>
+  <section class="sec sec-lane">
+    <div class="wrap band">
+      <div>
+        <h2>عندك مكتب سفريات أو جمسات أو باصات؟</h2>
+        <p>سجّل مكتبك مع درب واستلم حجوزات جاهزة على خطوطك بين الأردن وسوريا ولبنان والسعودية. بتضل تشتغل متل ما بتشتغل، وعمولتنا بس عالحجز اللي بيكمل.</p>
       </div>
+      <a class="btn btn-ink" href="partners.html">سجّل مكتبك</a>
     </div>
   </section>
 
-  <section class="block" id="faq">
+  <section class="sec" id="faq">
     <div class="wrap">
-      <h2 class="kicker-h">أسئلة بتتكرر</h2>
+      <h2 class="h2">أسئلة بتتكرر</h2>
       <div class="faqwrap">
-      <div class="faq">
-        <details><summary>قديش بتاخد الطريق؟</summary><p>بالسيارة بين 3 و5 ساعات تقريباً حسب الزحمة عالحدود، والباص أطول. الطريق حوالي 200 كم عن طريق الزرقاء والمفرق ومعبر جابر–نصيب ودرعا.</p></details>
-        <details><summary>إيمتى بدفع، وكيف؟</summary><p>بعد ما نأكدلك الحجز والسعر النهائي. يا بتحوّل CliQ عالاسم اللي منبعتلك ياه، يا بتدفع كاش عند الانطلاق إذا هيك اخترت.</p></details>
-        <details><summary>منين بتطلع السيارات بعمّان؟</summary><p>هيئة تنظيم النقل البري حددت بكانون الثاني 2025 إنو سيارات السفريات بين الأردن وسوريا تحمّل وتنزّل الركاب عند مركز النقل الدولي جنب دوار الشرق الأوسط. منأكدلك نقطة الانطلاق بالضبط مع الحجز.</p></details>
-        <details><summary>شو بصير إذا سكّر المعبر؟</summary><p>إذا سكّر المعبر قبل موعدك، منأجّلك الحجز ليوم تاني أو منرجّعلك اللي دفعته كامل. ومنحدّث حالة المعبر هون أول بأول.</p></details>
-        <details><summary>بقدر ألغي؟</summary><p>إي. الإلغاء ببلاش لحد 12 ساعة قبل الموعد. بعدها بيمشي حسب شروط المكتب، والتفاصيل بالشروط.</p></details>
-        <details><summary>شو لازم آخد معي؟</summary><p>جواز سفرك، وأي موافقة مطلوبة لجنسيتك، ودولارات كاش إذا جنسيتك عليها رسوم فيزا سورية. التفاصيل بدليل المعبر.</p></details>
-      </div>
-      <aside class="card ask">
-        <h3>ما لقيت جوابك؟</h3>
-        <p>اسألنا عالواتساب، منرد بسرعة. وإذا سؤالك عن الحدود، اكتبلنا جوازك ووين رايح.</p>
-        <a class="btn btn-quiet" data-wa="مرحبا درب، عندي سؤال" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg>اسألنا</a>
-      </aside>
+        <div class="faq">
+          <details><summary>قديش بتاخد الطريق؟</summary><p>حسب الخط والزحمة عالحدود: عمّان–الشام من 3 لـ5 ساعات، عمّان–بيروت من 6 لـ8، عمّان–القريات من 3 لـ4، والشام–بيروت من ساعتين لـ4. الباص أطول. كل الخطوط بلوحة الخطوط فوق.</p></details>
+          <details><summary>ليش الأردن بالنص؟</summary><p>لأنو الطريق البري من الشام وبيروت للسعودية بيمرق بالأردن: من جابر–نصيب لحد العمري–الحديثة. لهيك منرتّب الرحلة كلها من هون، والدفع كلو بالأردن.</p></details>
+          <details><summary>إيمتى بدفع، وكيف؟</summary><p>بعد ما نأكدلك الحجز والسعر النهائي. يا بتحوّل CliQ عالاسم اللي منبعتلك ياه، يا بتدفع كاش عند الانطلاق إذا هيك اخترت.</p></details>
+          <details><summary>منين بتطلع السيارات؟</summary><p>بعمّان، سيارات السفريات بين الأردن وسوريا بتحمّل الركاب عند مركز النقل الدولي جنب دوار الشرق الأوسط، حسب قرار هيئة تنظيم النقل البري من كانون الثاني 2025. بباقي المدن بتختار نقطة الانطلاق أو بتكتب وين أنت، ومنأكدلك مع الحجز.</p></details>
+          <details><summary>شو بصير إذا سكّر معبر عطريقي؟</summary><p>إذا سكّر أي معبر عطريقك قبل موعدك، منأجّلك الحجز ليوم تاني أو منرجّعلك اللي دفعته كامل. وحالة كل معبر بتتحدّث هون أول بأول.</p></details>
+          <details><summary>بقدر ألغي؟</summary><p>إي. الإلغاء ببلاش لحد 12 ساعة قبل الموعد. بعدها بيمشي حسب شروط المكتب، والتفاصيل بالشروط.</p></details>
+          <details><summary>شو لازم آخد معي؟</summary><p>جواز سفرك أو وثيقتك، وأي موافقة أو فيزا مطلوبة لجنسيتك، ودولارات كاش إذا عليك رسوم فيزا عالحدود. شوف «شو بيلزمك عالحدود» فوق، والتفاصيل بدليل المعابر.</p></details>
+        </div>
+        <aside class="ask">
+          <h3>ما لقيت جوابك؟</h3>
+          <p>اسألنا عالواتساب، منرد بسرعة. وإذا سؤالك عن الحدود، اكتبلنا جوازك ووين رايح.</p>
+          <a class="btn btn-go" data-wa="مرحبا درب، عندي سؤال" href="https://wa.me/962798313778" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-chat"/></svg>اسألنا</a>
+        </aside>
       </div>
     </div>
   </section>
 </main>
 
+<div class="lanes" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="38" height="38"><span><span class="brand-word">درب</span><span class="brand-sub">حجز السفر البري بين عمّان والشام</span></span></a>
-        <p>منوصلك بمكاتب السفريات على خط عمّان–الشام، ومنضل معك لحد ما توصل.</p>
+        <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">درب</span><span class="brand-sub">سفر بري بين الأردن وسوريا ولبنان والسعودية</span></span></a>
+        <p>منوصلك بمكاتب السفريات على خطوط عمّان والزرقاء وإربد والشام وبيروت والقريات، ومنضل معك لحد ما توصل.</p>
       </div>
       <div>
         <h4>الموقع</h4>
-        <ul><li><a href="#book">احجز رحلة</a></li><li><a href="guide.html">دليل المعبر</a></li><li><a href="#hotels">فنادق الشام</a></li><li><a href="partners.html">للمكاتب</a></li></ul>
+        <ul><li><a href="#book">احجز رحلة</a></li><li><a href="#routes">الخطوط والمعابر</a></li><li><a href="guide.html">دليل المعابر</a></li><li><a href="#hotels">فنادق الشام وبيروت</a></li><li><a href="partners.html">للمكاتب</a></li></ul>
       </div>
       <div>
         <h4>تواصل</h4>
         <ul><li><a data-wa="مرحبا درب" href="https://wa.me/962798313778" target="_blank" rel="noopener">واتساب</a></li><li><a href="terms.html">شروط الحجز والإلغاء</a></li><li><a href="privacy.html">الخصوصية</a></li></ul>
       </div>
     </div>
-    <p class="fine">درب منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. المعلومات عن المعبر والفيزا للتوضيح وبتتغير، تأكد منها قبل السفر.</p>
+    <p class="fine">درب منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. المعلومات عن المعابر والفيزا للتوضيح وبتتغير، تأكد منها قبل السفر.</p>
   </div>
 </footer>
 
@@ -500,10 +512,11 @@
   <div class="sheet-body">
     <!-- 1: who is travelling -->
     <div class="pane" data-pane="who">
+      <div class="routebox" id="routeBox" data-trip-only></div>
       <label class="f" id="fName"><span>الاسم</span><input id="bName" autocomplete="name" maxlength="80"><span class="err">اكتب اسمك</span></label>
       <div class="f" id="fPhone"><span>رقم الواتساب</span>
         <div class="phone-row">
-          <select id="bCc" aria-label="مفتاح البلد"><option value="962">‎+962 الأردن</option><option value="963">‎+963 سوريا</option><option value="">رقم دولي تاني</option></select>
+          <select id="bCc" aria-label="مفتاح البلد"><option value="962">&lrm;+962 الأردن</option><option value="963">&lrm;+963 سوريا</option><option value="961">&lrm;+961 لبنان</option><option value="966">&lrm;+966 السعودية</option><option value="">رقم دولي تاني</option></select>
           <input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="79 123 4567" maxlength="24" aria-label="الرقم">
         </div>
         <span class="err">اكتب رقم واتساب صحيح</span>
@@ -513,6 +526,8 @@
         <div class="choice" id="natChoice">
           <label><input type="radio" name="nat" value="jo"><span>أردني</span></label>
           <label><input type="radio" name="nat" value="sy"><span>سوري</span></label>
+          <label><input type="radio" name="nat" value="lb"><span>لبناني</span></label>
+          <label><input type="radio" name="nat" value="sa"><span>سعودي</span></label>
           <label><input type="radio" name="nat" value="other"><span>جنسية تانية</span></label>
         </div>
         <span class="err">اختار جوازك</span>
@@ -527,14 +542,14 @@
         <span class="err">جاوب لنتأكد إنك رح تقدر تعبر</span>
       </div>
       <p class="note stop" id="noApproval" hidden>بلا موافقة مسبقة ما رح يسمحولك تدخل الأردن. فيك تبعت الطلب، ومنحكي معك قبل ما نأكد أي شي.</p>
-      <p class="note warn" id="visaNote" hidden>جهّز دولارات كاش لرسوم الفيزا السورية عالحدود. السعر بيختلف حسب جنسيتك، ومنتأكدلك منه مع الحجز.</p>
+      <p class="note warn" id="natNote" hidden></p>
     </div>
 
     <!-- 2: where from and where to -->
     <div class="pane" data-pane="trip" hidden>
-      <label class="f"><span>منين بدك تطلع؟</span><select id="bFrom"></select><small class="hint" id="fromHint"></small></label>
-      <label class="f" id="fFromOther" hidden><span>وين بالضبط؟</span><input id="bFromOther" maxlength="80"></label>
-      <label class="f" id="fTo"><span>وين بدك تنزل؟</span><input id="bTo" list="toList" maxlength="80" placeholder="الحي أو المنطقة"><datalist id="toList"></datalist><span class="err">اكتب وين بدك تنزل</span></label>
+      <label class="f"><span id="fromLbl">منين بدك تطلع؟</span><select id="bFrom"></select><small class="hint" id="fromHint"></small></label>
+      <label class="f" id="fFromOther" hidden><span>وين بالضبط؟</span><input id="bFromOther" maxlength="80" placeholder="الحي أو أقرب مكان معروف"></label>
+      <label class="f" id="fTo"><span id="toLbl">وين بدك تنزل؟</span><input id="bTo" list="toList" maxlength="80" placeholder="الحي أو المنطقة"><datalist id="toList"></datalist><span class="err">اكتب وين بدك تنزل</span></label>
       <div class="f"><span>أي وقت بيناسبك؟</span>
         <div class="choice" id="whenChoice">
           <label><input type="radio" name="when" value="dawn"><span>الفجر</span></label>
@@ -548,7 +563,7 @@
         <label class="f"><span>كم شنتة كبيرة؟</span><select id="bBags"></select></label>
         <label class="f"><span>كم شخص؟</span><select id="bPax"></select></label>
       </div>
-      <label class="f"><span>بدك تقلّنا شي؟ <small style="color:var(--muted)">(اختياري)</small></span><textarea id="bNotes" maxlength="400" placeholder="مثلاً: معنا طفل صغير، أو بدنا نوقف بدرعا"></textarea></label>
+      <label class="f"><span>بدك تقلّنا شي؟ <small style="color:var(--muted)">(اختياري)</small></span><textarea id="bNotes" maxlength="400" placeholder="مثلاً: معنا طفل صغير، أو بدنا نوقف بالطريق"></textarea></label>
     </div>
 
     <!-- 3: check and send -->
@@ -574,7 +589,7 @@
       <ol>
         <li>منحكي مع المكتب ومنرجعلك عالواتساب بالموعد والسعر النهائي.</li>
         <li>بتدفع بعد التأكيد، CliQ أو كاش متل ما اخترت.</li>
-        <li>صفحة حجزك فيها كل التفاصيل وحالة المعبر.</li>
+        <li>صفحة حجزك فيها كل التفاصيل وحالة المعابر عطريقك.</li>
       </ol>
       <a class="btn btn-sign" id="trackLink" href="track.html">تابع حجزك</a>
     </div>
@@ -586,97 +601,199 @@
   </div>
 </dialog>
 
-<script src="assets/darb.js?v=1"></script>
+<script src="assets/darb.js?v=2"></script>
+<script src="assets/map.js?v=2"></script>
 <script>
 (function () {
   'use strict';
-  var D = window.DARB, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var D = window.DARB, C = D.CITIES, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var CITY = { 'amm-dam': ['عمّان', 'الشام'], 'dam-amm': ['الشام', 'عمّان'] };
-  var TYPE = { seat: 'مقعد بجمس', car: 'الجمس كلّو', bus: 'باص', hotel: 'فندق بالشام' };
+  var TYPE = { seat: 'مقعد', car: 'سيارة كاملة', bus: 'باص', hotel: 'فندق' };
   var PER = { seat: 'للشخص', car: 'للسيارة', bus: 'للشخص' };
   var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'ما بتفرق' };
-  var NAT = { jo: 'أردني', sy: 'سوري', other: 'جنسية تانية' };
+  var NAT = { jo: 'أردني', sy: 'سوري', lb: 'لبناني', sa: 'سعودي', other: 'جنسية تانية' };
   var APPROVAL = { yes: 'معه موافقة دخول للأردن', exempt: 'من الفئات المعفاة من الموافقة', no: 'ما معه موافقة لسا' };
   var BUDGET = { '<30': 'أقل من 30 $', '30-60': 'بين 30 و60 $', '60-120': 'بين 60 و120 $', '120+': 'أكتر من 120 $' };
-  var TO_PLACES = {
-    'amm-dam': ['المزة', 'المالكي', 'أبو رمانة', 'الشعلان', 'البرامكة', 'المرجة', 'الشام القديمة', 'باب توما', 'القصاع', 'ركن الدين', 'المهاجرين', 'كفرسوسة', 'الميدان', 'دمّر', 'قدسيا', 'جرمانا', 'صحنايا', 'ريف دمشق', 'درعا', 'حمص'],
-    'dam-amm': ['مركز النقل الدولي – دوار الشرق الأوسط', 'العبدلي', 'وسط البلد', 'الشميساني', 'الصويفية', 'خلدا', 'الجبيهة', 'طبربور', 'ماركا', 'مطار الملكة علياء', 'إربد', 'الزرقاء', 'المفرق']
+  var PLACES = {
+    amm: ['مركز النقل الدولي – دوار الشرق الأوسط', 'العبدلي', 'وسط البلد', 'الشميساني', 'الصويفية', 'خلدا', 'الجبيهة', 'طبربور', 'ماركا', 'مطار الملكة علياء'],
+    zrq: ['وسط الزرقاء', 'الزرقاء الجديدة', 'الرصيفة', 'الهاشمية', 'الجامعة الهاشمية'],
+    irb: ['وسط إربد', 'شارع الجامعة', 'جامعة اليرموك', 'الحصن', 'الرمثا'],
+    dam: ['المزة', 'المالكي', 'أبو رمانة', 'الشعلان', 'البرامكة', 'المرجة', 'الشام القديمة', 'باب توما', 'القصاع', 'ركن الدين', 'المهاجرين', 'كفرسوسة', 'الميدان', 'دمّر', 'قدسيا', 'جرمانا', 'صحنايا', 'ريف دمشق', 'درعا', 'حمص'],
+    bey: ['الحمرا', 'الأشرفية', 'فردان', 'رأس بيروت', 'بدارو', 'الجميزة', 'مار مخايل', 'الضاحية', 'الكولا', 'مطار بيروت', 'جونية', 'شتورة', 'زحلة', 'صيدا', 'طرابلس'],
+    qry: ['وسط القريات', 'منفذ الحديثة', 'مطار القريات']
+  };
+  var AREAS = {
+    dam: [['الشام القديمة', 'بيوت شامية قديمة صارت فنادق، جنب الجامع الأموي والأسواق.'], ['باب توما والقصاع', 'عطرف الشام القديمة، مطاعم وقهاوي وسهرات.'], ['المالكي وأبو رمانة', 'أحياء هادية وراقية بقلب المدينة.'], ['الشعلان والحمرا', 'بالوسط، المحلات والمطاعم مشي.'], ['المرجة والبحصة', 'قريبة من الأسواق، وأسعارها أرخص.'], ['المزة', 'حي كبير غرب المدينة، عالأوتوستراد.']],
+    bey: [['الحمرا', 'قلب بيروت الغربية، جامعات ومحلات وقهاوي.'], ['الروشة والمنارة', 'عالبحر، الكورنيش والصخرة.'], ['الأشرفية', 'شوارع قديمة ومطاعم، شرق المدينة.'], ['الجميزة ومار مخايل', 'سهر ومطاعم، جنب المرفأ.'], ['فردان', 'هادية وراقية، قريبة من كل شي.'], ['وسط بيروت', 'الأسواق والفنادق الكبيرة.']]
   };
   var MAX_CAR = 6;
 
-  var trip = { dir: 'amm-dam', day: D.todayYMD(0), type: 'seat', pax: 1 };
-  var draft = null, step = 0;
+  var trip = { from: 'amm', to: 'dam', day: D.todayYMD(0), type: 'seat', pax: 1 };
+  var draft = null, step = 0, boardFrom = 'amm', hotelCity = 'dam', map = null;
 
-  /* ---------- the sign ---------- */
-  function pdir() { var q = new URLSearchParams(location.search).get('dir'); return q === 'dam-amm' ? 'dam-amm' : 'amm-dam'; }
-  function price(type, dir) { var p = (D.settings.prices || {})[dir || trip.dir] || {}; var v = +p[type]; return v > 0 ? v : null; }
+  function key() { return D.routeKey(trip.from, trip.to); }
   function estimate(t) {
-    t = t || trip; var p = price(t.type, t.dir); if (!p) return null;
+    t = t || trip; var p = D.price(D.routeKey(t.from, t.to), t.type); if (!p) return null;
     return t.type === 'car' ? p * Math.ceil(t.pax / MAX_CAR) : p * t.pax;
   }
-  function paintSign() {
-    var c = CITY[trip.dir];
-    $('[data-from]').textContent = c[0]; $('[data-to]').textContent = c[1];
-    $('#heroTitle').innerHTML = trip.dir === 'amm-dam' ? '<span class="q">طالع</span> عالشام؟' : '<span class="q">نازل</span> على عمّان؟';
-    var stops = $('#stops'), items = $$('li', stops);
-    if ((trip.dir === 'dam-amm') !== (stops.dataset.rev === '1')) { items.reverse().forEach(function (li) { stops.appendChild(li); }); stops.dataset.rev = trip.dir === 'dam-amm' ? '1' : '0'; }
-    $('#paxOut').textContent = trip.pax;
-    var e = estimate(); $('#estTxt').textContent = e ? '· ' + D.money(e) + ' تقريباً' : '';
-    var closed = (D.settings.border || {}).state === 'closed';
-    $('#signNote').textContent = closed ? 'المعبر مسكّر هلّق. فيك تبعت طلبك، ومنأكدلك الموعد بس يفتح.' : trip.type === 'car' && trip.pax > MAX_CAR ? 'أكتر من 6 ركاب؟ منرتبلكم سيارتين، والسعر عحسابهم.' : 'السعر تقريبي، ومنأكدلك السعر النهائي قبل ما تدفع.';
-    $('#signNote').classList.toggle('warnline', closed);
-    var dt = $('#dayTxt'); dt.textContent = D.fmtDate(trip.day);
-    $$('[data-price]').forEach(function (b) { var v = price(b.dataset.price); b.textContent = v == null ? '—' : v; });
+  function crossChips(a, b, cls) {
+    return D.crossingsFor(a, b).map(function (id) { return '<span class="' + (cls || 'x') + '"><i class="light ' + D.cross(id).state + '"></i>' + D.esc(D.CROSSINGS[id].name) + '</span>'; }).join('');
   }
+  function optGroups(list, sel) {
+    var by = {};
+    list.forEach(function (c) { (by[C[c].country] = by[C[c].country] || []).push(c); });
+    return ['jo', 'sy', 'lb', 'sa'].filter(function (k) { return by[k]; }).map(function (k) {
+      return '<optgroup label="' + D.COUNTRIES[k] + '">' + by[k].map(function (c) { return '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + C[c].name + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+  }
+
+  /* ---------- the route ---------- */
+  function setRoute(a, b, opts) {
+    if (!C[a]) a = 'amm';
+    if (!D.validPair(a, b)) b = C[a].country === 'jo' ? 'dam' : 'amm';
+    trip.from = a; trip.to = b;
+    var bus = $('input[name="type"][value="bus"]');
+    if (trip.type === 'bus' && !D.price(key(), 'bus')) { trip.type = 'seat'; $('input[name="type"][value="seat"]').checked = true; }
+    $('#fromSel').innerHTML = optGroups(D.ORDER, a);
+    $('#toSel').innerHTML = optGroups(D.destinations(a), b);
+    if (map) map.select(a, b);
+    paintSign(); paintKinds();
+    if (!(opts && opts.keepPapers)) { var dc = C[b].country; $('#pDest').value = dc; paintPapers(); }
+  }
+  function paintSign() {
+    var k = key(), m = D.routeMeta(trip.from, trip.to), st = D.tripState(trip.from, trip.to);
+    $('#heroTitle').innerHTML = C[trip.to].country === 'jo' ? 'راجع <span class="q">عالأردن؟</span>' : 'طالع <span class="q">لوين؟</span>';
+    $('#via').innerHTML = '<span>عبر</span>' + crossChips(trip.from, trip.to) + '<span class="t">' + D.esc(D.hoursText(m.h)) + '</span><span class="t">' + m.km + ' كم</span>';
+    ['seat', 'car', 'bus'].forEach(function (t) {
+      var v = D.price(k, t), inp = $('input[name="type"][value="' + t + '"]');
+      $('[data-plate-price="' + t + '"]').textContent = v ? v + ' د.أ' : (t === 'bus' ? 'ما في' : '');
+      inp.disabled = !v;
+    });
+    $('#paxOut').textContent = trip.pax;
+    var e = estimate(); $('#estTxt').textContent = e ? '· ' + D.money(e) : '';
+    var note = $('#signNote');
+    note.textContent = st === 'closed' ? 'في معبر مسكّر عطريقك هلّق. فيك تبعت طلبك، ومنأكدلك الموعد بس يفتح.'
+      : trip.type === 'car' && trip.pax > MAX_CAR ? 'أكتر من 6 ركاب؟ منرتبلكم سيارتين، والسعر عحسابهم.'
+      : st === 'busy' ? 'في زحمة على معبر عطريقك، حسب حسابك لوقت أطول.' : 'السعر تقريبي، ومنأكدلك السعر النهائي قبل ما تدفع.';
+    note.classList.toggle('warnline', st === 'closed');
+    $('#dayTxt').textContent = D.fmtDate(trip.day);
+    $('#chipRoute').textContent = D.routeName(trip.from, trip.to);
+    var sp = D.price(k, 'seat'); $('#chipMeta').textContent = D.hoursText(m.h) + (sp ? '، من ' + sp + ' د.أ' : '');
+  }
+  function paintKinds() {
+    var k = key(); $('#kindsRoute').innerHTML = '<i></i>' + D.esc(D.routeName(trip.from, trip.to));
+    $('#kindsRoute').style.setProperty('--route', D.tripColor(trip.from, trip.to));
+    $$('[data-price]').forEach(function (b) { var v = D.price(k, b.dataset.price); b.textContent = v == null ? '—' : v; b.closest('.kind').classList.toggle('off', v == null); });
+    $$('[data-pick]').forEach(function (b) { b.disabled = !D.price(k, b.dataset.pick); });
+  }
+
+  $('#fromSel').addEventListener('change', function () { setRoute(this.value, trip.to); });
+  $('#toSel').addEventListener('change', function () { setRoute(trip.from, this.value); });
+  $('#swapBtn').addEventListener('click', function () { setRoute(trip.to, trip.from); });
   function setDayFromPlates() {
     var v = ($('input[name="day"]:checked') || {}).value || '0', pick = $('#dayPick');
     if (v === 'x') { pick.hidden = false; if (!pick.value) pick.value = D.todayYMD(3); trip.day = pick.value; }
     else { pick.hidden = true; trip.day = D.todayYMD(+v); }
     paintSign();
   }
-  $('#dayPick').min = D.todayYMD(0);
-  $('#dayPick').max = D.todayYMD(180);
+  $('#dayPick').min = D.todayYMD(0); $('#dayPick').max = D.todayYMD(180);
   $$('input[name="day"]').forEach(function (i) { i.addEventListener('change', setDayFromPlates); });
   $('#dayPick').addEventListener('change', function () { if (this.value && this.value >= D.todayYMD(0)) trip.day = this.value; paintSign(); });
   $$('input[name="type"]').forEach(function (i) { i.addEventListener('change', function () { trip.type = this.value; paintSign(); }); });
   $$('[data-pax]').forEach(function (b) { b.addEventListener('click', function () { trip.pax = Math.max(1, Math.min(12, trip.pax + +b.dataset.pax)); paintSign(); }); });
-  $('#swapBtn').addEventListener('click', function () { trip.dir = trip.dir === 'amm-dam' ? 'dam-amm' : 'amm-dam'; drive(); paintSign(); });
   $('#tripForm').addEventListener('submit', function (e) { e.preventDefault(); openBooking('trip'); });
   $$('[data-pick]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      trip.type = b.dataset.pick; var r = $('input[name="type"][value="' + trip.type + '"]'); if (r) r.checked = true; paintSign();
-      openBooking('trip');
-    });
+    b.addEventListener('click', function () { trip.type = b.dataset.pick; var r = $('input[name="type"][value="' + trip.type + '"]'); if (r) r.checked = true; paintSign(); openBooking('trip'); });
+  });
+  $('#chip .btn').addEventListener('click', function (e) { e.preventDefault(); $('#tripForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+  /* a tap on the map: a city in another country becomes the destination; a city in the same country becomes the start */
+  function pickCity(code) {
+    if (code === trip.from) { setRoute(trip.to, trip.from); return; }
+    if (code === trip.to) return;
+    if (D.validPair(trip.from, code)) setRoute(trip.from, code);
+    else if (C[code].country === C[trip.from].country) setRoute(code, trip.to);
+    else setRoute(C[code].country === 'jo' ? 'dam' : 'amm', code);
+  }
+
+  /* ---------- the routes board ---------- */
+  function paintTabs() {
+    $('#boardTabs').innerHTML = '<span>طالع من</span>' + D.ORDER.map(function (c) {
+      return '<button type="button" role="tab" data-bfrom="' + c + '" aria-selected="' + (c === boardFrom) + '">' + C[c].name + '</button>';
+    }).join('');
+  }
+  function paintBoard(roll) {
+    var rows = D.destinations(boardFrom).map(function (b, i) {
+      var k = D.routeKey(boardFrom, b), m = D.routeMeta(boardFrom, b), sp = D.price(k, 'seat');
+      return '<button type="button" class="brow' + (roll ? ' roll' : '') + '" data-bto="' + b + '" style="--i:' + i + '">' +
+        '<span class="b-to" style="--i:' + i + '">' + C[b].name + '<small>' + D.COUNTRIES[C[b].country] + '</small></span>' +
+        '<span class="b-via" style="--i:' + (i + 1) + '">' + crossChips(boardFrom, b, '') + '</span>' +
+        '<span class="b-time" style="--i:' + (i + 2) + '"><span class="num">' + m.h[0] + '–' + m.h[1] + '</span><small>ساعات</small></span>' +
+        '<span class="b-price" style="--i:' + (i + 3) + '">' + (sp ? '<span class="num">' + sp + '</span>' : '—') + '<small>' + (sp ? 'د.أ للمقعد، من' : 'منبعتلك السعر') + '</small></span>' +
+        '<span class="b-go">احجز</span></button>';
+    }).join('');
+    $('#boardRows').innerHTML = rows;
+  }
+  $('#boardTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-bfrom]'); if (!b) return;
+    boardFrom = b.dataset.bfrom; paintTabs(); paintBoard(true);
+  });
+  $('#boardRows').addEventListener('click', function (e) {
+    var r = e.target.closest('[data-bto]'); if (!r) return;
+    setRoute(boardFrom, r.dataset.bto);
+    $('#book').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  /* the gate marker under the gate's label; the car drives to the far city, or stops at the gate when it is closed */
-  function placeGate() {
-    var road = $('.road'), gate = $('#stops .gate'), mark = $('.road .gatemark'); if (!road || !gate || !mark) return;
-    var r = road.getBoundingClientRect(), g = gate.getBoundingClientRect(); if (!r.width) return;
-    var fromRight = (r.right - (g.left + g.width / 2)) / r.width;
-    mark.style.insetInlineStart = (fromRight * 100).toFixed(2) + '%';
-    var car = $('#car'), closed = ((D.settings.border || {}).state === 'closed');
-    var stopAt = trip.dir === 'dam-amm' ? 1 - fromRight : fromRight;
-    car.style.setProperty('--stop', closed ? 'calc(' + (stopAt * 100).toFixed(2) + '% - 44px)' : 'calc(100% - 34px)');
-    if (!car.classList.contains('go')) { if (trip.dir === 'dam-amm') car.style.insetInlineEnd = closed ? 'calc(' + (stopAt * 100).toFixed(2) + '% - 44px)' : ''; else car.style.insetInlineStart = closed ? 'calc(' + (stopAt * 100).toFixed(2) + '% - 44px)' : ''; }
+  /* ---------- papers ---------- */
+  var ADVISORY = 'بـ9 نيسان 2026 دعت الخارجية الأردنية الأردنيين لعدم السفر للبنان «بالوقت الراهن»، وما لقينا إعلان برفع هالدعوة. تأكد من الخارجية قبل ما تطلع.';
+  var PAPERS = {
+    sy: {
+      jo: { t: 'أردني رايح عسوريا', li: ['ما بدك موافقة مسبقة لتطلع عسوريا براً، من أيار 2025.', 'ما في رسوم فيزا سورية عالأردنيين، من تموز 2025.', 'بتطلع بالنقل العام: تكسي سفريات أو باص.', 'خلّي جوازك معك وتأكد إنو ساري.'] },
+      sy: { t: 'سوري راجع عسوريا', li: ['جواز أو وثيقة سفر سارية.', 'إذا طالع من الأردن، خلّي ورق دخولك للأردن معك.'] },
+      lb: { t: 'لبناني رايح عسوريا', li: ['من 2025 صار دخول اللبنانيين لسوريا بشروط محددة، متل الإقامة السارية بسوريا أو غيرها من الحالات اللي بتحددها هيئة المنافذ.', 'قلّنا سبب سفرك، ومنتأكدلك من الشروط قبل ما نأكد الحجز.'], warn: true },
+      sa: { t: 'سعودي رايح عسوريا', li: ['شروط الفيزا السورية بتختلف حسب الجنسية وبتتغير.', 'قلّنا قبل ما تحجز، ومنتأكدلك من الشروط لجوازك.'], warn: true },
+      other: { t: 'جنسية تانية رايحة عسوريا', li: ['أغلب الجنسيات بتاخد فيزا عالحدود وبتدفعها كاش بالدولار.', 'سعر الفيزا بيختلف كتير حسب الجنسية، وتغيّر أكتر من مرة.'], warn: true }
+    },
+    lb: {
+      jo: { t: 'أردني رايح عبيروت', li: ['ما بدك فيزا مسبقة: الأمن العام اللبناني بيعطي الأردني سمة دخول ببلاش لـ3 شهور عالحدود.', 'عالطريق بتعبر سوريا، وما بدك موافقة ولا في رسوم فيزا سورية عالأردنيين.'], note: ADVISORY },
+      sy: { t: 'سوري رايح عبيروت', li: ['من 23 أيلول 2026 الأمن العام اللبناني بيدخّل السوريين ضمن فئات محددة، منها: إقامة سارية ببلد تاني، تذكرة طيران من بيروت خلال 24 ساعة، موعد بسفارة، علاج، دراسة، ملكية عقار، قرابة مع لبناني، ونقابات وتجار.', 'كل فئة إلها أوراقها ومدة إقامتها. قلّنا فئتك ومنتأكد قبل ما نأكد الحجز.'], warn: true },
+      lb: { t: 'لبناني راجع عبيروت', li: ['هويتك أو جوازك.', 'عالطريق بتعبر سوريا، ودخول اللبنانيين لسوريا صار بشروط من 2025، فقلّنا قبل ما تحجز.'] },
+      sa: { t: 'سعودي رايح عبيروت', li: ['الأمن العام اللبناني بيعطي مواطني الخليج سمة ببلاش لـ6 شهور عالحدود.', 'عالطريق بتعبر سوريا. وتأكد من تعليمات بلدك بخصوص السفر للبنان.'], warn: true },
+      other: { t: 'جنسية تانية رايحة عبيروت', li: ['كتير جنسيات بتاخد سمة ببلاش لشهر عالحدود اللبنانية، وجنسيات بدها شروط إضافية.', 'وبدك كمان تعبر سوريا، يعني فيزا سورية حسب جنسيتك.'], warn: true }
+    },
+    sa: {
+      jo: { t: 'أردني رايح عالقريات', li: ['بدك فيزا سعودية قبل ما تطلع، ما في فيزا عالحدود.', 'من تموز 2026 في «فيزا الباقة السياحية» الإلكترونية للأردنيين، مع حجز من شركة معتمدة. أو فيزا زيارة عائلية أو عمرة أو عمل.'], warn: true },
+      sy: { t: 'سوري رايح عالقريات', li: ['بدك فيزا سعودية (زيارة أو عمرة أو عمل) قبل ما تطلع.', 'وإذا طالع من سوريا عبر الأردن، بدك كمان موافقة لدخول الأردن.'], warn: true },
+      lb: { t: 'لبناني رايح عالقريات', li: ['بدك فيزا سعودية قبل ما تطلع.', 'وإذا طالع من لبنان، بتعبر سوريا والأردن عالطريق.'], warn: true },
+      sa: { t: 'سعودي راجع عالقريات', li: ['هويتك أو جوازك.', 'ودخولك عالأردن أصلاً بلا فيزا.'] },
+      other: { t: 'جنسية تانية رايحة عالقريات', li: ['في 66 جنسية بتطلع فيزا سياحية إلكترونية، والباقي من السفارة أو بفيزا زيارة أو عمرة.', 'قلّنا جنسيتك ومنتأكدلك.'], warn: true }
+    },
+    jo: {
+      jo: { t: 'أردني راجع عالأردن', li: ['بلدك: هويتك أو جوازك.'] },
+      sy: { t: 'سوري جاي عالأردن', li: ['لازم موافقة مسبقة لدخول الأردن، إلا الفئات المعفاة متل أساتذة وطلاب الجامعات الأردنية، والمجموعات السياحية عن طريق مكاتب مرخصة.', 'بنيسان 2026 انفى خبر الدخول بالهوية الشخصية بلا موافقة.'], warn: true },
+      lb: { t: 'لبناني جاي عالأردن', li: ['بتدخل الأردن بلا فيزا لحد 3 شهور.', 'عالطريق بتعبر سوريا، ودخول اللبنانيين لسوريا صار بشروط من 2025.'] },
+      sa: { t: 'سعودي جاي عالأردن', li: ['بتدخل الأردن بلا فيزا لحد 3 شهور.', 'من القريات بتعبر من الحديثة للعمري.'] },
+      other: { t: 'جنسية تانية جاية عالأردن', li: ['كتير جنسيات بتاخد فيزا الأردن عالحدود بـ40 دينار، وجنسيات بدها فيزا مسبقة.'], warn: true }
+    }
+  };
+  var GUIDE_ANCHOR = { sy: 'syria', lb: 'lebanon', sa: 'saudi', jo: 'jordan' };
+  function paintPapers() {
+    var dest = $('#pDest').value, nat = $('#pNat').value, p = PAPERS[dest][nat];
+    $('#paperOut').innerHTML = '<h3>' + D.esc(p.t) + '</h3><ul>' + p.li.map(function (x) { return '<li>' + D.esc(x) + '</li>'; }).join('') + '</ul>' +
+      (p.note ? '<p class="note stop">' + D.esc(p.note) + '</p>' : p.warn ? '<p class="note warn">قلّنا جوازك ووين رايح قبل ما تحجز، ومنتأكدلك من الشروط.</p>' : '') +
+      '<a class="more" href="guide.html#' + GUIDE_ANCHOR[dest] + '">التفاصيل والمصادر بدليل المعابر</a>';
   }
-  function drive() {
-    var car = $('#car'); car.classList.remove('go', 'back'); car.style.insetInlineStart = ''; car.style.insetInlineEnd = ''; void car.offsetWidth;
-    if (trip.dir === 'dam-amm') car.classList.add('back');
-    placeGate();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) car.classList.add('go');
+  $('#pNat').addEventListener('change', paintPapers);
+  $('#pDest').addEventListener('change', paintPapers);
+
+  /* ---------- hotels ---------- */
+  function paintHotels() {
+    $$('[data-hcity]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.hcity === hotelCity ? 'true' : 'false'); });
+    $('#areas').innerHTML = AREAS[hotelCity].map(function (a) { return '<li><b>' + a[0] + '</b><span>' + a[1] + '</span></li>'; }).join('');
+    $('#hArea').innerHTML = ['ما بتفرق'].concat(AREAS[hotelCity].map(function (a) { return a[0]; })).map(function (x) { return '<option>' + x + '</option>'; }).join('');
+    $('#hotelBtnTxt').textContent = 'كمّل طلب فندق ب' + C[hotelCity].name;
   }
-  window.addEventListener('resize', placeGate);
-
-  /* ---------- passport tabs ---------- */
-  $$('.tabs [role="tab"]').forEach(function (t) {
-    t.addEventListener('click', function () {
-      $$('.tabs [role="tab"]').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); $('#' + x.getAttribute('aria-controls')).hidden = x !== t; });
-    });
-  });
-
-  /* ---------- the hotel request ---------- */
+  $$('[data-hcity]').forEach(function (b) { b.addEventListener('click', function () { hotelCity = b.dataset.hcity; paintHotels(); }); });
   (function () {
     var n = $('#hNights'), g = $('#hGuests');
     for (var i = 1; i <= 14; i++) n.insertAdjacentHTML('beforeend', '<option value="' + i + '">' + (i === 1 ? 'ليلة' : i === 2 ? 'ليلتين' : i + (i <= 10 ? ' ليالي' : ' ليلة')) + '</option>');
@@ -697,19 +814,24 @@
   function openBooking(kind) {
     var saved = {}; try { saved = JSON.parse(localStorage.getItem('darb-me') || '{}') || {}; } catch (e) { }
     draft = { kind: kind, code: D.newCode(), track: D.newToken(), sent: false };
-    if (kind === 'trip') Object.assign(draft, { dir: trip.dir, date: trip.day, type: trip.type, pax: trip.pax });
-    else Object.assign(draft, { dir: '', date: $('#hIn').value, type: 'hotel', pax: +$('#hGuests').value, nights: +$('#hNights').value, area: $('#hArea').value, budget: $('#hBudget').value });
-    $('#bookTitle').textContent = kind === 'hotel' ? 'طلب فندق بالشام' : 'احجز رحلتك: ' + CITY[draft.dir][0] + ' ← ' + CITY[draft.dir][1];
+    if (kind === 'trip') Object.assign(draft, { fromCity: trip.from, toCity: trip.to, route: key(), date: trip.day, type: trip.type, pax: trip.pax });
+    else Object.assign(draft, { fromCity: '', toCity: hotelCity, route: '', date: $('#hIn').value, type: 'hotel', pax: +$('#hGuests').value, nights: +$('#hNights').value, area: $('#hArea').value, budget: $('#hBudget').value });
+    $('#bookTitle').textContent = kind === 'hotel' ? 'طلب فندق ب' + C[hotelCity].name : 'احجز رحلتك: ' + D.routeName(draft.fromCity, draft.toCity);
     if (saved.name && !$('#bName').value) $('#bName').value = saved.name;
     if (saved.phone && !$('#bPhone').value) { $('#bCc').value = saved.cc || ''; $('#bPhone').value = saved.phone; }
     if (saved.nat && !$('input[name="nat"]:checked')) { var r = $('input[name="nat"][value="' + saved.nat + '"]'); if (r) r.checked = true; }
     $$('[data-trip-only]').forEach(function (el) { el.hidden = kind !== 'trip'; });
     if (kind === 'trip') {
-      var picks = (D.settings.pickups || {})[draft.dir] || D.DEFAULTS.pickups[draft.dir];
+      var m = D.routeMeta(draft.fromCity, draft.toCity);
+      $('#routeBox').innerHTML = '<b>' + D.esc(D.routeName(draft.fromCity, draft.toCity)) + '</b>' + crossChips(draft.fromCity, draft.toCity) + '<span>' + D.esc(D.hoursText(m.h)) + '</span>';
+      var picks = ((D.settings.pickups || {})[draft.fromCity]) || D.DEFAULTS.pickups[draft.fromCity] || [];
       fill($('#bFrom'), picks.concat(['مكان تاني']));
-      $('#fromHint').textContent = draft.dir === 'amm-dam' ? 'سيارات السفريات الدولية بعمّان بتحمّل الركاب عند مركز النقل الدولي. منأكدلك المكان بالضبط.' : 'منأكدلك نقطة الانطلاق بالشام مع الحجز.';
-      $('#toList').innerHTML = TO_PLACES[draft.dir].map(function (x) { return '<option value="' + D.esc(x) + '">'; }).join('');
-      $('#bTo').placeholder = draft.dir === 'amm-dam' ? 'مثلاً: المزة' : 'مثلاً: مركز النقل الدولي';
+      $('#fFromOther').hidden = picks.length > 0;
+      $('#fromLbl').textContent = 'منين بدك تطلع ب' + C[draft.fromCity].name + '؟';
+      $('#toLbl').textContent = 'وين بدك تنزل ب' + C[draft.toCity].name + '؟';
+      $('#fromHint').textContent = draft.fromCity === 'amm' ? 'سيارات السفريات الدولية بعمّان بتحمّل الركاب عند مركز النقل الدولي. منأكدلك المكان بالضبط.' : 'منأكدلك نقطة الانطلاق بالضبط مع الحجز.';
+      $('#toList').innerHTML = (PLACES[draft.toCity] || []).map(function (x) { return '<option value="' + D.esc(x) + '">'; }).join('');
+      $('#bTo').placeholder = 'مثلاً: ' + (PLACES[draft.toCity] || ['المنطقة'])[0];
       var bags = $('#bBags'); if (!bags.options.length) { for (var i = 0; i <= 8; i++) bags.insertAdjacentHTML('beforeend', '<option value="' + i + '">' + (i === 0 ? 'ولا شنتة' : i === 1 ? 'شنتة وحدة' : i === 2 ? 'شنتتين' : i + ' شنط') + '</option>'); bags.value = '1'; }
       var px = $('#bPax'); px.innerHTML = ''; for (var j = 1; j <= 12; j++) px.insertAdjacentHTML('beforeend', '<option value="' + j + '">' + j + '</option>'); px.value = String(draft.pax);
     }
@@ -736,13 +858,26 @@
   $('#bookDlg').addEventListener('click', function (e) { if (e.target === this) this.close(); });
 
   function natVal() { return ($('input[name="nat"]:checked') || {}).value || ''; }
+  /* does this trip enter Jordan (as the destination, or on the way to Saudi Arabia)? */
+  function entersJordan(a, b) { return D.countriesOn(a, b).indexOf('jo') > 0; }
   function natChanged() {
-    var n = natVal(), toJordan = draft && draft.kind === 'trip' && draft.dir === 'dam-amm', toSyria = draft && draft.kind === 'trip' && draft.dir === 'amm-dam';
-    $('#fNatOther').hidden = n !== 'other' || !draft || draft.kind !== 'trip';
-    $('#fApproval').hidden = !(n === 'sy' && toJordan);
+    var n = natVal(), isTrip = draft && draft.kind === 'trip';
+    var a = isTrip ? draft.fromCity : '', b = isTrip ? draft.toCity : '';
+    var toJo = isTrip && entersJordan(a, b);
+    $('#fNatOther').hidden = n !== 'other' || !isTrip;
+    $('#fApproval').hidden = !(n === 'sy' && toJo);
     var ap = ($('input[name="approval"]:checked') || {}).value;
-    $('#noApproval').hidden = !(n === 'sy' && toJordan && ap === 'no');
-    $('#visaNote').hidden = !(n === 'other' && toSyria);
+    $('#noApproval').hidden = !(n === 'sy' && toJo && ap === 'no');
+    var msg = '';
+    if (isTrip && n) {
+      var dest = C[b].country, via = D.countriesOn(a, b);
+      if (dest === 'sa' && n !== 'sa') msg = 'بدك فيزا سعودية قبل ما تطلع. ما في فيزا عالحدود.';
+      else if (dest === 'lb' && n === 'jo') msg = ADVISORY;
+      else if (dest === 'lb' && n === 'sy') msg = 'دخول السوريين للبنان صار ضمن فئات محددة من أيلول 2026. قلّنا فئتك بالملاحظات ومنتأكد قبل التأكيد.';
+      else if (via.indexOf('sy') >= 0 && n === 'lb') msg = 'عالطريق بتعبر سوريا، ودخول اللبنانيين لسوريا صار بشروط. قلّنا وضعك بالملاحظات.';
+      else if (via.indexOf('sy') >= 0 && n === 'other') msg = 'جهّز دولارات كاش لرسوم الفيزا السورية عالحدود. السعر بيختلف حسب جنسيتك، ومنتأكدلك منه مع الحجز.';
+    }
+    $('#natNote').textContent = msg; $('#natNote').hidden = !msg;
   }
   $$('input[name="nat"], input[name="approval"]').forEach(function (i) { i.addEventListener('change', function () { natChanged(); var f = i.closest('.f'); if (f) f.classList.remove('bad'); }); });
   $('#bFrom').addEventListener('change', function () { $('#fFromOther').hidden = this.value !== 'مكان تاني'; });
@@ -766,9 +901,7 @@
         if (!$('#fApproval').hidden) ok = mark('#fApproval', !$('input[name="approval"]:checked')) && ok;
       }
     }
-    if (name === 'trip') {
-      ok = mark('#fTo', $('#bTo').value.trim().length < 2) && ok;
-    }
+    if (name === 'trip') ok = mark('#fTo', $('#bTo').value.trim().length < 2) && ok;
     if (!ok) { var b = $('#bookDlg .f.bad input, #bookDlg .f.bad select'); if (b) b.focus(); }
     return ok;
   }
@@ -776,34 +909,37 @@
 
   /* everything the booking says, read from the form */
   function collect() {
+    var isTrip = draft.kind === 'trip';
     var b = {
       code: draft.code, kind: draft.kind, status: 'new', source: 'site',
-      dir: draft.dir || '', date: draft.date, type: draft.type,
-      pax: draft.kind === 'trip' ? +$('#bPax').value : draft.pax,
-      when: draft.kind === 'trip' ? (($('input[name="when"]:checked') || {}).value || 'any') : '',
+      fromCity: draft.fromCity, toCity: draft.toCity, route: draft.route, date: draft.date, type: draft.type,
+      pax: isTrip ? +$('#bPax').value : draft.pax,
+      when: isTrip ? (($('input[name="when"]:checked') || {}).value || 'any') : '',
       from: '', to: '', bags: 0, nights: draft.nights || 0, area: draft.area || '', budget: draft.budget || '',
-      nat: draft.kind === 'trip' ? natVal() : '', natOther: '', approval: '',
+      nat: isTrip ? natVal() : '', natOther: '', approval: '',
       name: $('#bName').value.trim().slice(0, 80), phone: phoneFull(),
-      notes: draft.kind === 'trip' ? $('#bNotes').value.trim().slice(0, 400) : '',
-      pay: draft.kind === 'trip' ? (($('input[name="pay"]:checked') || {}).value || 'cliq') : '',
-      est: 0, unit: 0, currency: draft.kind === 'hotel' ? 'USD' : 'JOD',
+      notes: isTrip ? $('#bNotes').value.trim().slice(0, 400) : '',
+      pay: isTrip ? (($('input[name="pay"]:checked') || {}).value || 'cliq') : '',
+      est: 0, unit: 0, currency: isTrip ? 'JOD' : 'USD',
       track: draft.track
     };
-    if (b.kind === 'trip') {
+    if (isTrip) {
       var f = $('#bFrom').value; b.from = (f === 'مكان تاني' ? $('#bFromOther').value.trim() || 'مكان تاني' : f).slice(0, 80);
       b.to = $('#bTo').value.trim().slice(0, 80);
       b.bags = +$('#bBags').value;
       if (b.nat === 'other') b.natOther = $('#bNatOther').value.trim().slice(0, 40);
-      if (b.nat === 'sy' && b.dir === 'dam-amm') b.approval = ($('input[name="approval"]:checked') || {}).value || '';
-      b.unit = price(b.type, b.dir) || 0;
-      b.est = estimate({ type: b.type, dir: b.dir, pax: b.pax }) || 0;
+      if (b.nat === 'sy' && entersJordan(b.fromCity, b.toCity)) b.approval = ($('input[name="approval"]:checked') || {}).value || '';
+      b.unit = D.price(b.route, b.type) || 0;
+      b.est = estimate({ from: b.fromCity, to: b.toCity, type: b.type, pax: b.pax }) || 0;
     }
     return b;
   }
+  function crossNames(a, b) { return D.crossingsFor(a, b).map(function (id) { return D.CROSSINGS[id].name; }).join(' ثم '); }
   function rows(b) {
     var r = [];
     if (b.kind === 'trip') {
-      r.push(['الرحلة', CITY[b.dir][0] + ' ← ' + CITY[b.dir][1]]);
+      r.push(['الرحلة', D.routeName(b.fromCity, b.toCity)]);
+      r.push(['عبر', crossNames(b.fromCity, b.toCity)]);
       r.push(['اليوم', D.fmtDate(b.date) + '، ' + WHEN[b.when]]);
       r.push(['الطريقة', TYPE[b.type] + (b.type === 'car' ? '' : ' × ' + b.pax)]);
       if (b.type === 'car') r.push(['الركاب', String(b.pax)]);
@@ -812,7 +948,7 @@
       r.push(['الجواز', b.nat === 'other' ? (b.natOther || NAT.other) : NAT[b.nat]]);
       if (b.approval) r.push(['الموافقة', APPROVAL[b.approval]]);
     } else {
-      r.push(['الطلب', 'فندق بالشام']);
+      r.push(['الطلب', 'فندق ب' + C[b.toCity].name]);
       r.push(['الوصول', D.fmtDate(b.date)]);
       r.push(['الليالي', String(b.nights)]); r.push(['الأشخاص', String(b.pax)]);
       r.push(['المنطقة', b.area]); r.push(['الميزانية', BUDGET[b.budget] + ' لليلة']);
@@ -836,7 +972,7 @@
   }
   function message(b) {
     var L = [];
-    L.push(b.kind === 'trip' ? 'مرحبا درب، بدي احجز:' : 'مرحبا درب، بدي فندق بالشام:');
+    L.push(b.kind === 'trip' ? 'مرحبا درب، بدي احجز:' : 'مرحبا درب، بدي فندق ب' + C[b.toCity].name + ':');
     L.push('رقم الحجز: ' + b.code);
     rows(b).forEach(function (x) { L.push(x[0] + ': ' + (x[2] ? '\u200E' + x[1] : x[1])); });
     if (b.kind === 'trip') {
@@ -851,7 +987,7 @@
   /* what the tracking page may show before Darb touches the booking */
   function trackDoc(b, now) {
     return {
-      code: b.code, kind: b.kind, status: 'new', dir: b.dir, date: b.date, type: b.type, pax: b.pax, when: b.when,
+      code: b.code, kind: b.kind, status: 'new', fromCity: b.fromCity, toCity: b.toCity, route: b.route, date: b.date, type: b.type, pax: b.pax, when: b.when,
       from: b.from, to: b.to, nights: b.nights, area: b.area, budget: b.budget, est: b.est, currency: b.currency, pay: b.pay,
       price: null, operator: '', depart: '', meet: '', driver: '', paid: false, cliq: '', note: '',
       createdAt: now, updatedAt: now, by: 'site'
@@ -868,7 +1004,7 @@
     D.putDoc('track', b.track, trackDoc(b, now)).catch(function () { });
     if (!draft.sent) {
       D.alertOwner('درب · ' + (b.kind === 'trip' ? 'حجز جديد ' : 'طلب فندق ') + b.code,
-        b.kind === 'trip' ? CITY[b.dir][0] + ' ← ' + CITY[b.dir][1] + '، ' + D.fmtDate(b.date) + '، ' + TYPE[b.type] + ' × ' + b.pax : 'الشام، ' + D.fmtDate(b.date) + '، ' + b.nights + ' ليالي');
+        b.kind === 'trip' ? D.routeName(b.fromCity, b.toCity) + '، ' + D.fmtDate(b.date) + '، ' + TYPE[b.type] + ' × ' + b.pax : C[b.toCity].name + '، ' + D.fmtDate(b.date) + '، ' + b.nights + ' ليالي');
     }
     draft.sent = true;
     remember(b, now);
@@ -883,24 +1019,35 @@
   function mine() { try { return JSON.parse(localStorage.getItem('darb-mine') || '[]') || []; } catch (e) { return []; } }
   function remember(b, now) {
     var list = mine().filter(function (x) { return x.code !== b.code; });
-    list.unshift({ code: b.code, tk: b.track, kind: b.kind, dir: b.dir, date: b.date, type: b.type, pax: b.pax, at: now });
+    list.unshift({ code: b.code, tk: b.track, kind: b.kind, from: b.fromCity, to: b.toCity, date: b.date, type: b.type, pax: b.pax, at: now });
     try { localStorage.setItem('darb-mine', JSON.stringify(list.slice(0, 20))); } catch (e) { }
     paintMine();
   }
   function paintMine() {
     var list = mine(); $('#mine').hidden = !list.length; $('#mineLink').hidden = !list.length;
     $('#mineList').innerHTML = list.map(function (x) {
-      var what = x.kind === 'hotel' ? 'فندق بالشام، ' + D.fmtDate(x.date) : CITY[x.dir][0] + ' ← ' + CITY[x.dir][1] + '، ' + D.fmtDate(x.date) + '، ' + TYPE[x.type];
+      var a = x.from || (x.dir === 'dam-amm' ? 'dam' : 'amm'), b = x.to || (x.dir === 'dam-amm' ? 'amm' : 'dam');
+      var what = x.kind === 'hotel' ? 'فندق ب' + (C[b] ? C[b].name : 'الشام') + '، ' + D.fmtDate(x.date) : D.routeName(a, b) + '، ' + D.fmtDate(x.date) + '، ' + TYPE[x.type];
       return '<a href="track.html#' + D.esc(x.tk) + '"><span class="code">' + D.esc(x.code) + '</span><span class="what">' + D.esc(what) + '</span><span class="go-txt">وين صار؟</span></a>';
     }).join('');
   }
 
   /* ---------- start ---------- */
-  trip.dir = pdir();
-  D.onSettings(function () { paintSign(); placeGate(); });
+  (function () {
+    var q = new URLSearchParams(location.search), a = q.get('from'), b = q.get('to');
+    if (q.get('dir') === 'dam-amm') { a = 'dam'; b = 'amm'; }
+    if (C[a]) { trip.from = a; boardFrom = a; }
+    if (C[b]) trip.to = b;
+  })();
+  map = D.Map($('#map'), { onPick: pickCity });
+  setRoute(trip.from, trip.to);
+  paintTabs(); paintBoard(false);
+  paintHotels();
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem('darb-me') || '{}') || {}; } catch (e) { }
+  if (saved.nat && PAPERS.sy[saved.nat]) { $('#pNat').value = saved.nat; paintPapers(); }
+  D.onSettings(function () { paintSign(); paintKinds(); paintBoard(false); map.select(trip.from, trip.to); });
   setDayFromPlates();
   paintMine();
-  drive();
 })();
 </script>
 <script>
