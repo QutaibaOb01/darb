@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة درب</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#22262A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@500..700&display=swap">
+<link rel="stylesheet" href="../assets/darb.css?v=1">
+<style>
+  body { font-size: 16px; }
+  .atop { position: sticky; top: 0; z-index: 30; background: var(--basalt); color: #fff; }
+  .atop .wrap { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+  .atop .brand { color: #fff; }
+  .atop .brand-word { font-size: 26px; }
+  .atop .brand-sub { color: #A9B0B6; }
+  .atop .who { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #C9CED3; }
+  .atop .who button { border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; border-radius: 10px; padding: 6px 12px; }
+  .quickb { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 14px; border: 0; color: #fff; }
+  .wrap { width: min(1240px, 100% - 32px); }
+  .login { max-width: 440px; margin: 12vh auto; text-align: center; display: grid; gap: 14px; justify-items: center; }
+  .login h1 { margin: 0; font: 700 34px/1.2 var(--signface); }
+  .login p { margin: 0; color: var(--asphalt); }
+  .atabs { display: flex; gap: 4px; padding: 14px 0 0; overflow-x: auto; }
+  .atabs button { border: 0; background: transparent; padding: 10px 16px; border-radius: 12px 12px 0 0; font-size: 15px; color: var(--asphalt); white-space: nowrap; border-bottom: 3px solid transparent; }
+  .atabs button[aria-selected="true"] { color: var(--basalt); font-weight: 600; border-bottom-color: var(--sign); }
+  .atabs .cnt { display: inline-block; min-width: 20px; padding: 0 6px; margin-inline-start: 6px; border-radius: 999px; background: var(--lane); color: var(--basalt); font-size: 12px; font-weight: 700; }
+  .pane { padding: 18px 0 40px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat { background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--r-m); padding: 14px 16px; }
+  .stat b { display: block; font: 700 28px/1.1 var(--signface); }
+  .stat span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .bar .search { flex: 1; min-width: 200px; }
+  .bar input[type="search"], .bar select { min-height: 42px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; background: var(--paper); font-size: 15px; width: 100%; }
+  .bar select { width: auto; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 12px; font-size: 14px; min-height: 36px; }
+  .chips button[aria-pressed="true"] { background: var(--basalt); color: #fff; border-color: var(--basalt); }
+  .list { display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 96px 1.4fr 1.6fr 1fr 110px 100px; gap: 12px; align-items: center; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--r-m); text-align: start; width: 100%; border-inline-start: 4px solid var(--line); }
+  .row:hover { border-color: var(--line); }
+  .row .code { font: 700 15px/1 var(--ui); direction: ltr; text-align: right; }
+  .row .nm b { display: block; font-weight: 600; }
+  .row .nm span, .row .tr span { color: var(--muted); font-size: 13px; }
+  .row .tr b { display: block; font-weight: 500; }
+  .row .amt { font-weight: 600; }
+  .row .amt span { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+  .row.s-new { border-inline-start-color: var(--lane); }
+  .row.s-confirmed { border-inline-start-color: #3B82C4; }
+  .row.s-paid { border-inline-start-color: var(--sign); }
+  .row.s-onway { border-inline-start-color: #7A5AF8; }
+  .row.s-done { border-inline-start-color: #9AA3AB; opacity: .85; }
+  .row.s-cancelled { border-inline-start-color: var(--closed); opacity: .7; }
+  @media (max-width: 900px) {
+    .row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+    .row .tr { grid-column: 1 / -1; }
+    .row .code { order: -1; text-align: start; }
+    .row .when-c { display: none; }
+  }
+  .st { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--line-soft); }
+  .st.new { background: #FFF1C7; color: #7A5600; }
+  .st.confirmed { background: #E1EEFA; color: #1F5A93; }
+  .st.paid { background: var(--sign-soft); color: var(--sign-deep); }
+  .st.onway { background: #ECE7FE; color: #4B33B5; }
+  .st.done { background: #EEF0F2; color: #59616A; }
+  .st.cancelled { background: #FCE7E3; color: #8E2617; }
+  .empty { text-align: center; padding: 40px 0; color: var(--muted); }
+  /* the booking sheet */
+  dialog.sheet { width: min(760px, 100vw - 24px); }
+  .bk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .bk-grid { grid-template-columns: 1fr; } }
+  .box { border: 1px solid var(--line-soft); border-radius: var(--r-m); padding: 14px 16px; }
+  .box h3 { margin: 0 0 8px; font: 600 15px/1.4 var(--ui); color: var(--muted); }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; font-size: 15px; }
+  .kv .k { color: var(--muted); }
+  .kv a { font-weight: 500; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .flow .btn { min-height: 40px; padding: 6px 14px; font-size: 15px; }
+  .wa-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wa-row .btn { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+  .sform { display: grid; gap: 12px; }
+  .sform .f input, .sform .f select, .sform .f textarea { min-height: 42px; font-size: 15px; }
+  .chk { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .chk input { width: 20px; height: 20px; accent-color: var(--sign); }
+  /* settings */
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .sgrid { grid-template-columns: 1fr; } }
+  .scard { background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--r-l); padding: 20px; display: grid; gap: 14px; align-content: start; }
+  .scard h2 { margin: 0; font: 700 22px/1.3 var(--signface); }
+  .scard p.help { margin: 0; color: var(--muted); font-size: 14px; }
+  .bstates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .bstates button { border: 2px solid var(--line); background: var(--paper); border-radius: 12px; padding: 12px 8px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bstates button[aria-pressed="true"].open { border-color: var(--open); background: rgba(31, 157, 87, .08); }
+  .bstates button[aria-pressed="true"].busy { border-color: var(--busy); background: rgba(217, 138, 11, .08); }
+  .bstates button[aria-pressed="true"].closed { border-color: var(--closed); background: rgba(210, 64, 46, .08); }
+  .ptable { width: 100%; border-collapse: collapse; }
+  .ptable th, .ptable td { padding: 8px; text-align: start; border-bottom: 1px solid var(--line-soft); font-size: 15px; }
+  .ptable th { color: var(--muted); font-weight: 500; font-size: 14px; }
+  .ptable input { width: 90px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; font-size: 15px; }
+  .saved { color: var(--open); font-size: 14px; }
+  .prow { display: grid; grid-template-columns: 1.4fr 1fr 1.4fr auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--r-m); }
+  .prow b { display: block; }
+  .prow span { color: var(--muted); font-size: 13px; }
+  .prow select { min-height: 38px; border-radius: 10px; border: 1px solid var(--line); padding: 4px 8px; }
+  @media (max-width: 800px) { .prow { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="atop">
+  <div class="wrap">
+    <a class="brand" href="../" target="_blank"><img class="brand-mark" src="../assets/mark.svg" alt="" width="34" height="34"><span><span class="brand-word">درب</span><span class="brand-sub">اللوحة</span></span></a>
+    <button class="quickb" id="quickBorder" type="button" hidden><span class="light" id="qbLight"></span><span id="qbText">المعبر</span></button>
+    <div class="who" id="who" hidden><span id="whoName"></span><button type="button" id="outBtn">اطلع</button></div>
+  </div>
+</header>
+
+<section class="login" id="login">
+  <img src="../assets/mark.svg" alt="" width="64" height="64">
+  <h1>لوحة درب</h1>
+  <p>ادخل بحساب Google تبع درب لتشوف الحجوزات وتدير المعبر والأسعار.</p>
+  <button class="btn btn-sign" type="button" id="inBtn">ادخل بحساب Google</button>
+  <p class="note stop" id="loginErr" hidden></p>
+</section>
+
+<main id="app" class="wrap" hidden>
+  <nav class="atabs" role="tablist">
+    <button role="tab" data-tab="bookings" aria-selected="true">الحجوزات<span class="cnt" id="newCnt" hidden></span></button>
+    <button role="tab" data-tab="road" aria-selected="false">المعبر والأسعار</button>
+    <button role="tab" data-tab="partners" aria-selected="false">المكاتب<span class="cnt" id="pCnt" hidden></span></button>
+    <button role="tab" data-tab="alerts" aria-selected="false">التنبيهات</button>
+  </nav>
+
+  <section class="pane" data-pane="bookings">
+    <div class="stats">
+      <div class="stat"><b id="sNew">0</b><span>طلبات جديدة</span></div>
+      <div class="stat"><b id="sWait">0</b><span>مؤكدة وبانتظار الدفع</span></div>
+      <div class="stat"><b id="sSoon">0</b><span>رحلات اليوم وبكرا</span></div>
+      <div class="stat"><b id="sComm">0</b><span>عمولة هالشهر (د.أ)</span></div>
+    </div>
+    <div class="bar">
+      <div class="chips" id="stChips">
+        <button type="button" data-st="active" aria-pressed="true">الشغالة</button>
+        <button type="button" data-st="new" aria-pressed="false">جديدة</button>
+        <button type="button" data-st="confirmed" aria-pressed="false">مؤكدة</button>
+        <button type="button" data-st="paid" aria-pressed="false">مدفوعة</button>
+        <button type="button" data-st="onway" aria-pressed="false">عالطريق</button>
+        <button type="button" data-st="done" aria-pressed="false">خلصت</button>
+        <button type="button" data-st="cancelled" aria-pressed="false">ملغية</button>
+        <button type="button" data-st="all" aria-pressed="false">الكل</button>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="search"><input type="search" id="q" placeholder="دوّر برقم الحجز أو الاسم أو الرقم" aria-label="بحث"></div>
+      <select id="kindF" aria-label="النوع"><option value="">رحلات وفنادق</option><option value="trip">رحلات بس</option><option value="hotel">فنادق بس</option></select>
+      <button class="btn btn-sign" type="button" id="newBtn" style="min-height:42px">حجز جديد</button>
+      <button class="btn btn-quiet" type="button" id="csvBtn" style="min-height:42px">نزّل Excel</button>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="pane" data-pane="road" hidden>
+    <div class="sgrid">
+      <div class="scard">
+        <h2>حالة المعبر</h2>
+        <p class="help">بتطلع لكل الناس فوق الموقع وبصفحات الحجوزات. اكبس على الحالة وبتنحفظ على طول.</p>
+        <div class="bstates" id="bStates">
+          <button type="button" class="open" data-b="open"><span class="light open"></span>مفتوح</button>
+          <button type="button" class="busy" data-b="busy"><span class="light busy"></span>ازدحام</button>
+          <button type="button" class="closed" data-b="closed"><span class="light closed"></span>مسكّر</button>
+        </div>
+        <label class="f"><span>ملاحظة صغيرة تحت الحالة</span><input id="bNote" maxlength="160" placeholder="مثلاً: الانتظار عالجهة السورية حوالي ساعتين"></label>
+        <button class="btn btn-quiet" type="button" id="bNoteSave">احفظ الملاحظة</button>
+        <p class="help" id="bWhen"></p>
+      </div>
+      <div class="scard">
+        <h2>إعلان فوق الموقع</h2>
+        <p class="help">إذا في شي لازم كل الناس تعرفه (عطلة عيد، تأخير، عرض). فاضي يعني ما في إعلان.</p>
+        <label class="f"><span>نص الإعلان</span><textarea id="notice" maxlength="240"></textarea></label>
+        <h2 style="margin-top:6px">التواصل والدفع</h2>
+        <label class="f"><span>رقم واتساب الحجوزات (بالصيغة الدولية بلا +)</span><input id="waNum" inputmode="numeric" maxlength="16" style="direction:ltr;text-align:right"></label>
+        <div class="grid2">
+          <label class="f"><span>اسم CliQ المستعار</span><input id="cliqAlias" maxlength="40" style="direction:ltr;text-align:right"></label>
+          <label class="f"><span>الاسم اللي بيطلع للزبون</span><input id="cliqName" maxlength="60"></label>
+        </div>
+      </div>
+      <div class="scard">
+        <h2>الأسعار (تبدأ من)</h2>
+        <p class="help">هي الأسعار اللي بتطلع عالموقع بكلمة «من». السعر النهائي بتحطه إنت بكل حجز.</p>
+        <table class="ptable">
+          <thead><tr><th></th><th>عمّان ← الشام</th><th>الشام ← عمّان</th></tr></thead>
+          <tbody>
+            <tr><td>مقعد بجمس (للشخص)</td><td><input type="number" min="0" data-p="amm-dam.seat"></td><td><input type="number" min="0" data-p="dam-amm.seat"></td></tr>
+            <tr><td>الجمس كلّو (للسيارة)</td><td><input type="number" min="0" data-p="amm-dam.car"></td><td><input type="number" min="0" data-p="dam-amm.car"></td></tr>
+            <tr><td>باص (للشخص)</td><td><input type="number" min="0" data-p="amm-dam.bus"></td><td><input type="number" min="0" data-p="dam-amm.bus"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scard">
+        <h2>نقاط الانطلاق</h2>
+        <p class="help">كل سطر نقطة. أول سطر بيكون الاختيار الأول.</p>
+        <div class="grid2">
+          <label class="f"><span>من عمّان</span><textarea id="pkA" rows="6"></textarea></label>
+          <label class="f"><span>من الشام</span><textarea id="pkD" rows="6"></textarea></label>
+        </div>
+      </div>
+    </div>
+    <div class="bar" style="margin-top:16px"><button class="btn btn-sign" type="button" id="saveSettings">احفظ الإعدادات</button><span class="saved" id="setSaved" hidden>انحفظت</span></div>
+  </section>
+
+  <section class="pane" data-pane="partners" hidden>
+    <p class="help" style="color:var(--muted);margin-top:0">المكاتب اللي سجّلت من صفحة «للمكاتب». المكاتب الموافق عليها بتطلع كاقتراحات لما تأكد حجز.</p>
+    <div class="list" id="pList"></div>
+  </section>
+
+  <section class="pane" data-pane="alerts" hidden>
+    <div class="scard" style="max-width:640px">
+      <h2>تنبيه عالموبايل لكل حجز جديد</h2>
+      <p class="help">التنبيهات بتوصل عتطبيق ntfy المجاني، على نفس الاشتراك اللي عندك لوصّل، وعنوانها بيبلّش بـ «درب». إذا بدك تشترك من موبايل تاني، نزّل ntfy واكبس الزر.</p>
+      <a class="btn btn-quiet" id="ntfySub" href="#">اشترك بالتنبيهات</a>
+      <button class="btn btn-sign" type="button" id="alertTest">ابعت تنبيه تجربة</button>
+      <p class="help" id="alertMsg"></p>
+    </div>
+  </section>
+</main>
+
+<dialog class="sheet" id="bk" aria-labelledby="bkTitle">
+  <div class="sheet-head"><h2 id="bkTitle" style="font-family:var(--ui);font-size:19px"></h2><span class="st" id="bkSt"></span><button class="x" type="button" data-close aria-label="سكّر">×</button></div>
+  <div class="sheet-body" style="display:grid;gap:16px">
+    <div class="flow" id="bkFlow"></div>
+    <div class="bk-grid">
+      <div class="box"><h3>الزبون</h3><div class="kv" id="bkWho"></div></div>
+      <div class="box"><h3 id="bkWhatH">الرحلة</h3><div class="kv" id="bkWhat"></div></div>
+    </div>
+    <div class="box sform">
+      <h3>التأكيد</h3>
+      <div class="grid2">
+        <label class="f"><span id="opLbl">المكتب</span><input id="fOperator" list="opList" maxlength="80"><datalist id="opList"></datalist></label>
+        <label class="f" data-trip><span>موعد الانطلاق</span><input id="fDepart" maxlength="40" placeholder="مثلاً: 6:30 الصبح"></label>
+      </div>
+      <label class="f" data-trip><span>نقطة الانطلاق بالضبط</span><input id="fMeet" maxlength="120"></label>
+      <label class="f" data-trip><span>السائق ورقمه (بيطلع للزبون بعد التأكيد)</span><input id="fDriver" maxlength="80" placeholder="أبو خالد +962 79 555 1234"></label>
+      <div class="grid2">
+        <label class="f"><span id="priceLbl">السعر النهائي (د.أ)</span><input id="fPrice" type="number" min="0" step="0.5"></label>
+        <label class="f"><span id="commLbl">عمولة درب (د.أ)</span><input id="fComm" type="number" min="0" step="0.5"></label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>طريقة الدفع</span><select id="fPay"><option value="cliq">CliQ</option><option value="cash">كاش عند الانطلاق</option></select></label>
+        <label class="chk" style="align-self:end;min-height:42px"><input type="checkbox" id="fPaid">وصل الدفع</label>
+      </div>
+      <label class="f"><span>ملاحظة للزبون (بتطلع بصفحة حجزه)</span><input id="fNote" maxlength="200"></label>
+      <label class="f"><span>ملاحظات داخلية (ما حدا بيشوفها غيرك)</span><textarea id="fInternal" maxlength="1000"></textarea></label>
+    </div>
+    <div class="box">
+      <h3>رسائل واتساب جاهزة</h3>
+      <div class="wa-row" id="bkWa"></div>
+    </div>
+  </div>
+  <div class="sheet-foot"><button class="btn btn-quiet" type="button" data-close>سكّر</button><button class="btn btn-sign" type="button" id="bkSave">احفظ</button></div>
+</dialog>
+
+<dialog class="sheet" id="nb" aria-labelledby="nbTitle">
+  <div class="sheet-head"><h2 id="nbTitle">حجز جديد</h2><button class="x" type="button" data-close aria-label="سكّر">×</button></div>
+  <div class="sheet-body sform">
+    <p class="help" style="color:var(--muted);margin:0">لحجز إجاك عالتلفون أو عالواتساب. بيصيرله رقم حجز وصفحة تتبّع متل حجوزات الموقع.</p>
+    <div class="grid2">
+      <label class="f"><span>النوع</span><select id="nKind"><option value="trip">رحلة</option><option value="hotel">فندق بالشام</option></select></label>
+      <label class="f"><span>اليوم</span><input id="nDate" type="date"></label>
+    </div>
+    <div class="grid2" data-ntrip>
+      <label class="f"><span>الاتجاه</span><select id="nDir"><option value="amm-dam">عمّان ← الشام</option><option value="dam-amm">الشام ← عمّان</option></select></label>
+      <label class="f"><span>الطريقة</span><select id="nType"><option value="seat">مقعد بجمس</option><option value="car">الجمس كلّو</option><option value="bus">باص</option></select></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>كم شخص</span><input id="nPax" type="number" min="1" max="50" value="1"></label>
+      <label class="f" data-nhotel hidden><span>كم ليلة</span><input id="nNights" type="number" min="1" max="60" value="2"></label>
+      <label class="f" data-ntrip><span>الجواز</span><select id="nNat"><option value="jo">أردني</option><option value="sy">سوري</option><option value="other">جنسية تانية</option></select></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>الاسم</span><input id="nName" maxlength="80"></label>
+      <label class="f"><span>الرقم مع مفتاح البلد</span><input id="nPhone" maxlength="24" placeholder="+962 79 123 4567" style="direction:ltr;text-align:right"></label>
+    </div>
+    <div class="grid2" data-ntrip>
+      <label class="f"><span>من</span><input id="nFrom" maxlength="80"></label>
+      <label class="f"><span>لـ</span><input id="nTo" maxlength="80"></label>
+    </div>
+    <label class="f" data-nhotel hidden><span>المنطقة والميزانية</span><input id="nArea" maxlength="80" placeholder="الشام القديمة، بين 30 و60 $"></label>
+    <label class="f"><span>ملاحظات</span><textarea id="nNotes" maxlength="400"></textarea></label>
+  </div>
+  <div class="sheet-foot"><button class="btn btn-quiet" type="button" data-close>سكّر</button><button class="btn btn-sign" type="button" id="nbSave">أضف الحجز</button></div>
+</dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../assets/darb.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DARB, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var FB = { apiKey: 'AIzaSyD69wJg41ws7UW4-vnHv_TxYEyPeUNtsc4', authDomain: 'darb-jo.firebaseapp.com', projectId: 'darb-jo', appId: '1:672750160900:web:5a73529343687871177951' };
+  var ALERT_TOPIC = 'wassel-v2cdbg9arrgbghdqnaww';
+  var SITE = D.SITE_URL;
+
+  var CITY = { 'amm-dam': ['عمّان', 'الشام'], 'dam-amm': ['الشام', 'عمّان'] };
+  var TYPE = { seat: 'مقعد بجمس', car: 'الجمس كلّو', bus: 'باص', hotel: 'فندق بالشام' };
+  var WHEN = { dawn: 'الفجر', morning: 'الصبح', noon: 'الظهر', evening: 'العصر والمسا', any: 'ما بتفرق' };
+  var NAT = { jo: 'أردني', sy: 'سوري', other: 'جنسية تانية' };
+  var APPROVAL = { yes: 'معه موافقة', exempt: 'من الفئات المعفاة', no: 'ما معه موافقة' };
+  var BUDGET = { '<30': 'أقل من 30 $', '30-60': 'بين 30 و60 $', '60-120': 'بين 60 و120 $', '120+': 'أكتر من 120 $' };
+  var ST = { new: 'جديد', confirmed: 'مؤكد', paid: 'مدفوع', onway: 'عالطريق', done: 'خلص', cancelled: 'ملغي' };
+  var ACTIVE = { new: 1, confirmed: 1, paid: 1, onway: 1 };
+
+  var fs = null, auth = null, bookings = [], partners = [], settings = null, unsub = [];
+  var filt = { st: 'active', q: '', kind: '' }, openCode = null;
+
+  /* ---------- sign in ---------- */
+  function start() {
+    if (!window.firebase || !firebase.initializeApp) { $('#loginErr').hidden = false; $('#loginErr').textContent = 'ما قدرنا نحمّل Firebase. تأكد من النت وحدّث الصفحة.'; return; }
+    try { firebase.initializeApp(FB); } catch (e) { }
+    auth = firebase.auth(); fs = firebase.firestore();
+    try { auth.getRedirectResult().catch(function () { }); } catch (e) { }
+    auth.onAuthStateChanged(function (u) {
+      unsub.forEach(function (f) { try { f(); } catch (e) { } }); unsub = [];
+      $('#who').hidden = !u; $('#quickBorder').hidden = !u;
+      if (!u) { $('#login').hidden = false; $('#app').hidden = true; return; }
+      $('#whoName').textContent = u.displayName || u.email || '';
+      listen();
+    });
+  }
+  $('#inBtn').addEventListener('click', function () {
+    $('#loginErr').hidden = true;
+    var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    auth.signInWithPopup(p).catch(function (e) {
+      var c = e && e.code;
+      if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') return auth.signInWithRedirect(p);
+      if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') { $('#loginErr').hidden = false; $('#loginErr').textContent = 'ما زبط الدخول. جرّب كمان مرة.'; }
+    });
+  });
+  $('#outBtn').addEventListener('click', function () { auth.signOut(); });
+  function denied() {
+    $('#app').hidden = true; $('#login').hidden = false; $('#loginErr').hidden = false;
+    $('#loginErr').textContent = 'هالحساب مش حساب درب. اطلع وادخل بالحساب الصح.';
+  }
+
+  /* ---------- live data ---------- */
+  function listen() {
+    var first = true;
+    unsub.push(fs.collection('bookings').orderBy('createdAt', 'desc').limit(2000).onSnapshot(function (snap) {
+      bookings = snap.docs.map(function (d) { var x = d.data() || {}; x.code = x.code || d.id; return x; });
+      if (first) { first = false; $('#login').hidden = true; $('#app').hidden = false; }
+      paintList(); if (openCode && $('#bk').open) paintSheet(true);
+    }, function (e) { if (e && e.code === 'permission-denied') denied(); }));
+    unsub.push(fs.collection('partners').orderBy('createdAt', 'desc').limit(500).onSnapshot(function (snap) {
+      partners = snap.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }); paintPartners();
+    }, function () { }));
+    unsub.push(fs.doc('settings/public').onSnapshot(function (d) {
+      settings = d.exists ? d.data() : {}; paintSettings();
+    }, function () { }));
+  }
+
+  /* ---------- the list ---------- */
+  function ymdAdd(n) { return D.todayYMD(n); }
+  function stOf(b) { return ST[b.status] ? b.status : 'new'; }
+  function money(n, cur) { return n || n === 0 ? D.money(+n, cur) : ''; }
+  function routeTxt(b) { return b.kind === 'hotel' ? 'فندق بالشام' : (CITY[b.dir] ? CITY[b.dir][0] + ' ← ' + CITY[b.dir][1] : ''); }
+  function whatTxt(b) { return b.kind === 'hotel' ? (b.nights || '') + ' ليالي، ' + (b.pax || '') + ' أشخاص، ' + (b.area || '') : TYPE[b.type] + (b.type === 'car' ? '، ' + b.pax + ' ركاب' : ' × ' + b.pax); }
+  function matches(b) {
+    var s = stOf(b);
+    if (filt.st === 'active' && !ACTIVE[s]) return false;
+    if (filt.st !== 'active' && filt.st !== 'all' && s !== filt.st) return false;
+    if (filt.kind && (b.kind || 'trip') !== filt.kind) return false;
+    if (filt.q) {
+      var q = D.digitsLatin(filt.q).trim().toLowerCase(), digits = q.replace(/\D/g, '');
+      var hay = [b.code, b.name].join(' ').toLowerCase();
+      if (hay.indexOf(q) < 0 && !(digits.length >= 3 && String(b.phone || '').replace(/\D/g, '').indexOf(digits) >= 0)) return false;
+    }
+    return true;
+  }
+  function sorted(list) {
+    return list.slice().sort(function (a, b) {
+      var aa = ACTIVE[stOf(a)] ? 0 : 1, bb = ACTIVE[stOf(b)] ? 0 : 1;
+      if (aa !== bb) return aa - bb;
+      if (aa === 0) return (a.date || '').localeCompare(b.date || '') || (a.createdAt || '').localeCompare(b.createdAt || '');
+      return (b.date || '').localeCompare(a.date || '');
+    });
+  }
+  function paintList() {
+    var today = ymdAdd(0), tomorrow = ymdAdd(1), month = today.slice(0, 7);
+    var nNew = 0, nWait = 0, nSoon = 0, comm = 0;
+    bookings.forEach(function (b) {
+      var s = stOf(b);
+      if (s === 'new') nNew++;
+      if (s === 'confirmed' && !b.paid) nWait++;
+      if (ACTIVE[s] && (b.date === today || b.date === tomorrow)) nSoon++;
+      if ((s === 'paid' || s === 'onway' || s === 'done') && (b.date || '').slice(0, 7) === month) comm += +b.commission || 0;
+    });
+    $('#sNew').textContent = nNew; $('#sWait').textContent = nWait; $('#sSoon').textContent = nSoon; $('#sComm').textContent = Math.round(comm * 100) / 100;
+    $('#newCnt').hidden = !nNew; $('#newCnt').textContent = nNew;
+    document.title = (nNew ? '(' + nNew + ') ' : '') + 'لوحة درب';
+    var rows = sorted(bookings.filter(matches));
+    $('#list').innerHTML = rows.length ? rows.map(function (b) {
+      var s = stOf(b), cur = b.currency === 'USD' ? 'USD' : 'JOD';
+      var amt = b.price ? money(b.price, cur) : (b.est ? money(b.est, cur) : '');
+      return '<button type="button" class="row s-' + s + '" data-code="' + D.esc(b.code) + '">' +
+        '<span class="code">' + D.esc(b.code) + '</span>' +
+        '<span class="nm"><b>' + D.esc(b.name || '—') + '</b><span class="num">' + D.esc(b.phone || '') + '</span></span>' +
+        '<span class="tr"><b>' + D.esc(routeTxt(b)) + '</b><span>' + D.esc(D.fmtDate(b.date, { weekday: 'short', day: 'numeric', month: 'short' })) + (b.when && b.kind !== 'hotel' ? '، ' + D.esc(b.depart || WHEN[b.when] || '') : '') + ' · ' + D.esc(whatTxt(b)) + '</span></span>' +
+        '<span class="when-c" style="color:var(--muted);font-size:13px">' + D.esc(b.operator || (b.source === 'darb' ? 'من اللوحة' : '')) + '</span>' +
+        '<span class="amt">' + D.esc(amt) + '<span>' + (b.price ? (b.paid ? 'مدفوع' : b.pay === 'cash' ? 'كاش' : 'لسا') : (b.est ? 'تقريبي' : '')) + '</span></span>' +
+        '<span><span class="st ' + s + '">' + ST[s] + '</span></span></button>';
+    }).join('') : '<p class="empty">ما في حجوزات هون.</p>';
+  }
+  $('#list').addEventListener('click', function (e) { var r = e.target.closest('.row'); if (r) openSheet(r.dataset.code); });
+  $$('#stChips button').forEach(function (b) { b.addEventListener('click', function () { filt.st = b.dataset.st; $$('#stChips button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); paintList(); }); });
+  $('#q').addEventListener('input', function () { filt.q = this.value; paintList(); });
+  $('#kindF').addEventListener('change', function () { filt.kind = this.value; paintList(); });
+
+  /* ---------- one booking ---------- */
+  function find(code) { return bookings.filter(function (b) { return b.code === code; })[0]; }
+  function waNum(p) { var d = D.digitsLatin(p || '').replace(/\D/g, '').replace(/^00/, ''); return d.length >= 8 ? d : ''; }
+  function kv(k, v, html) { return v || v === 0 ? '<span class="k">' + D.esc(k) + '</span><span>' + (html ? v : D.esc(v)) + '</span>' : ''; }
+  function openSheet(code) { openCode = code; paintSheet(false); $('#bk').showModal(); }
+  function paintSheet(live) {
+    var b = find(openCode); if (!b) return;
+    var s = stOf(b), hotel = b.kind === 'hotel', cur = hotel ? 'USD' : 'JOD';
+    $('#bkTitle').textContent = b.code + ' · ' + routeTxt(b);
+    $('#bkSt').className = 'st ' + s; $('#bkSt').textContent = ST[s];
+    var ph = waNum(b.phone);
+    $('#bkWho').innerHTML = kv('الاسم', b.name) +
+      kv('الرقم', ph ? '<a class="num" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">' + D.esc(b.phone) + '</a> · <a href="tel:+' + ph + '">اتصل</a>' : D.esc(b.phone || ''), true) +
+      (hotel ? '' : kv('الجواز', b.nat === 'other' ? (b.natOther || NAT.other) : NAT[b.nat])) +
+      kv('الموافقة', APPROVAL[b.approval]) +
+      kv('وصل', D.fmtWhen(b.createdAt) + (b.source === 'darb' ? ' (من اللوحة)' : ''));
+    $('#bkWhatH').textContent = hotel ? 'الفندق' : 'الرحلة';
+    $('#bkWhat').innerHTML = hotel
+      ? kv('الوصول', D.fmtDate(b.date)) + kv('الليالي', b.nights) + kv('الأشخاص', b.pax) + kv('المنطقة', b.area) + kv('الميزانية', BUDGET[b.budget] || b.budget) + kv('ملاحظات', b.notes)
+      : kv('الاتجاه', routeTxt(b)) + kv('اليوم', D.fmtDate(b.date)) + kv('الوقت', WHEN[b.when]) + kv('الطريقة', whatTxt(b)) + kv('من', b.from) + kv('لـ', b.to) + kv('الشنط', b.bags) + kv('التقريبي', b.est ? money(b.est) : '') + kv('ملاحظات', b.notes);
+    /* the status buttons that make sense from here */
+    var next = { new: [['confirmed', 'أكّد الحجز', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], confirmed: [['paid', 'وصل الدفع', 'btn-sign'], ['onway', 'انطلقوا', 'btn-quiet'], ['cancelled', 'ألغي', 'btn-quiet']], paid: [['onway', 'انطلقوا', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], onway: [['done', 'وصلوا', 'btn-sign']], done: [['onway', 'رجّعه عالطريق', 'btn-quiet']], cancelled: [['new', 'رجّعه جديد', 'btn-quiet']] };
+    if (hotel) next = { new: [['confirmed', 'بعتنا الخيارات', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], confirmed: [['paid', 'تأكد الفندق ودفع', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], paid: [['done', 'خلصت الإقامة', 'btn-sign'], ['cancelled', 'ألغي', 'btn-quiet']], onway: [['done', 'خلصت', 'btn-sign']], done: [['paid', 'رجّعه', 'btn-quiet']], cancelled: [['new', 'رجّعه جديد', 'btn-quiet']] };
+    $('#bkFlow').innerHTML = (next[s] || []).map(function (x) { return '<button type="button" class="btn ' + x[2] + '" data-to="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+    $$('[data-trip]').forEach(function (el) { el.hidden = hotel; });
+    $('#opLbl').textContent = hotel ? 'الفندق' : 'المكتب';
+    $('#priceLbl').textContent = hotel ? 'السعر النهائي ($)' : (b.type === 'car' ? 'السعر النهائي للسيارة (د.أ)' : 'السعر النهائي لكل الركاب (د.أ)');
+    $('#commLbl').textContent = hotel ? 'عمولة درب ($)' : 'عمولة درب (د.أ)';
+    if (!live) {
+      $('#fOperator').value = b.operator || ''; $('#fDepart').value = b.depart || ''; $('#fMeet').value = b.meet || b.from || '';
+      $('#fDriver').value = b.driver || ''; $('#fPrice').value = b.price || (b.est || '') ; $('#fComm').value = b.commission || '';
+      $('#fPay').value = b.pay === 'cash' ? 'cash' : 'cliq'; $('#fPaid').checked = !!b.paid; $('#fNote').value = b.note || ''; $('#fInternal').value = b.internal || '';
+      $('#opList').innerHTML = partners.filter(function (p) { return p.status === 'approved'; }).map(function (p) { return '<option value="' + D.esc(p.office) + '">'; }).join('');
+    }
+    paintWa();
+  }
+  /* what the form says right now, on top of the stored booking */
+  function edited(b) {
+    var price = parseFloat(D.digitsLatin($('#fPrice').value)), comm = parseFloat(D.digitsLatin($('#fComm').value));
+    return Object.assign({}, b, {
+      operator: $('#fOperator').value.trim(), depart: $('#fDepart').value.trim(), meet: $('#fMeet').value.trim(), driver: $('#fDriver').value.trim(),
+      price: price > 0 ? price : null, commission: comm >= 0 ? comm : null, pay: b.kind === 'hotel' ? (b.pay || '') : $('#fPay').value, paid: $('#fPaid').checked,
+      note: $('#fNote').value.trim(), internal: $('#fInternal').value.trim()
+    });
+  }
+  function cliqText() { var c = (settings && settings.cliq) || {}; return c.alias ? c.alias + (c.name ? ' (' + c.name + ')' : '') : ''; }
+  function trackLink(b) { return b.track ? SITE + 'track.html#' + b.track : ''; }
+  function msgs(b) {
+    var hotel = b.kind === 'hotel', cur = hotel ? 'USD' : 'JOD', name = (b.name || '').split(' ')[0] || '', out = [], L;
+    var link = trackLink(b), cliq = cliqText();
+    if (!hotel) {
+      L = ['مرحبا ' + name + '، حجزك مع درب تأكد.', 'رقم الحجز: ' + b.code, 'الرحلة: ' + routeTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، الانطلاق ' + b.depart : ''), 'الطريقة: ' + whatTxt(b)];
+      if (b.meet) L.push('نقطة الانطلاق: ' + b.meet);
+      if (b.operator) L.push('المكتب: ' + b.operator);
+      if (b.driver) L.push('السائق: ' + b.driver);
+      if (b.price) L.push('السعر: ' + money(b.price));
+      if (b.price && !b.paid) L.push(b.pay === 'cash' ? 'الدفع كاش عند الانطلاق.' : (cliq ? 'حوّل ' + money(b.price) + ' CliQ على ' + cliq + ' وابعتلنا صورة الإيصال لنثبّت الحجز.' : 'منبعتلك تفاصيل الدفع.'));
+      L.push('خلّي جوازك معك، وكون بنقطة الانطلاق قبل الموعد بربع ساعة.');
+      if (link) L.push('تفاصيل حجزك: ' + link);
+      out.push(['التأكيد للزبون', L.join('\n'), waNum(b.phone)]);
+      if (b.price && !b.paid && b.pay !== 'cash') out.push(['تذكير بالدفع', ['مرحبا ' + name + '، بخصوص حجز ' + b.code + ': لسا ما وصلنا الدفع.', cliq ? 'حوّل ' + money(b.price) + ' CliQ على ' + cliq + ' لنثبّتلك الحجز.' : 'احكينا لنرتب الدفع.', link ? 'تفاصيل حجزك: ' + link : ''].filter(Boolean).join('\n'), waNum(b.phone)]);
+      var op = ['حجز من درب: ' + b.code, 'الرحلة: ' + routeTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، ' + b.depart : '، ' + (WHEN[b.when] || '')), 'الطريقة: ' + whatTxt(b), 'المسافر: ' + (b.name || '') + ' ' + (b.phone || ''), 'الجواز: ' + (b.nat === 'other' ? (b.natOther || NAT.other) : (NAT[b.nat] || '')) + (b.approval ? '، ' + APPROVAL[b.approval] : ''), 'الشنط: ' + (b.bags || 0), 'من: ' + (b.meet || b.from || ''), 'لـ: ' + (b.to || '')];
+      if (b.notes) op.push('ملاحظات: ' + b.notes);
+      var partner = partners.filter(function (p) { return p.office && p.office === b.operator; })[0];
+      out.push(['التفاصيل للمكتب', op.join('\n'), partner ? waNum(partner.phone) : '']);
+    } else {
+      L = ['مرحبا ' + name + '، بخصوص طلب الفندق ' + b.code + ':'];
+      if (b.operator) L.push('الفندق: ' + b.operator);
+      L.push('الوصول: ' + D.fmtDate(b.date) + '، ' + (b.nights || '') + ' ليالي، ' + (b.pax || '') + ' أشخاص');
+      if (b.price) L.push('السعر: ' + money(b.price, cur));
+      if (b.note) L.push(b.note);
+      if (link) L.push('تفاصيل طلبك: ' + link);
+      out.push(['رسالة للزبون', L.join('\n'), waNum(b.phone)]);
+    }
+    out.push(['رسالة إلغاء', 'مرحبا ' + name + '، انلغى ' + (hotel ? 'طلب الفندق ' : 'حجز ') + b.code + '. إذا دفعت شي منرجعلك ياه. وإذا بدك تحجز من جديد احكينا.', waNum(b.phone)]);
+    return out;
+  }
+  function paintWa() {
+    var b = find(openCode); if (!b) return;
+    $('#bkWa').innerHTML = msgs(edited(b)).map(function (m) {
+      return '<a class="btn ' + (m[0] === 'رسالة إلغاء' ? 'btn-quiet' : 'btn-wa') + '" target="_blank" rel="noopener" href="https://wa.me/' + (m[2] || '') + '?text=' + encodeURIComponent(m[1]) + '">' + D.esc(m[0]) + '</a>';
+    }).join('');
+  }
+  ['#fOperator', '#fDepart', '#fMeet', '#fDriver', '#fPrice', '#fComm', '#fPay', '#fPaid', '#fNote'].forEach(function (s) { $(s).addEventListener('input', paintWa); $(s).addEventListener('change', paintWa); });
+
+  /* what the customer's tracking page shows */
+  function pub(b) {
+    return {
+      code: b.code, kind: b.kind || 'trip', status: stOf(b), dir: b.dir || '', date: b.date || '', type: b.type || '', pax: +b.pax || 0, when: b.when || '',
+      from: b.from || '', to: b.to || '', nights: +b.nights || 0, area: b.area || '', budget: b.budget || '', est: +b.est || 0, currency: b.currency || 'JOD', pay: b.pay || '',
+      price: b.price || null, operator: b.operator || '', depart: b.depart || '', meet: b.meet || '', driver: ACTIVE[stOf(b)] && stOf(b) !== 'new' ? (b.driver || '') : '',
+      paid: !!b.paid, cliq: cliqText(), note: b.note || '', createdAt: b.createdAt || '', updatedAt: new Date().toISOString(), by: 'darb'
+    };
+  }
+  function save(b, extra) {
+    var now = new Date().toISOString(), rec = Object.assign(edited(b), extra || {}, { updatedAt: now });
+    if (extra && extra.status && extra.status !== b.status) rec.history = (b.history || []).concat([{ at: now, status: extra.status, by: 'darb' }]);
+    if (rec.paid && rec.status === 'confirmed') { rec.status = 'paid'; rec.history = (rec.history || b.history || []).concat([{ at: now, status: 'paid', by: 'darb' }]); }
+    delete rec.id;
+    var jobs = [fs.doc('bookings/' + b.code).set(rec, { merge: true })];
+    if (rec.track) jobs.push(fs.doc('track/' + rec.track).set(pub(rec)));
+    return Promise.all(jobs).then(function () { D.toast('انحفظ ' + b.code); }).catch(function () { D.toast('ما انحفظ. تأكد من النت وجرّب كمان مرة.'); });
+  }
+  $('#bkSave').addEventListener('click', function () { var b = find(openCode); if (b) save(b).then(function () { $('#bk').close(); }); });
+  $('#bkFlow').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-to]'); if (!btn) return; var b = find(openCode); if (!b) return;
+    var to = btn.dataset.to, extra = { status: to };
+    if (to === 'paid') { $('#fPaid').checked = true; extra.paid = true; }
+    save(b, extra).then(function () { paintSheet(true); });
+  });
+  $$('dialog [data-close]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
+
+  /* ---------- a booking that came by phone ---------- */
+  $('#newBtn').addEventListener('click', function () { $('#nDate').value = D.todayYMD(1); $('#nb').showModal(); });
+  $('#nKind').addEventListener('change', function () { var h = this.value === 'hotel'; $$('[data-ntrip]').forEach(function (el) { el.hidden = h; }); $$('[data-nhotel]').forEach(function (el) { el.hidden = !h; }); });
+  $('#nbSave').addEventListener('click', function () {
+    var name = $('#nName').value.trim(); if (name.length < 2) { $('#nName').focus(); D.toast('اكتب الاسم'); return; }
+    var kind = $('#nKind').value, now = new Date().toISOString(), code = D.newCode(), tk = D.newToken();
+    var b = { code: code, kind: kind, status: 'new', source: 'darb', createdAt: now, updatedAt: now, history: [{ at: now, status: 'new', by: 'darb' }],
+      dir: kind === 'trip' ? $('#nDir').value : '', date: $('#nDate').value || D.todayYMD(0), type: kind === 'trip' ? $('#nType').value : 'hotel', pax: Math.max(1, +$('#nPax').value || 1),
+      when: kind === 'trip' ? 'any' : '', from: kind === 'trip' ? $('#nFrom').value.trim() : '', to: kind === 'trip' ? $('#nTo').value.trim() : '', bags: 0,
+      nights: kind === 'hotel' ? Math.max(1, +$('#nNights').value || 1) : 0, area: kind === 'hotel' ? $('#nArea').value.trim() : '', budget: '',
+      nat: kind === 'trip' ? $('#nNat').value : '', natOther: '', approval: '', name: name, phone: $('#nPhone').value.trim(), notes: $('#nNotes').value.trim(),
+      pay: kind === 'trip' ? 'cliq' : '', est: 0, unit: 0, currency: kind === 'hotel' ? 'USD' : 'JOD', track: tk };
+    Promise.all([fs.doc('bookings/' + code).set(b), fs.doc('track/' + tk).set(pub(b))]).then(function () {
+      $('#nb').close(); D.toast('انضاف ' + code); ['#nName', '#nPhone', '#nFrom', '#nTo', '#nArea', '#nNotes'].forEach(function (s) { $(s).value = ''; });
+      setTimeout(function () { openSheet(code); }, 300);
+    }).catch(function () { D.toast('ما انحفظ. جرّب كمان مرة.'); });
+  });
+
+  /* ---------- Excel (CSV that Excel opens in Arabic) ---------- */
+  $('#csvBtn').addEventListener('click', function () {
+    var head = ['رقم الحجز', 'الحالة', 'النوع', 'الاتجاه', 'اليوم', 'الطريقة', 'الركاب', 'الاسم', 'الرقم', 'الجواز', 'من', 'لـ', 'المكتب', 'الانطلاق', 'السعر', 'العملة', 'العمولة', 'الدفع', 'مدفوع', 'وصل'];
+    var rows = sorted(bookings.filter(matches)).map(function (b) {
+      return [b.code, ST[stOf(b)], b.kind === 'hotel' ? 'فندق' : 'رحلة', routeTxt(b), b.date, b.kind === 'hotel' ? (b.nights + ' ليالي') : TYPE[b.type], b.pax, b.name, b.phone, NAT[b.nat] || b.natOther || '', b.meet || b.from, b.to || b.area, b.operator, b.depart, b.price || b.est || '', b.currency || 'JOD', b.commission || '', b.pay === 'cash' ? 'كاش' : b.pay ? 'CliQ' : '', b.paid ? 'إي' : 'لأ', (b.createdAt || '').slice(0, 16).replace('T', ' ')];
+    });
+    var csv = '\uFEFF' + [head].concat(rows).map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'darb-bookings-' + D.todayYMD(0) + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+
+  /* ---------- the border, prices and the rest of the public settings ---------- */
+  var BTXT = { open: 'المعبر مفتوح', busy: 'ازدحام عالمعبر', closed: 'المعبر مسكّر' };
+  function paintSettings() {
+    var s = settings || {}, d = D.DEFAULTS, b = s.border || d.border, st = BTXT[b.state] ? b.state : 'open';
+    $$('#bStates button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.b === st ? 'true' : 'false'); });
+    $('#qbLight').className = 'light ' + st; $('#qbText').textContent = BTXT[st];
+    $('#bWhen').textContent = s.border && s.border.at ? 'آخر تحديث ' + D.fmtWhen(s.border.at) : 'لسا ما انحفظت حالة من اللوحة.';
+    if (document.activeElement !== $('#bNote')) $('#bNote').value = (s.border && s.border.note) || '';
+    if (!paintSettings.done) {
+      paintSettings.done = true;
+      $('#notice').value = s.notice || '';
+      $('#waNum').value = s.wa || d.wa;
+      $('#cliqAlias').value = (s.cliq && s.cliq.alias) || ''; $('#cliqName').value = (s.cliq && s.cliq.name) || '';
+      var pr = s.prices || d.prices;
+      $$('[data-p]').forEach(function (i) { var k = i.dataset.p.split('.'); i.value = ((pr[k[0]] || {})[k[1]]) || ((d.prices[k[0]] || {})[k[1]]) || ''; });
+      var pk = s.pickups || d.pickups;
+      $('#pkA').value = (pk['amm-dam'] || d.pickups['amm-dam']).join('\n'); $('#pkD').value = (pk['dam-amm'] || d.pickups['dam-amm']).join('\n');
+    }
+  }
+  function setBorder(state) {
+    var note = $('#bNote').value.trim().slice(0, 160);
+    return fs.doc('settings/public').set({ border: { state: state, note: note, at: new Date().toISOString() } }, { merge: true })
+      .then(function () { D.toast('انحفظت حالة المعبر: ' + BTXT[state]); }).catch(function () { D.toast('ما انحفظت. جرّب كمان مرة.'); });
+  }
+  $('#bStates').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (b) setBorder(b.dataset.b); });
+  $('#bNoteSave').addEventListener('click', function () { setBorder(((settings || {}).border || {}).state || 'open'); });
+  $('#quickBorder').addEventListener('click', function () { $$('.atabs [role="tab"]').forEach(function (t) { if (t.dataset.tab === 'road') t.click(); }); });
+  $('#saveSettings').addEventListener('click', function () {
+    var prices = { 'amm-dam': {}, 'dam-amm': {} };
+    $$('[data-p]').forEach(function (i) { var k = i.dataset.p.split('.'), v = parseFloat(D.digitsLatin(i.value)); prices[k[0]][k[1]] = v > 0 ? v : 0; });
+    function lines(t) { return t.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12); }
+    var wa = D.digitsLatin($('#waNum').value).replace(/\D/g, '');
+    var data = { notice: $('#notice').value.trim().slice(0, 240), wa: wa.length >= 8 ? wa : D.DEFAULTS.wa, cliq: { alias: $('#cliqAlias').value.trim(), name: $('#cliqName').value.trim() }, prices: prices, pickups: { 'amm-dam': lines($('#pkA').value), 'dam-amm': lines($('#pkD').value) } };
+    fs.doc('settings/public').set(data, { merge: true }).then(function () { $('#setSaved').hidden = false; setTimeout(function () { $('#setSaved').hidden = true; }, 2500); D.toast('انحفظت الإعدادات'); })
+      .catch(function () { D.toast('ما انحفظت. جرّب كمان مرة.'); });
+  });
+
+  /* ---------- offices ---------- */
+  var PST = { new: 'جديد', approved: 'موافق', paused: 'موقّف' };
+  var FLEET = { gmc: 'جمسات', sedan: 'صالون', van: 'فانات', bus: 'باصات' };
+  function paintPartners() {
+    var n = partners.filter(function (p) { return (p.status || 'new') === 'new'; }).length;
+    $('#pCnt').hidden = !n; $('#pCnt').textContent = n;
+    $('#pList').innerHTML = partners.length ? partners.map(function (p) {
+      var ph = waNum(p.phone);
+      return '<div class="prow"><div><b>' + D.esc(p.office) + '</b><span>' + D.esc(p.person || '') + ' · ' + D.esc(p.city || '') + (p.license ? ' · ترخيص ' + D.esc(p.license) : '') + '</span></div>' +
+        '<div><span>' + D.esc((p.fleet || []).map(function (f) { return FLEET[f] || f; }).join('، ')) + (p.count ? ' (' + p.count + ')' : '') + '</span><br><span>' + D.esc((p.routes || []).join('، ')) + '</span></div>' +
+        '<div><span>' + D.esc(p.notes || '') + '</span>' + (ph ? '<br><a class="num" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">' + D.esc(p.phone) + '</a>' : '') + '</div>' +
+        '<select data-pid="' + D.esc(p.id) + '" aria-label="حالة المكتب">' + Object.keys(PST).map(function (k) { return '<option value="' + k + '"' + ((p.status || 'new') === k ? ' selected' : '') + '>' + PST[k] + '</option>'; }).join('') + '</select></div>';
+    }).join('') : '<p class="empty">لسا ما سجّل حدا.</p>';
+  }
+  $('#pList').addEventListener('change', function (e) {
+    var sel = e.target.closest('[data-pid]'); if (!sel) return;
+    fs.doc('partners/' + sel.dataset.pid).set({ status: sel.value }, { merge: true }).then(function () { D.toast('انحفظ'); }).catch(function () { D.toast('ما انحفظ'); });
+  });
+
+  /* ---------- alerts ---------- */
+  $('#ntfySub').href = 'ntfy://ntfy.sh/' + ALERT_TOPIC + '?display=' + encodeURIComponent('طلبات وصّل ودرب');
+  $('#alertTest').addEventListener('click', function () {
+    fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: ALERT_TOPIC, title: 'درب · تجربة', message: 'هيك بيوصلك تنبيه الحجز الجديد.', priority: 4, tags: ['oncoming_automobile'] }) })
+      .then(function (r) { $('#alertMsg').textContent = r.ok ? 'انبعت. لازم يوصلك هلّق عالموبايل.' : 'ما انبعت. جرّب كمان مرة.'; })
+      .catch(function () { $('#alertMsg').textContent = 'ما انبعت. تأكد من النت.'; });
+  });
+
+  /* ---------- tabs ---------- */
+  $$('.atabs [role="tab"]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      $$('.atabs [role="tab"]').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      $$('.pane[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== t.dataset.tab; });
+    });
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>
