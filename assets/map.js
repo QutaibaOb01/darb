@@ -1,4 +1,4 @@
-/* درب: the living map. Real geography (the coast, the lakes, the roads), the six cities, the three crossings
+/* عطريقك: the living map. Real geography (the coast, the lakes, the roads), the six cities, the three crossings
    with their lights, cars that drive the routes and wait at a crossing when it is busy or closed, and the
    light of the hour in Amman: dawn, day, dusk or night. */
 (function () {

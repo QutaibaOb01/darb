@@ -1,4 +1,4 @@
-/* درب: the realistic map. NASA satellite imagery of the region (Blue Marble with relief and sea floor by day,
+/* عطريقك: the realistic map. NASA satellite imagery of the region (Blue Marble with relief and sea floor by day,
    the Black Marble city lights by night, blended by where the sun really is over Amman), mountains shaded from
    elevation tiles and lit from the real sun, the twelve routes on their real roads, the three crossings with
    their state, and GMCs, ordinary cars and buses driving the routes, queueing and stopping at the crossings.
@@ -231,9 +231,9 @@
         return [
           { id: 'roads-case', type: 'line', source: 'roads', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': 'rgba(20, 14, 6, .55)', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3, 9, 6, 11, 8] } },
           { id: 'roads', type: 'line', source: 'roads', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#FFF2D2', 'line-width': w } },
-          { id: 'sel-glow', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#FFC629', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 26], 'line-blur': 9, 'line-opacity': .55 } },
+          { id: 'sel-glow', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#FFB627', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 12, 10, 26], 'line-blur': 9, 'line-opacity': .55 } },
           { id: 'sel-case', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 6, 10, 11] } },
-          { id: 'sel-line', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#00704A', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.4, 10, 6.5] } },
+          { id: 'sel-line', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#145E78', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.4, 10, 6.5] } },
           { id: 'sel-flow', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'butt' }, paint: { 'line-color': '#FFFFFF', 'line-opacity': .85, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.4, 10, 2.4], 'line-dasharray': [0, 4, 3] } }
         ];
       }

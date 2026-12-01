@@ -1,4 +1,4 @@
-/* درب: the twelve routes on their real roads. Driving routes over OpenStreetMap (OSRM) through the three crossings,
+/* عطريقك: the twelve routes on their real roads. Driving routes over OpenStreetMap (OSRM) through the three crossings,
    simplified to about 150 m. Each runs from its first city to its second in DARB.ORDER, as [lon, lat].
    Road data © OpenStreetMap contributors (ODbL). */
 (function () {

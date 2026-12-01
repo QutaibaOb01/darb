@@ -1,4 +1,4 @@
-/* درب: what every page shares. The network (six cities, three crossings, Jordan in the middle),
+/* عطريقك: what every page shares. The network (six cities, three crossings, Jordan in the middle),
    the settings the dashboard publishes (crossing status, prices, pickup points, WhatsApp, CliQ),
    the Firestore REST calls the public pages make, and small formatting helpers. */
 (function () {

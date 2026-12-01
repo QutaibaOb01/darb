@@ -1,4 +1,4 @@
-/* درب: a trip while it is on the road, for the traveller's page and for the family's link.
+/* عطريقك: a trip while it is on the road, for the traveller's page and for the family's link.
    Reads the live record (by its secret key) every few seconds, shows who is driving, in what, with which plate
    and for which office, where he is now, how much road is left and roughly when they arrive, and moves the
    driver on the map. No names of travellers, no numbers, no prices: the family's link can be passed around. */
@@ -8,7 +8,7 @@
   var VEH_SIDE = {
     gmc: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21.5v-7c0-1.7 1.1-3.1 2.8-3.5l6.6-1.5L17 3.6C18 2.6 19.3 2 20.7 2H57c2.8 0 5 2.2 5 5v14.5c0 1.4-1.1 2.5-2.5 2.5h-55C3.1 24 2 22.9 2 21.5z"/><path fill="#fff" opacity=".85" d="M13.6 9.8l5.6-5.4h8.6v5.4zM30 4.4h12.5v5.4H30zM44.8 4.4h12.4v5.4H44.8z"/><circle cx="15" cy="24" r="5" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="49" cy="24" r="5" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>',
     car: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21v-3.6c0-1.5 1-2.8 2.5-3.2l9-2.3 6.6-6C21.3 4.7 22.8 4 24.5 4H40c1.6 0 3.1.6 4.2 1.8l5.6 5.9 8.6 1.6c2 .4 3.6 2.2 3.6 4.3V21c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".85" d="M16.6 11.6l5.4-5h7.6v5zM31.8 6.6h7.8c1 0 1.9.4 2.6 1.1l3.6 3.9H31.8z"/><circle cx="14" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="24" r="4.8" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>',
-    bus: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21V5.5C2 3.6 3.6 2 5.5 2H59c1.7 0 3 1.3 3 3v16c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".85" d="M3.8 4.6h4.6v8.6H3.8zM10.4 4.6h6v6.2h-6zM18.2 4.6h6v6.2h-6zM26 4.6h6v6.2h-6zM33.8 4.6h6v6.2h-6zM41.6 4.6h6v6.2h-6zM49.4 4.6h6v6.2h-6z"/><rect x="2" y="13.6" width="60" height="2.4" fill="#FFC629"/><circle cx="13" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="51" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>'
+    bus: '<svg viewBox="0 0 64 30" aria-hidden="true"><path fill="currentColor" d="M2 21V5.5C2 3.6 3.6 2 5.5 2H59c1.7 0 3 1.3 3 3v16c0 1.7-1.3 3-3 3H5c-1.7 0-3-1.3-3-3z"/><path fill="#fff" opacity=".85" d="M3.8 4.6h4.6v8.6H3.8zM10.4 4.6h6v6.2h-6zM18.2 4.6h6v6.2h-6zM26 4.6h6v6.2h-6zM33.8 4.6h6v6.2h-6zM41.6 4.6h6v6.2h-6zM49.4 4.6h6v6.2h-6z"/><rect x="2" y="13.6" width="60" height="2.4" fill="#FFB627"/><circle cx="13" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/><circle cx="51" cy="24" r="4.7" fill="#15191B" stroke="#fff" stroke-width="1.6"/></svg>'
   };
   var STALE = 6 * 60 * 1000;          // no news for six minutes while moving: say so, the signal is weak near the borders
 
@@ -61,7 +61,7 @@
         }
       }
       if (opts.share && L && status !== 'cancelled') {
-        var txt = 'تابعوا رحلتي مع درب ' + D.routeName(L.fromCity, L.toCity) + ': من هالرابط بتشوفوا مين السائق ووين صار وإيمتى بوصل. ' + followUrl(tk);
+        var txt = 'تابعوا رحلتي مع عطريقك ' + D.routeName(L.fromCity, L.toCity) + ': من هالرابط بتشوفوا مين السائق ووين صار وإيمتى بوصل. ' + followUrl(tk);
         h += '<div class="lt-share"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">خلّي أهلك يتابعوا</a>' +
           '<button class="btn btn-quiet" type="button" data-copy="' + D.esc(followUrl(tk)) + '">انسخ الرابط</button></div>';
       }
