@@ -266,6 +266,11 @@
       (ok ? '<div class="vias">' + D.crossingsFor(a, b).map(function (id) { return '<span><i class="light ' + D.cross(id).state + '"></i>' + D.esc(D.CROSSINGS[id].name) + ' ' + D.esc(D.CROSS_TXT[D.cross(id).state]) + '</span>'; }).join('') + '<span>' + D.esc(D.hoursText(m.h)) + '، ' + m.km + ' كم</span></div>' : '');
   }
   function facts(j) {
+    if (j.kind === 'parcel') {
+      var z = D.PARCELS[j.pSize] || {};
+      return '<div class="facts">' + row('المهمة', 'توصيل غرض، مش ركاب') + row('الحجم', (z.name || '') + (z.max ? ' (' + z.max + ')' : '')) + row('الغرض', j.pWhat) +
+        row('منستلمه من', j.from) + row('منسلّمه بـ', j.to) + row('ملاحظات', j.notes) + '<p class="help" style="grid-column:1/-1;margin:4px 0 0">شوف الغرض بعينك قبل ما تاخده، وما تاخد شي مسكّر ما بتعرف شو فيه.</p></div>';
+    }
     var whole = D.TYPES[j.type] && D.TYPES[j.type].whole;
     return '<div class="facts">' + row('الطريقة', typeName(j.type) + (whole ? '، ' + j.pax + ' ركاب' : ' × ' + j.pax)) + row('الشنط', String(j.bags || 0)) +
       row(j.door ? 'من باب البيت' : 'من', j.from) + row(j.door ? 'لباب' : 'لـ', j.to) + row('الجواز', NAT[j.nat] || '') + row('ملاحظات', j.notes) + '</div>';
@@ -286,6 +291,17 @@
         '<a class="btn btn-ghost" href="tel:+' + num + '">اتصل</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + num + '?text=' + encodeURIComponent(waText) + '">واتساب</a></span></div>' : '';
     };
     var me = (profile && profile.name) || j.driverName || '', link = D.SITE_URL + 'follow.html#' + (j.live || '');
+    var parcel = j.kind === 'parcel', rcv = D.waNum(c.family);
+    if (parcel) {
+      var hiS = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق عطريقك، جاي آخد الغرض ' + dayText(j.date) + (j.depart ? ' الساعة ' + j.depart : '') + '. خبّرني وين بالزبط.';
+      var hiR = 'مرحبا ' + (c.pName || '') + '، أنا ' + me + ' سائق عطريقك، معي غرض إلك من ' + (c.name || '') + ' ' + routeOf(j) + '. ' + (j.live ? 'من هالرابط بتشوف وين صرت: ' + link + '. ' : '') + 'بحكيك لما أوصل.';
+      return '<article class="job" id="job-' + D.esc(j.tk) + '" data-tk="' + D.esc(j.tk) + '" data-state="' + s + '">' +
+        head(j, s === 'moving' ? '<span class="chipst go">عالطريق</span>' : '<span class="chipst ok">غرض</span>') + facts(j) +
+        '<div class="contact"><h3>اللي باعت الغرض</h3>' + (c.loading ? '<span>عم نجيب الاسم والرقم…</span>' : (person('', c.name, cust, hiS) || '<span>ما وصلنا رقمه، احكي عطريقك.</span>')) + '</div>' +
+        '<div class="contact"><h3>المستلم</h3>' + (c.loading ? '<span>…</span>' : (person('', c.pName, rcv, hiR) || '<span>ما وصلنا رقم المستلم، احكي عطريقك.</span>')) + '</div>' +
+        (s === 'moving' ? '<div class="share" data-share="' + D.esc(j.tk) + '"><div class="share-info"></div><div class="map" data-map></div><div class="share-foot"></div></div>' : '') +
+        cardActs(j, s) + '</article>';
+    }
     var hiCust = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق عطريقك لرحلتك ' + routeOf(j) + ' ' + dayText(j.date) + (j.depart ? '، الانطلاق ' + j.depart : '') + '. هاد رقمي، احكيني إذا بدك شي.';
     var hiFam = 'مرحبا، أنا ' + me + ' سائق عطريقك، جايب ' + (c.name || 'المسافر') + ' ' + routeOf(j) + '. هلّق ببعتلكم موقعي المباشر هون عالواتساب' + (j.live ? '، ومن هالرابط كمان بتشوفوا وين صرنا وإيمتى منوصل: ' + link : '.');
     var h = '<article class="job" id="job-' + D.esc(j.tk) + '" data-tk="' + D.esc(j.tk) + '" data-state="' + s + '">' +
@@ -298,9 +314,11 @@
       '<ol><li>اكبس الزر، بينفتح الواتساب والرسالة جاهزة. ابعتها.</li><li>بنفس المحادثة: كبسة المشبك 📎 (بالآيفون +) ثم «الموقع».</li><li>اختار «مشاركة الموقع المباشر»، وخلّيها 8 ساعات، وابعت.</li></ol>' +
       ((fam || cust) ? '<a class="btn btn-wa" target="_blank" rel="noopener" data-act="wa-live" href="https://wa.me/' + (fam || cust) + '?text=' + encodeURIComponent(fam ? hiFam : hiCust + (j.live ? ' ومن هالرابط بيتابعوا أهلك الرحلة: ' + link : '')) + '">' + (fam ? 'افتح واتساب ' + famLabel : 'افتح واتساب المسافر') + '</a>' : '') + '</div>';
     if (s === 'moving') h += '<div class="share" data-share="' + D.esc(j.tk) + '"><div class="share-info"></div><div class="map" data-map></div><div class="share-foot"></div></div>';
-    else h += '<div class="acts"><button class="btn btn-go" type="button" data-act="go">انطلقنا</button><p style="margin:0;color:#9FADB4;font-size:14px;text-align:center">بتكبسها لما تتحرك. صفحة الأهل بتبلّش تورجيهم وين صرت.</p></div>';
-    if (s === 'moving') h += '<div class="acts"><button class="btn btn-sign" type="button" data-act="arrive">' + (asking['arr' + j.tk] ? 'متأكد؟ اكبس كمان مرة' : 'وصلنا') + '</button></div>';
-    return h + '</article>';
+    return h + cardActs(j, s) + '</article>';
+  }
+  function cardActs(j, s) {
+    if (s !== 'moving') return '<div class="acts"><button class="btn btn-go" type="button" data-act="go">انطلقنا</button><p style="margin:0;color:#9FADB4;font-size:14px;text-align:center">بتكبسها لما تتحرك. ' + (j.kind === 'parcel' ? 'المستلم بيشوف وين صرت.' : 'صفحة الأهل بتبلّش تورجيهم وين صرت.') + '</p></div>';
+    return '<div class="acts"><button class="btn btn-sign" type="button" data-act="arrive">' + (asking['arr' + j.tk] ? 'متأكد؟ اكبس كمان مرة' : (j.kind === 'parcel' ? 'سلّمت الغرض' : 'وصلنا')) + '</button></div>';
   }
 
   /* ---------- answering ---------- */
@@ -381,6 +399,38 @@
     lastPos = { lat: c.latitude, lng: c.longitude, heading: c.heading != null && !isNaN(c.heading) && c.speed > 1 ? Math.round(c.heading) % 360 : null,
       speed: c.speed != null && !isNaN(c.speed) ? Math.min(120, Math.max(0, +c.speed.toFixed(1))) : null, acc: c.accuracy != null ? Math.min(100000, Math.round(c.accuracy)) : null };
     gpsErr = ''; push(false); paintShare();
+    try { borderWatch(sharing, lastPos); } catch (e) { }
+  }
+  /* ---------- the wait at each crossing, for everyone: within 3 km of the gate he is in the queue;
+     6 km past it on the other side he has crossed. One record per crossing per trip, kept on the phone until sent ---------- */
+  var BW_IN = 3, BW_OUT = 6, BW_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  function borderWatch(j, pos) {
+    if (!j || !pos || !C[j.fromCity] || !C[j.toCity]) return;
+    var cs = D.countriesOn(j.fromCity, j.toCity), now = Date.now();
+    D.crossingsFor(j.fromCity, j.toCity).forEach(function (id) {
+      var X = D.CROSSINGS[id], d = km({ lat: X.lat, lng: X.lon }, pos), key = 'darb-bw-' + j.tk + '-' + id, st = null;
+      try { st = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
+      if (st && st.done) return;
+      var b = X.between, dir = cs.indexOf(b[0]) < cs.indexOf(b[1]) ? b[0] + '>' + b[1] : b[1] + '>' + b[0];
+      function keep() { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { } }
+      function send(state, extra) {
+        var rec = Object.assign({ crossing: id, dir: dir, state: state, enter: st.enter, exit: null, mins: null, job: j.tk, at: now }, extra || {});
+        fs.doc('waits/' + st.id).set(rec).catch(function () { });
+      }
+      if (!st) {
+        if (d > BW_IN) return;
+        st = { id: 'w' + D.rand(16, BW_ABC), enter: now, ping: now }; keep(); send('in');
+        return;
+      }
+      if (d >= BW_OUT) {
+        var mins = Math.round((now - st.enter) / 60000);
+        st.done = true; keep();
+        if (mins >= 5 && mins <= 2880) send('out', { exit: now, mins: mins });
+        return;
+      }
+      /* still in the queue: say so every 20 minutes, so the site knows the car is still waiting */
+      if (now - (st.ping || st.enter) > 20 * 60000) { st.ping = now; keep(); send('in'); }
+    });
   }
   function onErr(e) {
     gpsErr = e.code === 1 ? 'رفضت تعطي الموقع. من إعدادات المتصفح اسمح لهالصفحة بالموقع، وارجع اكبس «انطلقنا».' : e.code === 2 ? 'التلفون مش لاقي الموقع هلّق. شغّل الـGPS.' : 'الموقع عم يتأخر. خلّي الصفحة مفتوحة.';

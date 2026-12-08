@@ -61,6 +61,12 @@
   .empty { text-align: center; padding: 70px 0; }
   .empty h1 { font-size: 40px; }
   .livecard { margin-bottom: 18px; }
+  .ratecard { margin-top: 18px; border: 2px solid var(--lane); }
+  .ratecard h2 { margin: 0 0 6px; font: 800 22px/1.4 var(--display); }
+  .ratecard textarea { min-height: 90px; }
+  .ratecard .rate { margin: 6px 0 12px; }
+  .wxcard { margin-bottom: 18px; display: grid; gap: 6px; }
+  .wxcard .wxline { margin: 0; }
 </style>
 </head>
 <body>
@@ -98,6 +104,7 @@
       <p class="sub" id="sub"></p>
       <div class="tk">
         <div>
+          <section class="wxcard" id="wxCard" hidden></section>
           <section class="livecard" id="liveCard" hidden aria-live="polite"></section>
           <section class="routecard" id="routeCard" hidden>
             <div class="map" id="miniMap"></div>
@@ -107,7 +114,27 @@
             </div>
           </section>
           <ol class="tl" id="tl"></ol>
-          <section class="card"><h2 class="sr">تفاصيل الحجز</h2><div class="facts" id="facts"></div></section>
+          <section class="card"><h2 class="sr">تفاصيل الحجز</h2><div class="facts" id="facts"></div>
+            <div class="calrow" id="calRow" hidden style="margin-top:14px"><button class="btn btn-quiet" type="button" id="icsBtn">ضيف الرحلة عالتقويم</button><a class="btn btn-quiet" id="gcalBtn" target="_blank" rel="noopener">Google Calendar</a></div>
+          </section>
+          <section class="card ratecard" id="rateCard" hidden>
+            <h2>كيف كانت الرحلة؟</h2>
+            <p class="muted">تقييمك بيساعد غيرك يختار، وبيساعدنا نضل نشتغل مع الأحسن.</p>
+            <div id="rateForm">
+              <div class="rate" role="radiogroup" aria-label="التقييم من 5">
+                <input type="radio" name="stars" id="s5" value="5"><label for="s5" title="ممتازة"></label>
+                <input type="radio" name="stars" id="s4" value="4"><label for="s4" title="منيحة كتير"></label>
+                <input type="radio" name="stars" id="s3" value="3"><label for="s3" title="منيحة"></label>
+                <input type="radio" name="stars" id="s2" value="2"><label for="s2" title="مش منيحة"></label>
+                <input type="radio" name="stars" id="s1" value="1"><label for="s1" title="سيئة"></label>
+              </div>
+              <label class="f"><span>بدك تحكي شي؟ <small style="color:var(--muted)">(اختياري)</small></span><textarea id="rComment" maxlength="300" placeholder="السائق، السيارة، الوقت عالحدود…"></textarea></label>
+              <label class="f"><span>اسمك الأول <small style="color:var(--muted)">(اختياري، بيطلع مع التقييم)</small></span><input id="rName" maxlength="30" autocomplete="given-name"></label>
+              <button class="btn btn-sign" type="button" id="rSend">ابعت التقييم</button>
+              <p class="badline" id="rErr" hidden></p>
+            </div>
+            <p class="okline" id="rDone" hidden>شكراً! وصلنا تقييمك.</p>
+          </section>
         </div>
         <aside class="side">
           <section class="card paybox" id="paybox" hidden></section>
@@ -153,7 +180,9 @@
 
   var STEPS = {
     trip: [['new', 'وصل طلبك'], ['confirmed', 'تأكد الحجز'], ['paid', 'الدفع'], ['onway', 'انطلقتوا'], ['done', 'وصلتوا']],
-    hotel: [['new', 'وصل طلبك'], ['confirmed', 'بعتنالك الخيارات'], ['paid', 'تأكد الفندق'], ['done', 'خلصت إقامتك']]
+    hotel: [['new', 'وصل طلبك'], ['confirmed', 'بعتنالك الخيارات'], ['paid', 'تأكد الفندق'], ['done', 'خلصت إقامتك']],
+    parcel: [['new', 'وصل طلبك'], ['confirmed', 'تأكد الإرسال'], ['paid', 'الدفع'], ['onway', 'الغرض عالطريق'], ['done', 'وصل الغرض']],
+    pass: [['new', 'وصل طلبك'], ['confirmed', 'تأكد الاشتراك'], ['paid', 'الاشتراك شغّال'], ['done', 'خلص الشهر']]
   };
   var HEAD = {
     trip: {
@@ -163,6 +192,21 @@
       onway: ['إنتو عالطريق', 'الله معكم. إذا صار شي، احكينا عالواتساب.'],
       done: ['وصلتوا بالسلامة', 'الحمد لله عالسلامة. شكراً إنك سافرت مع عطريقك.'],
       cancelled: ['انلغى الحجز', 'إذا في شي مش واضح أو بدك تحجز من جديد، احكينا.']
+    },
+    parcel: {
+      new: ['وصلنا طلبك', 'عم نرتّب مع سيارة طالعة عالخط، ومنرجعلك عالواتساب بموعد الاستلام والسعر.'],
+      confirmed: ['تأكد الإرسال', 'جهّز الغرض بكيس أو كرتونة، والسائق أو المكتب بيستلمه منك بالموعد.'],
+      paid: ['كل شي جاهز', 'وصلنا الدفع. سلّم الغرض بالموعد ومكانه.'],
+      onway: ['الغرض عالطريق', 'المستلم بيقدر يتابع الرحلة من الرابط اللي وصله.'],
+      done: ['وصل الغرض', 'انسلّم الغرض. شكراً إنك بعتّ مع عطريقك.'],
+      cancelled: ['انلغى الطلب', 'إذا بدك تبعت من جديد، احكينا.']
+    },
+    pass: {
+      new: ['وصلنا طلب الاشتراك', 'منرجعلك عالواتساب بالتأكيد وتفاصيل الدفع.'],
+      confirmed: ['تأكد اشتراكك', 'حوّل قيمة الاشتراك CliQ، وبعدها بيشتغل كودك.'],
+      paid: ['اشتراكك شغّال', 'احجز كل رحلة من الموقع عادي، واكتب كود اشتراكك بخانة الكود.'],
+      done: ['خلص الشهر', 'بدك تجدّد؟ احكينا أو اطلب اشتراك جديد من الموقع.'],
+      cancelled: ['انلغى الاشتراك', 'إذا في شي مش واضح، احكينا.']
     },
     hotel: {
       new: ['وصلنا طلبك', 'عم ندوّرلك عفنادق على قدّ ميزانيتك، ومنبعتلك الخيارات عالواتساب.'],
@@ -186,12 +230,12 @@
     $('#xlist').innerHTML = ids.map(function (id) {
       var x = D.cross(id);
       return '<div class="row" data-state="' + x.state + '"><b><i class="light ' + x.state + '"></i>' + D.esc(D.CROSSINGS[id].name) + '</b><span class="st">' + D.CROSS_LONG[x.state] + '</span>' +
-        (x.note ? '<p class="muted">' + D.esc(x.note) + '</p>' : '') + (x.at ? '<p class="muted">آخر تحديث ' + D.esc(D.fmtWhen(x.at)) + '</p>' : '') + '</div>';
+        (x.note ? '<p class="muted">' + D.esc(x.note) + '</p>' : '') + (D.waitText(id) ? '<span class="waitline">' + D.esc(D.waitText(id)) + '</span>' : '') + (x.at ? '<p class="muted">آخر تحديث ' + D.esc(D.fmtWhen(x.at)) + '</p>' : '') + '</div>';
     }).join('');
   }
   function paint(t) {
-    var kind = t.kind === 'hotel' ? 'hotel' : 'trip', st = HEAD[kind][t.status] ? t.status : 'new';
-    ends = kind === 'trip' ? endsOf(t) : null;
+    var kind = HEAD[t.kind] ? t.kind : 'trip', st = HEAD[kind][t.status] ? t.status : 'new', road = kind === 'trip' || kind === 'parcel';
+    ends = kind !== 'hotel' ? endsOf(t) : null;
     document.title = 'حجز ' + t.code + ' · عطريقك';
     $('#code').textContent = t.code;
     $('#head').textContent = HEAD[kind][st][0];
@@ -212,7 +256,7 @@
       map.select(ends[0], ends[1]);
     }
     /* once a driver has the trip: his name, car and plate, and where he is on the road */
-    var showLive = kind === 'trip' && t.live && st !== 'cancelled' && st !== 'new';
+    var showLive = road && t.live && st !== 'cancelled' && st !== 'new';
     if (showLive && !live) live = D.LiveTrip($('#liveCard'), t.live, { map: map, share: true });
     if (!showLive && live) { live.stop(); live = null; if (map && map.setDriver) map.setDriver(null); }
     $('#liveCard').hidden = !showLive;
@@ -229,6 +273,23 @@
       f += row('المكتب', D.esc(t.operator));
       if (t.plate) f += row('السيارة', D.esc(t.plate));
       if (t.driver) f += row('السائق', D.esc(t.driver).replace(/(\+?\d[\d\s]{6,}\d)/, function (x) { return '<a href="tel:' + x.replace(/\s/g, '') + '" class="num">' + x + '</a>'; }));
+      if (t.pair) f += row(t.leg === 'back' ? 'الذهاب' : 'الرجعة', 'حجز <a class="num" href="track.html#' + D.esc(t.pairTk || '') + '">' + D.esc(t.pair) + '</a>' + (t.rtd ? '، بخصم ذهاب وإياب ' + t.rtd + '%' : ''));
+    } else if (kind === 'parcel') {
+      f += row('الإرسال', D.esc(ends ? D.routeName(ends[0], ends[1]) : ''));
+      f += row('اليوم', D.esc(D.fmtDate(t.date)));
+      if (t.depart) f += row('الاستلام', D.esc(t.depart));
+      if (D.PARCELS[t.pSize]) f += row('الحجم', D.esc(D.PARCELS[t.pSize].name + ' (' + D.PARCELS[t.pSize].max + ')'));
+      f += row('الغرض', D.esc(t.pWhat));
+      f += row('منستلمه من', D.esc(t.meet || t.from));
+      f += row('منسلّمه بـ', D.esc(t.to));
+      f += row('المكتب', D.esc(t.operator));
+      if (t.driver) f += row('السائق', D.esc(t.driver).replace(/(\+?\d[\d\s]{6,}\d)/, function (x) { return '<a href="tel:' + x.replace(/\s/g, '') + '" class="num">' + x + '</a>'; }));
+    } else if (kind === 'pass') {
+      f += row('الاشتراك', D.esc(ends ? D.routeName(ends[0], ends[1]) + ' وبالعكس' : ''));
+      f += row('الرحلات', D.esc((t.plan || '') + ' رحلات بالشهر') + (t.passUsed != null ? '، استعملت ' + D.esc(String(t.passUsed)) : ''));
+      f += row('الشهر', D.esc(/^\d{4}-\d{2}$/.test(t.month || '') ? D.fmtDate(t.month + '-15', { weekday: undefined, day: undefined, month: 'long', year: 'numeric' }) : (t.month || '')));
+      f += row('الطريقة', D.esc(typeName(t.type)));
+      if (st === 'paid') f += row('كود اشتراكك', '<b class="num">' + D.esc(t.code) + '</b> (اكتبه بخانة الكود بكل حجز)');
     } else {
       f += row('المدينة', D.esc(C[t.toCity] ? C[t.toCity].name : 'الشام'));
       f += row('الوصول', D.esc(D.fmtDate(t.date)));
@@ -239,14 +300,22 @@
       f += row('الفندق', D.esc(t.operator));
     }
     var cur = t.currency === 'USD' ? 'USD' : 'JOD';
+    if (t.promo) f += row('الكود', D.esc(t.promo + (t.disc && t.disc < 100 ? '، خصم ' + t.disc + '%' : t.disc >= 100 ? '، من اشتراكك' : '')));
     if (t.price) f += row('السعر', '<b>' + D.esc(D.money(t.price, cur)) + '</b>');
     else if (t.est) f += row('السعر التقريبي', D.esc(D.money(t.est, cur)));
+    if (t.deposit) f += row('العربون', D.esc(D.money(t.deposit)) + (t.depPaid ? ' (وصل)' : ''));
     if (t.note) f += row('ملاحظة', D.esc(t.note));
     $('#facts').innerHTML = f;
 
-    var pb = $('#paybox'), show = kind === 'trip' && t.price && st !== 'cancelled';
+    var pb = $('#paybox'), show = kind !== 'hotel' && t.price && st !== 'cancelled';
     pb.hidden = !show;
-    if (show) {
+    var alias0 = (t.cliq || '').trim(), aliasHtml = alias0 ? '<p class="muted">على الاسم المستعار:</p><div class="alias"><b>' + D.esc(alias0) + '</b><button type="button" id="copyAlias">انسخ</button></div>' : '<p class="muted">منبعتلك اسم الـ CliQ عالواتساب.</p>';
+    var depMode = show && t.deposit && !t.paid;
+    if (show && t.deposit && !t.paid && !t.depPaid) {
+      pb.innerHTML = '<h2>حوّل العربون لتثبّت الحجز</h2><div class="amount">' + D.esc(D.money(t.deposit)) + '</div>' + aliasHtml + '<p class="muted">والباقي ' + D.esc(D.money(Math.max(0, t.price - t.deposit))) + ' ' + (t.pay === 'cash' ? 'كاش عند الانطلاق' : 'CliQ قبل الانطلاق') + '. العربون بيرجع كامل إذا لغيت قبل 24 ساعة أو سكّر المعبر.</p>';
+    } else if (show && t.deposit && !t.paid && t.depPaid) {
+      pb.innerHTML = '<h2>الباقي</h2><div class="amount">' + D.esc(D.money(Math.max(0, t.price - t.deposit))) + '</div><p class="muted">وصلنا العربون ' + D.esc(D.money(t.deposit)) + '، شكراً. الباقي ' + (t.pay === 'cash' ? 'كاش عند الانطلاق.' : 'CliQ قبل الانطلاق.') + '</p>' + (t.pay === 'cash' ? '' : aliasHtml);
+    } else if (show) {
       if (t.paid) pb.innerHTML = '<h2>الدفع</h2><p class="paid"><svg width="24" height="24"><use href="#i-check"/></svg>وصلنا ' + D.esc(D.money(t.price)) + '، شكراً.</p>';
       else if (t.pay === 'cash') pb.innerHTML = '<h2>الدفع</h2><div class="amount">' + D.esc(D.money(t.price)) + '</div><p class="muted">بتدفعهم كاش عند الانطلاق.</p>';
       else {
@@ -257,12 +326,50 @@
         var cb = $('#copyAlias'); if (cb) cb.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(alias) : Promise.reject()).then(function () { D.toast('انتسخ الاسم'); }).catch(function () { D.toast(alias); }); });
       }
     }
+    if (depMode) { var cb2 = $('#copyAlias'); if (cb2 && !cb2.dataset.on) { cb2.dataset.on = 1; cb2.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(alias0) : Promise.reject()).then(function () { D.toast('انتسخ الاسم'); }).catch(function () { D.toast(alias0); }); }); } }
+    /* the phone's calendar: the trip, a day before and two hours before */
+    var calOk = road && st !== 'cancelled' && st !== 'done' && ends;
+    $('#calRow').hidden = !calOk;
+    if (calOk) { cal = calEvent(t); $('#gcalBtn').href = D.gcalLink(cal); }
+    /* after arriving: how was it */
+    var rated = false; try { rated = !!localStorage.getItem('darb-rated-' + tk); } catch (e) { }
+    $('#rateCard').hidden = !(road && st === 'done');
+    $('#rateForm').hidden = rated; $('#rDone').hidden = !rated;
+    paintWx(t);
     paintCrossings();
     var help = 'مرحبا عطريقك، بخصوص حجز ' + t.code;
     $('#helpBtn').href = D.waLink(help); $('#helpTop').dataset.wa = help; $('#helpTop').href = D.waLink(help);
     $('#loading').hidden = true; $('#missing').hidden = true; $('#view').hidden = false;
   }
   D.onSettings(function () { if (last) paintCrossings(); });
+  D.onWaits(function () { if (last) paintCrossings(); }); D.loadWaits();
+  D.onWeather(function () { if (last) paintWx(JSON.parse(last)); }); D.loadWeather();
+  var cal = null;
+  function calEvent(t) {
+    var start = D.tripStart(t.date, t.when, t.depart), m = D.routeMeta(ends[0], ends[1]);
+    return { uid: t.code, start: start, end: start + (m.h[1] || 4) * 36e5, title: (t.kind === 'parcel' ? 'إرسال غرض ' : 'رحلة ') + D.routeName(ends[0], ends[1]) + ' · ' + t.code,
+      desc: 'عطريقك · ' + t.code + (t.meet ? '\nنقطة الانطلاق: ' + t.meet : '') + (t.depart ? '\nالموعد: ' + t.depart : '') + '\nتفاصيل الحجز: ' + D.SITE_URL + 'track.html#' + tk + '\nخلّي جوازك معك وكون قبل الموعد بربع ساعة.', place: t.meet || t.from || '' };
+  }
+  $('#icsBtn').addEventListener('click', function () { if (cal) D.downloadIcs(cal, 'atareeqak-' + cal.uid); });
+  /* snow, fog or storms on the road on the day of the trip */
+  function paintWx(t) {
+    var road = t.kind !== 'hotel' && t.kind !== 'pass', w = road && ends && t.status !== 'done' && t.status !== 'cancelled' ? D.routeWarnings(ends[0], ends[1], t.date) : [];
+    $('#wxCard').hidden = !w.length;
+    $('#wxCard').innerHTML = w.map(function (x) { return '<p class="wxline' + (x.level === 'stop' ? ' stop' : '') + '">' + D.esc(x.text) + '</p>'; }).join('');
+  }
+  /* the rating: once per booking, kept with the booking's secret key */
+  $('#rSend').addEventListener('click', function () {
+    var t = last ? JSON.parse(last) : null, n = +(($('input[name="stars"]:checked') || {}).value || 0), btn = this;
+    if (!t) return;
+    if (!n) { $('#rErr').hidden = false; $('#rErr').textContent = 'اختار عدد النجوم'; return; }
+    $('#rErr').hidden = true; btn.disabled = true;
+    var rec = { code: t.code, kind: t.kind || 'trip', stars: n, comment: $('#rComment').value.trim().slice(0, 300), name: $('#rName').value.trim().slice(0, 30),
+      fromCity: t.fromCity || '', toCity: t.toCity || '', operator: t.operator || '', drvId: t.drvId || '', drvName: t.drvName || '', show: 'new', createdAt: new Date().toISOString() };
+    D.putDoc('reviews', tk, rec).then(function () { done(); D.alertOwner('عطريقك · تقييم ' + n + '/5', t.code + (rec.comment ? ': ' + rec.comment.slice(0, 80) : '')); })
+      .catch(function (e) { if (/http (409|403)/.test(e && e.message)) done(); else { $('#rErr').hidden = false; $('#rErr').textContent = 'ما وصل تقييمك. تأكد من النت وجرّب كمان مرة.'; } })
+      .then(function () { btn.disabled = false; });
+    function done() { try { localStorage.setItem('darb-rated-' + tk, '1'); } catch (e) { } $('#rateForm').hidden = true; $('#rDone').hidden = false; }
+  });
 
   function load() {
     if (!tk || tk.length !== 22) { $('#loading').hidden = true; $('#missing').hidden = false; return; }

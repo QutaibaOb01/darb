@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المكاتب والسائقين · عطريقك</title>
+<meta name="description" content="المكاتب والسائقين اللي بيشتغلوا مع عطريقك بين الأردن وسوريا ولبنان والسعودية: السيارات، عدد الرحلات، وتقييمات المسافرين بعد الوصول.">
+<meta name="theme-color" content="#0D3B4C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..800&family=Kufam:wght@700..900&family=Lalezar&family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/darb.css?v=5">
+<style>
+  main { padding: 40px 0 56px; }
+  h1 { margin: 0 0 8px; font: 400 clamp(36px, 5.6vw, 60px)/1.2 var(--brand); }
+  .sub { color: var(--text-2); max-width: 680px; margin: 0 0 26px; }
+  .pf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .pf { grid-template-columns: 1fr; } }
+  .pcard { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 22px; border-radius: var(--r-l); background: var(--ink); color: #fff; }
+  .pcard .ph { width: 96px; height: 96px; border-radius: 24px; object-fit: cover; background: var(--sign); display: grid; place-items: center; font: 400 48px/1 var(--brand); color: var(--lane); overflow: hidden; }
+  .pcard .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .pcard h2 { margin: 0; font: 900 30px/1.25 var(--display); }
+  .pcard p { margin: 4px 0 0; color: #C8D4DA; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips span { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: 13.5px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  .nums div { padding: 14px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--line-soft); text-align: center; }
+  .nums b { display: block; font: 800 36px/1 var(--led); color: var(--ink); }
+  .nums span { font-size: 13.5px; color: var(--muted); }
+  .about { margin: 0 0 18px; color: var(--text-2); line-height: 1.8; }
+  .dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .dir a { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 14px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--line-soft); text-decoration: none; color: inherit; }
+  .dir a:hover { border-color: var(--sign); }
+  .dir .ph { width: 52px; height: 52px; border-radius: 14px; background: var(--sign-soft); display: grid; place-items: center; font: 400 26px/1 var(--brand); color: var(--sign); overflow: hidden; }
+  .dir .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .dir b { display: block; font: 800 17px/1.3 var(--display); color: var(--ink); }
+  .dir small { color: var(--muted); }
+  .dir h2 { grid-column: 1 / -1; margin: 18px 0 0; font: 800 22px/1.4 var(--display); }
+</style>
+</head>
+<body>
+<div id="sprite"></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="عطريقك، الصفحة الرئيسية"><img class="brand-mark" src="assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">عطريقك</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
+    <nav class="nav" aria-label="الأقسام"><a href="./#book">احجز</a><a href="./#routes">الخطوط والمعابر</a><a href="guide.html">دليل المعابر</a><a href="profile.html" aria-current="page">المكاتب والسائقين</a><a href="partners.html">اشتغل معنا</a></nav>
+    <a class="wa-btn" data-wa="مرحبا عطريقك" href="https://wa.me/962798313778" target="_blank" rel="noopener"><span>احكينا</span></a>
+    <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="one" hidden>
+    <a href="profile.html" style="font-size:14px">← كل المكاتب والسائقين</a>
+    <div class="pf" style="margin-top:14px">
+      <div>
+        <section class="pcard" id="pcard"></section>
+        <div class="nums" id="nums"></div>
+        <p class="about" id="about" hidden></p>
+        <h2 style="font:800 22px/1.4 var(--display);margin:6px 0 12px" id="revTitle">تقييمات المسافرين</h2>
+        <div class="revs" id="revs"></div>
+      </div>
+      <aside class="card">
+        <h2 style="margin:0 0 8px;font:800 20px/1.4 var(--display)">بدك تسافر معهم؟</h2>
+        <p style="color:var(--text-2);margin:0 0 14px">احجز من عطريقك عادي، واكتب بالملاحظات إنك بدك <b id="askName"></b>، ومنحاول نرتبلك معهم إذا عندهم رحلة بيومك.</p>
+        <a class="btn btn-go" href="./#book" style="width:100%">احجز رحلة</a>
+      </aside>
+    </div>
+  </div>
+  <div id="all">
+    <h1>المكاتب والسائقين</h1>
+    <p class="sub">اللي بيشتغلوا مع عطريقك عالخطوط، مع تقييمات المسافرين بعد ما وصلوا. التقييمات بتنكتب من صفحة الحجز بعد الوصول بس، وما حدا بيقدر يقيّم بلا ما يسافر.</p>
+    <div class="dir" id="dir"><p style="color:var(--muted)">عم نجيب القائمة…</p></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><p class="fine" style="margin-top:0;border-top:0;padding-top:0">عطريقك منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. <a href="terms.html">الشروط</a>، <a href="privacy.html">الخصوصية</a>.</p></div></footer>
+<script src="assets/darb.js?v=5"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DARB, $ = function (s) { return document.querySelector(s); };
+  var FLEET = { gmc: 'جمسات', sedan: 'صالون', van: 'فانات', bus: 'باصات' }, VEH = { gmc: 'جمس', car: 'سيارة عادية', bus: 'باص' };
+  var reviews = null;
+  function ph(o) { return o.photo && /^https:\/\//.test(o.photo) ? '<img src="' + D.esc(o.photo) + '" alt="" loading="lazy">' : D.esc((o.name || '؟').trim().charAt(0)); }
+  function since(ymd) { if (!ymd) return ''; var y = +String(ymd).slice(0, 4); return y ? 'معنا من ' + y : ''; }
+  function rateTxt(o) { return +o.rating > 0 ? '★ ' + (+o.rating).toFixed(1) + ' (' + (o.nrev || 0) + ')' : 'لسا ما في تقييمات'; }
+  function list() {
+    var s = D.settings, offs = (s.offices || []).filter(function (o) { return o && o.name; }), drs = (s.drivers || []).filter(function (o) { return o && o.name && o.id; });
+    return { offs: offs, drs: drs };
+  }
+  function paintDir() {
+    var L = list();
+    $('#dir').innerHTML = (L.offs.length ? '<h2>المكاتب</h2>' + L.offs.map(function (o) {
+      return '<a href="#o-' + D.esc(o.id || '') + '"' + (o.id ? '' : ' aria-disabled="true"') + '><span class="ph">' + ph(o) + '</span><span><b>' + D.esc(o.name) + '</b><small>' + D.esc([o.city, rateTxt(o)].filter(Boolean).join(' · ')) + '</small></span></a>';
+    }).join('') : '') + (L.drs.length ? '<h2>السائقين</h2>' + L.drs.map(function (o) {
+      return '<a href="#d-' + D.esc(o.id) + '"><span class="ph">' + ph(o) + '</span><span><b>' + D.esc(o.name) + '</b><small>' + D.esc([VEH[o.veh] || '', o.office || 'سائق عمومي', rateTxt(o)].filter(Boolean).join(' · ')) + '</small></span></a>';
+    }).join('') : '') || '<p style="color:var(--muted)">لسا ما في مكاتب عالموقع.</p>';
+  }
+  function paintOne() {
+    var h = (location.hash || '').slice(1), kind = h.charAt(0), id = h.slice(2), L = list();
+    var o = kind === 'o' ? L.offs.filter(function (x) { return x.id === id; })[0] : kind === 'd' ? L.drs.filter(function (x) { return x.id === id; })[0] : null;
+    $('#one').hidden = !o; $('#all').hidden = !!o;
+    if (!o) { document.title = 'المكاتب والسائقين · عطريقك'; paintDir(); return; }
+    document.title = o.name + ' · عطريقك';
+    var chips = kind === 'o' ? (o.fleet || []).map(function (f) { return FLEET[f]; }).filter(Boolean) : [VEH[o.veh] || '', o.color || ''].filter(Boolean);
+    $('#pcard').innerHTML = '<span class="ph">' + ph(o) + '</span><div><h2>' + D.esc(o.name) + '</h2><p>' + D.esc(kind === 'o' ? (o.city || '') : (o.office ? 'مع ' + o.office : 'سائق عمومي')) + '</p>' +
+      (chips.length ? '<div class="chips">' + chips.map(function (c) { return '<span>' + D.esc(c) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+    $('#nums').innerHTML = '<div><b>' + (+o.trips || 0) + '</b><span>رحلة مع عطريقك</span></div><div><b>' + (+o.rating > 0 ? (+o.rating).toFixed(1) : '–') + '</b><span>' + (+o.rating > 0 ? D.stars(o.rating) : 'تقييم') + '</span></div><div><b>' + (+o.nrev || 0) + '</b><span>تقييم بعد الوصول</span></div>';
+    $('#about').hidden = !o.about; $('#about').textContent = o.about || '';
+    $('#askName').textContent = kind === 'o' ? 'مكتب ' + o.name : o.name;
+    paintRevs(kind, o);
+  }
+  function paintRevs(kind, o) {
+    if (!reviews) { $('#revs').innerHTML = '<p style="color:var(--muted)">عم نجيب التقييمات…</p>'; return; }
+    var mine = reviews.filter(function (r) { return kind === 'o' ? r.operator === o.name : r.drvId === o.id; }).sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+    $('#revTitle').hidden = false;
+    $('#revs').innerHTML = mine.length ? mine.slice(0, 30).map(function (r) {
+      return '<article class="rev">' + D.stars(r.stars) + (r.comment ? '<p>' + D.esc(r.comment) + '</p>' : '') + '<span class="by"><b>' + D.esc(r.name || 'مسافر') + '</b>' +
+        (D.CITIES[r.fromCity] && D.CITIES[r.toCity] ? '<span>' + D.esc(D.routeName(r.fromCity, r.toCity)) + '</span>' : '') + '<span>' + D.esc(D.fmtWhen(r.createdAt)) + '</span></span></article>';
+    }).join('') : '<p style="color:var(--muted)">لسا ما في تقييمات. التقييم بينكتب بعد ما يوصل المسافر.</p>';
+  }
+  D.onSettings(paintOne);
+  window.addEventListener('hashchange', function () { paintOne(); scrollTo(0, 0); });
+  if (D.configured()) D.query('reviews', [['show', 'EQUAL', 'ok']], null, 300).then(function (r) { reviews = r; paintOne(); }).catch(function () { reviews = []; paintOne(); });
+})();
+</script>
+</body>
+</html>
