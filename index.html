@@ -143,11 +143,15 @@
   .b-time small, .b-price small { display: block; margin-top: 6px; font: 400 12.5px/1 var(--ui); color: #8F9EA6; }
   .b-go { font: 600 15px/1 var(--ui); background: var(--sign); color: #fff; border-radius: 12px; padding: 12px 16px; white-space: nowrap; }
   .brow:hover .b-go { background: #00855A; }
+  .brow > .b-goc { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .b-go { display: inline-block; }
+  .sign.picked { animation: picked 1.4s ease-out; }
+  @keyframes picked { 0%, 30% { box-shadow: 0 0 0 4px var(--lane); } 100% { box-shadow: 0 0 0 0 transparent; } }
   .brow.roll > span { animation: roll .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
   @keyframes roll { from { transform: translateY(55%); opacity: 0; clip-path: inset(0 0 100% 0); } to { transform: none; opacity: 1; clip-path: inset(0); } }
   @media (max-width: 760px) {
     .brow { grid-template-columns: 1fr auto; grid-template-areas: "to price" "via via" "time go"; gap: 10px 12px; padding: 16px 10px; }
-    .b-to { grid-area: to; font-size: 30px; } .b-price { grid-area: price; text-align: end; } .b-via { grid-area: via; } .b-time { grid-area: time; font-size: 22px; } .b-go { grid-area: go; }
+    .b-to { grid-area: to; font-size: 30px; } .b-price { grid-area: price; text-align: end; } .b-via { grid-area: via; } .b-time { grid-area: time; font-size: 22px; } .b-goc { grid-area: go; }
   }
   .xcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
   .xcard { border-radius: var(--r-m); padding: 18px 18px 16px; background: var(--ink-2); border: 1px solid rgba(255, 255, 255, .07); display: grid; gap: 8px; align-content: start; }
@@ -1159,7 +1163,7 @@
         '<span class="b-via" style="--i:' + (i + 1) + '">' + crossChips(boardFrom, b, '') + '</span>' +
         '<span class="b-time" style="--i:' + (i + 2) + '"><span class="num">' + m.h[0] + '–' + m.h[1] + '</span><small>ساعات</small></span>' +
         '<span class="b-price" style="--i:' + (i + 3) + '">' + (sp ? '<span class="num">' + sp + '</span>' : '—') + '<small>' + (sp ? 'د.أ للمقعد، من' : 'منبعتلك السعر') + '</small></span>' +
-        '<span class="b-go">احجز<small class="b-page" data-page="' + D.routePage(boardFrom, b) + '">كل شي عن الخط</small></span></button>';
+        '<span class="b-goc"><span class="b-go">احجز</span><span class="b-page" role="link" data-page="' + D.routePage(boardFrom, b) + '">كل شي عن الخط</span></span></button>';
     }).join('');
     $('#boardRows').innerHTML = rows;
   }
@@ -1170,8 +1174,12 @@
   $('#boardRows').addEventListener('click', function (e) {
     var pg = e.target.closest('[data-page]'); if (pg) { location.href = pg.dataset.page; return; }
     var r = e.target.closest('[data-bto]'); if (!r) return;
+    /* the route goes on the booking sign up top: there he picks the day and the vehicle, then books */
     setRoute(boardFrom, r.dataset.bto);
-    $('#book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var f = $('#tripForm');
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    f.classList.remove('picked'); void f.offsetWidth; f.classList.add('picked');
+    D.toast('اخترنا ' + D.routeName(boardFrom, r.dataset.bto) + '. اختار اليوم والطريقة وكمّل الحجز.', 5000);
   });
 
   /* ---------- papers ---------- */
@@ -1571,8 +1579,7 @@
   function putOr(coll, id, rec, newer) {
     D.putDoc(coll, id, rec).catch(function (e) {
       if (!/http 403/.test(e && e.message)) return;
-      var r = {}; Object.keys(rec).forEach(function (k) { if (newer.indexOf(k) < 0) r[k] = rec[k]; });
-      D.putDoc(coll, id, r).catch(function () { });
+      D.putDoc(coll, id, without(rec, newer)).catch(function () { });
     });
   }
   /* the record the family (or whoever receives a parcel) follows: only the trip, no names, no numbers, no prices */
@@ -1581,7 +1588,9 @@
     if (b.kind === 'parcel') return 'مرحبا ' + (b.pName || '').split(' ')[0] + '، بعتلك ' + b.name.split(' ')[0] + ' غرض مع عطريقك ' + D.routeName(b.fromCity, b.toCity) + '. من هالرابط بتشوف وين صار عالطريق، ومين السائق، وإيمتى بيوصل: ' + D.SITE_URL + 'follow.html#' + b.live;
     return 'أنا مسافر مع عطريقك ' + D.routeName(b.fromCity, b.toCity) + ' يوم ' + D.fmtDate(b.date) + '. من هالرابط بتشوفوا وين صرت عالطريق، ومين السائق، وإيمتى بوصل: ' + D.SITE_URL + 'follow.html#' + b.live;
   }
-  var NEWER = ['live', 'family', 'door', 'pin', 'promo', 'disc', 'deposit'].concat(EXTRA, ['pName', 'pPhone']);
+  /* fields the older database rules do not know: a copy without them still gets through if those rules are live */
+  var NEWER = ['promo', 'disc', 'deposit'].concat(EXTRA, ['pName', 'pPhone']);
+  function without(rec, keys) { var r = {}; Object.keys(rec).forEach(function (k) { if (keys.indexOf(k) < 0) r[k] = rec[k]; }); return r; }
   function calEvent(b) {
     var start = D.tripStart(b.date, b.when, ''), m = D.routeMeta(b.fromCity, b.toCity);
     return { uid: b.code, start: start, end: start + (m.h[1] || 4) * 36e5, title: (b.kind === 'parcel' ? 'إرسال غرض ' : 'رحلة ') + D.routeName(b.fromCity, b.toCity) + ' · ' + b.code,
@@ -1596,9 +1605,13 @@
     var legs = [b]; if (b.leg === 'out') legs.push(backLeg(b));
     legs.forEach(function (x) {
       var rec = Object.assign({}, x, { createdAt: now, updatedAt: now, history: [{ at: now, status: 'new', by: 'site' }] });
+      var td = trackDoc(x, now);
+      /* sent as beacons first: they still go out when the phone jumps straight to WhatsApp */
       D.beaconDoc('bookings', x.code, rec);
+      if (x.kind === 'trip' || x.kind === 'hotel') { D.beaconDoc('bookings', x.code, without(rec, NEWER)); D.beaconDoc('track', x.track, without(td, EXTRA)); }
+      D.beaconDoc('track', x.track, td);
       putOr('bookings', x.code, rec, NEWER);
-      putOr('track', x.track, trackDoc(x, now), ['live', 'door'].concat(EXTRA));
+      putOr('track', x.track, td, EXTRA);
       if (x.live) D.putDoc('live', x.live, liveDoc(x, now)).catch(function () { });
     });
     if (!draft.sent) {
