@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /driver.html
+Disallow: /track.html
+Disallow: /follow.html
+Disallow: /account.html
+Sitemap: https://qutaibaob01.github.io/darb/sitemap.xml
