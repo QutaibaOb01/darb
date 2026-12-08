@@ -34,7 +34,7 @@ service cloud.firestore {
     function kindOk(d) {
       return d.kind == 'hotel' ? (d.fromCity == '' && d.toCity in ['dam', 'bey'] && d.route == '' && d.type == 'hotel')
         : d.kind == 'parcel' ? (trip(d.fromCity, d.toCity, d.route) && d.type == 'parcel' && d.get('pSize', '') in ['env', 'small', 'large'])
-        : d.kind == 'pass' ? (trip(d.fromCity, d.toCity, d.route) && d.type in ['gmcSeat', 'carSeat', 'bus'] && num(d.get('plan', 0), 1, 40) && d.code.matches('^P-'))
+        : d.kind == 'pass' ? (trip(d.fromCity, d.toCity, d.route) && d.type in ['gmcSeat', 'carSeat', 'bus'] && num(d.get('plan', 0), 1, 40) && d.code.matches('^P-[A-Z0-9]{4}$'))
         : (trip(d.fromCity, d.toCity, d.route) && d.type in ['gmcSeat', 'gmc', 'carSeat', 'car', 'bus']);
     }
     // a booking exactly as the site sends it, the moment the customer taps send
@@ -44,7 +44,7 @@ service cloud.firestore {
                                'pay', 'est', 'unit', 'currency', 'track', 'live', 'family', 'door', 'pin',
                                'promo', 'disc', 'deposit', 'leg', 'pair', 'pairTk', 'rtd', 'pSize', 'pWhat', 'pName', 'pPhone', 'plan', 'month', 'passOff'])
         && d.code == id && d.status == 'new' && d.source == 'site' && d.kind in ['trip', 'hotel', 'parcel', 'pass']
-        && (d.kind == 'pass' || d.code.matches('^D-')) && kindOk(d) && extras(d)
+        && (d.kind == 'pass' || d.code.matches('^D-[A-Z0-9]{4}$')) && kindOk(d) && extras(d)
         && str(d.get('pName', ''), 80) && str(d.get('pPhone', ''), 24)
         && str(d.offer, 24)
         && d.date is string && d.date.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
