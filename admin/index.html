@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لوحة عطريقك</title>
+<title>لوحة سفّرني</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0D3B4C">
+<meta name="theme-color" content="#1F2A44">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,7 +241,7 @@
 <body>
 <header class="atop">
   <div class="wrap">
-    <a class="brand" href="../" target="_blank"><img class="brand-mark" src="../assets/mark.svg" alt="" width="36" height="36"><span><span class="brand-word">عطريقك</span><span class="brand-sub">اللوحة</span></span></a>
+    <a class="brand" href="../" target="_blank"><img class="brand-mark" src="../assets/mark.svg" alt="" width="36" height="36"><span><span class="brand-word">سفّرني</span><span class="brand-sub">اللوحة</span></span></a>
     <button class="quickb" id="quickBorder" type="button" hidden aria-label="حالة المعابر">
       <span><i class="light" data-q="jaber"></i><span class="nm">جابر</span></span>
       <span><i class="light" data-q="masnaa"></i><span class="nm">المصنع</span></span>
@@ -254,14 +254,14 @@
 <section class="login" id="login">
   <div class="gate">
     <img src="../assets/mark.svg" alt="" width="76" height="76">
-    <h1>لوحة عطريقك</h1>
+    <h1>لوحة سفّرني</h1>
     <p>الحجوزات والسائقين والعروض والمعابر والأسعار، من مكان واحد. للإدارة بس.</p>
     <div class="xl" aria-label="حالة المعابر هلّق">
       <a href="../#routes" data-cross="jaber"><i class="light" data-cross-light></i><b>جابر</b><span data-cross-text>مفتوح</span></a>
       <a href="../#routes" data-cross="masnaa"><i class="light" data-cross-light></i><b>المصنع</b><span data-cross-text>مفتوح</span></a>
       <a href="../#routes" data-cross="omari"><i class="light" data-cross-light></i><b>العمري</b><span data-cross-text>مفتوح</span></a>
     </div>
-    <button class="btn" type="button" id="inBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3zm0 9a2 2 0 0 0-1 3.7V19h2v-2.3A2 2 0 0 0 12 13z"/></svg>ادخل بحساب Google تبع عطريقك</button>
+    <button class="btn" type="button" id="inBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3zm0 9a2 2 0 0 0-1 3.7V19h2v-2.3A2 2 0 0 0 12 13z"/></svg>ادخل بحساب Google تبع سفّرني</button>
     <p class="note stop" id="loginErr" hidden></p>
     <p class="alt">سائق؟ <a href="../driver.html">صفحتك هون</a> · مسافر؟ <a href="../">احجز من الموقع</a></p>
   </div>
@@ -437,7 +437,7 @@
     </div>
     <div class="scard" style="max-width:640px">
       <h2>تنبيه عالموبايل لكل حجز جديد</h2>
-      <p class="help">التنبيهات بتوصل عتطبيق ntfy المجاني، على نفس الاشتراك اللي عندك لوصّل، وعنوانها بيبلّش بـ «عطريقك». إذا بدك تشترك من موبايل تاني، نزّل ntfy واكبس الزر.</p>
+      <p class="help">التنبيهات بتوصل عتطبيق ntfy المجاني، على نفس الاشتراك اللي عندك لوصّل، وعنوانها بيبلّش بـ «سفّرني». إذا بدك تشترك من موبايل تاني، نزّل ntfy واكبس الزر.</p>
       <a class="btn btn-quiet" id="ntfySub" href="#">اشترك بالتنبيهات</a>
       <button class="btn btn-sign" type="button" id="alertTest">ابعت تنبيه تجربة</button>
       <p class="help" id="alertMsg"></p>
@@ -473,7 +473,7 @@
       </div>
       <div class="grid2">
         <label class="f"><span id="priceLbl">السعر النهائي (د.أ)</span><input id="fPrice" type="number" min="0" step="0.5"></label>
-        <label class="f"><span id="commLbl">عمولة عطريقك (د.أ)</span><input id="fComm" type="number" min="0" step="0.5"></label>
+        <label class="f"><span id="commLbl">عمولة سفّرني (د.أ)</span><input id="fComm" type="number" min="0" step="0.5"></label>
       </div>
       <div class="grid2">
         <label class="f"><span>طريقة الدفع</span><select id="fPay"><option value="cliq">CliQ</option><option value="cash">كاش عند الانطلاق</option></select></label>
@@ -648,7 +648,7 @@
   $('#outBtn').addEventListener('click', function () { auth.signOut(); });
   function denied() {
     $('#app').hidden = true; $('#login').hidden = false; $('#loginErr').hidden = false;
-    $('#loginErr').textContent = 'هالحساب مش حساب عطريقك. اطلع وادخل بالحساب الصح.';
+    $('#loginErr').textContent = 'هالحساب مش حساب سفّرني. اطلع وادخل بالحساب الصح.';
   }
 
   /* ---------- live data ---------- */
@@ -743,7 +743,7 @@
     });
     $('#sNew').textContent = nNew; $('#sWait').textContent = nWait; $('#sSoon').textContent = nSoon; $('#sComm').textContent = Math.round(comm * 100) / 100;
     $('#newCnt').hidden = !nNew; $('#newCnt').textContent = nNew;
-    document.title = (nNew ? '(' + nNew + ') ' : '') + 'لوحة عطريقك';
+    document.title = (nNew ? '(' + nNew + ') ' : '') + 'لوحة سفّرني';
     var rows = sorted(bookings.filter(matches));
     $('#list').innerHTML = rows.length ? rows.map(function (b) {
       var s = stOf(b), cur = b.currency === 'USD' ? 'USD' : 'JOD';
@@ -803,7 +803,7 @@
     $('#fDepRow').hidden = !(+b.deposit > 0);
     $('#opLbl').textContent = hotel ? 'الفندق' : 'المكتب';
     $('#priceLbl').textContent = hotel ? 'السعر النهائي ($)' : (b.type === 'car' ? 'السعر النهائي للسيارة (د.أ)' : 'السعر النهائي لكل الركاب (د.أ)');
-    $('#commLbl').textContent = hotel ? 'عمولة عطريقك ($)' : 'عمولة عطريقك (د.أ)';
+    $('#commLbl').textContent = hotel ? 'عمولة سفّرني ($)' : 'عمولة سفّرني (د.أ)';
     if (!live) {
       $('#fOperator').value = b.operator || ''; $('#fDepart').value = b.depart || ''; $('#fMeet').value = b.meet || b.from || '';
       $('#fDriver').value = b.driver || ''; $('#fPlate').value = b.plate || ''; $('#fPrice').value = b.price || (b.est || ''); $('#fComm').value = b.commission || '';
@@ -864,14 +864,14 @@
       return b.pay === 'cash' ? 'الدفع كاش عند الانطلاق.' : (cliq ? 'حوّل ' + money(+b.deposit > 0 ? Math.max(0, b.price - b.deposit) : b.price) + ' CliQ على ' + cliq + ' وابعتلنا صورة الإيصال لنثبّت الحجز.' : 'منبعتلك تفاصيل الدفع.');
     };
     if (b.kind === 'pass') {
-      L = ['مرحبا ' + name + '، اشتراكك الشهري مع عطريقك ' + (s === 'paid' ? 'صار شغّال.' : 'تأكد.'), 'رقم الاشتراك: ' + b.code, 'الخط: ' + routeTxt(b).replace('اشتراك: ', '') + ' وبالعكس', 'الباقة: ' + (b.plan || '') + ' رحلات بشهر ' + monthTxt(b.month) + '، ' + typeName(b.type)];
+      L = ['مرحبا ' + name + '، اشتراكك الشهري مع سفّرني ' + (s === 'paid' ? 'صار شغّال.' : 'تأكد.'), 'رقم الاشتراك: ' + b.code, 'الخط: ' + routeTxt(b).replace('اشتراك: ', '') + ' وبالعكس', 'الباقة: ' + (b.plan || '') + ' رحلات بشهر ' + monthTxt(b.month) + '، ' + typeName(b.type)];
       if (b.price) L.push('السعر: ' + money(b.price));
       if (b.price && !b.paid) L.push(cliq ? 'حوّل ' + money(b.price) + ' CliQ على ' + cliq + ' وابعتلنا صورة الإيصال لنشغّل الاشتراك.' : 'منبعتلك تفاصيل الدفع.');
       L.push('كل رحلة بتحجزها من الموقع عادي، وبتكتب كود اشتراكك ' + b.code + ' بخانة الكود.');
       if (link) L.push('تفاصيل اشتراكك: ' + link);
       out.push([s === 'paid' ? 'الاشتراك شغّال' : 'التأكيد للزبون', L.join('\n'), waNum(b.phone)]);
     } else if (!hotel) {
-      L = ['مرحبا ' + name + '، ' + (parcel ? 'طلب إرسال الغرض' : 'حجزك') + ' مع عطريقك تأكد.', 'رقم الحجز: ' + b.code, (parcel ? 'الإرسال: ' : 'الرحلة: ') + routeTxt(b).replace('غرض: ', ''), 'عبر: ' + viaTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? (parcel ? '، الاستلام ' : '، الانطلاق ') + b.depart : ''), (parcel ? 'الغرض: ' : 'الطريقة: ') + whatTxt(b)];
+      L = ['مرحبا ' + name + '، ' + (parcel ? 'طلب إرسال الغرض' : 'حجزك') + ' مع سفّرني تأكد.', 'رقم الحجز: ' + b.code, (parcel ? 'الإرسال: ' : 'الرحلة: ') + routeTxt(b).replace('غرض: ', ''), 'عبر: ' + viaTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? (parcel ? '، الاستلام ' : '، الانطلاق ') + b.depart : ''), (parcel ? 'الغرض: ' : 'الطريقة: ') + whatTxt(b)];
       if (b.meet) L.push((parcel ? 'وين منستلمه: ' : 'نقطة الانطلاق: ') + b.meet);
       if (parcel && b.pName) L.push('المستلم: ' + b.pName + (b.to ? '، ' + b.to : ''));
       if (b.operator) L.push('المكتب: ' + b.operator);
@@ -884,8 +884,8 @@
       if (link) L.push('تفاصيل حجزك: ' + link);
       out.push(['التأكيد للزبون', L.join('\n'), waNum(b.phone)]);
       if (b.price && !b.paid && b.pay !== 'cash' || (+b.deposit > 0 && !b.depPaid && !b.paid && b.price)) out.push(['تذكير بالدفع', ['مرحبا ' + name + '، بخصوص حجز ' + b.code + ': لسا ما وصلنا ' + (+b.deposit > 0 && !b.depPaid ? 'العربون.' : 'الدفع.'), payLine() || 'احكينا لنرتب الدفع.', link ? 'تفاصيل حجزك: ' + link : ''].filter(Boolean).join('\n'), waNum(b.phone)]);
-      if (parcel && waNum(b.pPhone)) out.push(['للمستلم', ['مرحبا ' + (b.pName || '').split(' ')[0] + '، في غرض جاييك من ' + (b.name || '') + ' مع عطريقك ' + routeTxt(b).replace('غرض: ', '') + ' يوم ' + D.fmtDate(b.date) + '.', b.driver ? 'السائق: ' + b.driver : '', b.live ? 'من هالرابط بتتابع وين صار: ' + SITE + 'follow.html#' + b.live : '', 'السائق بيتصل فيك لما يوصل.'].filter(Boolean).join('\n'), waNum(b.pPhone)]);
-      var op = [(parcel ? 'غرض من عطريقك: ' : 'حجز من عطريقك: ') + b.code, (parcel ? 'الإرسال: ' : 'الرحلة: ') + routeTxt(b).replace('غرض: ', '') + ' (عبر ' + viaTxt(b) + ')', 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، ' + b.depart : '، ' + (WHEN[b.when] || '')), (parcel ? 'الغرض: ' : 'الطريقة: ') + whatTxt(b), (parcel ? 'اللي بعته: ' : 'المسافر: ') + (b.name || '') + ' ' + (b.phone || '')];
+      if (parcel && waNum(b.pPhone)) out.push(['للمستلم', ['مرحبا ' + (b.pName || '').split(' ')[0] + '، في غرض جاييك من ' + (b.name || '') + ' مع سفّرني ' + routeTxt(b).replace('غرض: ', '') + ' يوم ' + D.fmtDate(b.date) + '.', b.driver ? 'السائق: ' + b.driver : '', b.live ? 'من هالرابط بتتابع وين صار: ' + SITE + 'follow.html#' + b.live : '', 'السائق بيتصل فيك لما يوصل.'].filter(Boolean).join('\n'), waNum(b.pPhone)]);
+      var op = [(parcel ? 'غرض من سفّرني: ' : 'حجز من سفّرني: ') + b.code, (parcel ? 'الإرسال: ' : 'الرحلة: ') + routeTxt(b).replace('غرض: ', '') + ' (عبر ' + viaTxt(b) + ')', 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، ' + b.depart : '، ' + (WHEN[b.when] || '')), (parcel ? 'الغرض: ' : 'الطريقة: ') + whatTxt(b), (parcel ? 'اللي بعته: ' : 'المسافر: ') + (b.name || '') + ' ' + (b.phone || '')];
       if (parcel) op.push('المستلم: ' + (b.pName || '') + ' ' + (b.pPhone || ''));
       else { op.push('الجواز: ' + (b.nat === 'other' ? (b.natOther || NAT.other) : (NAT[b.nat] || '')) + (b.approval ? '، ' + APPROVAL[b.approval] : '')); op.push('الشنط: ' + (b.bags || 0)); }
       op.push('من: ' + (b.meet || b.from || '')); op.push('لـ: ' + (b.to || ''));
@@ -1005,12 +1005,12 @@
   }
   function jobText(b, d, tk) {
     var first = (d.name || '').split(' ')[0];
-    return ['مرحبا ' + first + '، عندك رحلة من عطريقك إذا بتقدر:', 'الرحلة: ' + routeTxt(b) + ' (عبر ' + viaTxt(b) + ')',
+    return ['مرحبا ' + first + '، عندك رحلة من سفّرني إذا بتقدر:', 'الرحلة: ' + routeTxt(b) + ' (عبر ' + viaTxt(b) + ')',
       'اليوم: ' + D.fmtDate(b.date) + '، ' + ($('#fDepart').value.trim() || b.depart || WHEN[b.when] || ''), 'الطريقة: ' + whatTxt(b) + (b.door ? '، من باب البيت للباب' : ''), 'الشنط: ' + (b.bags || 0),
       'من: ' + ($('#fMeet').value.trim() || b.meet || b.from || '') + (b.to ? '، لـ: ' + b.to : ''), '', 'ردّ بكبسة (بقبل أو بعتذر) من صفحتك، بحساب Google اللي سجّلناه إلك: ' + SITE + 'driver.html#' + tk].join('\n');
   }
   function detailsText(b, a) {
-    return ['تأكيد رحلة ' + b.code + ' من عطريقك', 'الرحلة: ' + routeTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، الانطلاق ' + b.depart : ''),
+    return ['تأكيد رحلة ' + b.code + ' من سفّرني', 'الرحلة: ' + routeTxt(b), 'اليوم: ' + D.fmtDate(b.date) + (b.depart ? '، الانطلاق ' + b.depart : ''),
       'المسافر: ' + (b.name || '') + ' ' + (b.phone || ''), 'الطريقة: ' + whatTxt(b) + (b.door ? '، من باب البيت للباب' : ''), 'الشنط: ' + (b.bags || 0), 'من: ' + (b.meet || b.from || ''), 'لـ: ' + (b.to || '')]
       .concat(b.door && b.pin ? ['موقع البيت: https://maps.google.com/?q=' + b.pin] : []).concat(b.notes ? ['ملاحظات: ' + b.notes] : []).join('\n');
   }
@@ -1077,7 +1077,7 @@
     delete choice[b.code];
     return writeJob(b, d, tk, 'pending').then(function (lv) {
       return save(b, { live: lv, assign: { id: d.id, name: d.name, phone: d.phone || '', plate: d.plate || '', veh: d.veh, status: 'sent', tk: tk, at: now } });
-    }).catch(function (e) { D.toast(e && e.code === 'permission-denied' ? 'Firebase رفض: لازم تنشر قواعد عطريقك الجديدة (darb-firestore.rules) أول، وبعدها ابعت الرحلة.' : 'ما انبعتت الرحلة. جرّب كمان مرة.', 9000); });
+    }).catch(function (e) { D.toast(e && e.code === 'permission-denied' ? 'Firebase رفض: لازم تنشر قواعد سفّرني الجديدة (darb-firestore.rules) أول، وبعدها ابعت الرحلة.' : 'ما انبعتت الرحلة. جرّب كمان مرة.', 9000); });
   }
   function acceptDriver(b, d, fromJob) {
     var now = new Date().toISOString(), tk = (b.assign && b.assign.id === d.id && b.assign.tk) || '';
@@ -1227,7 +1227,7 @@
     $('#oCnt').hidden = !live; $('#oCnt').textContent = live;
     $('#oList').innerHTML = list.length ? list.map(function (o) {
       var st = offerState(o), on = st === 'عالموقع هلّق', t = D.TYPES[o.type] || {};
-      var share = 'عرض لحظة أخيرة من عطريقك: ' + D.routeName(o.from, o.to) + '، ' + D.fmtDate(o.date) + ' ' + D.fmtClock(o.time) + '، ' + (t.name || '') + ' بـ' + o.price + ' د.أ ' + (t.per || '') + '. احجز من هون: ' + offerLink(o);
+      var share = 'عرض لحظة أخيرة من سفّرني: ' + D.routeName(o.from, o.to) + '، ' + D.fmtDate(o.date) + ' ' + D.fmtClock(o.time) + '، ' + (t.name || '') + ' بـ' + o.price + ' د.أ ' + (t.per || '') + '. احجز من هون: ' + offerLink(o);
       return '<article class="ocard' + (on ? '' : ' off') + '" data-oid="' + D.esc(o.id) + '"><h3><i style="background:' + D.tripColor(o.from, o.to) + '"></i>' + D.esc(D.routeName(o.from, o.to)) + '</h3>' +
         '<span class="meta">' + D.esc(D.fmtDate(o.date)) + '، ' + D.esc(D.fmtClock(o.time)) + ' · ' + D.esc(t.name || '') + '</span>' +
         '<div class="big"><b>' + D.esc(String(o.price)) + '</b><span class="meta">د.أ ' + D.esc(t.per || '') + '</span>' + (+o.was > +o.price ? '<s>' + D.esc(String(o.was)) + '</s>' : '') + '</div>' +
@@ -1466,7 +1466,7 @@
       seenWaiting = keys;
     }
     $('#inCnt').hidden = !n; $('#inCnt').textContent = n;
-    document.title = (n ? '(' + n + ') ' : '') + 'لوحة عطريقك';
+    document.title = (n ? '(' + n + ') ' : '') + 'لوحة سفّرني';
     function grp(title, list, card) { return list.length ? '<section class="ingrp"><h2>' + title + '<span class="n">' + list.length + '</span></h2><div class="icards">' + list.map(card).join('') + '</div></section>' : ''; }
     $('#inbox').innerHTML = n ? grp('حجوزات جديدة', wb, bookingCard) + grp('سائقين بدهم يشتغلوا معك', wd, driverCard) + grp('مكاتب بدها تنضم', wo, officeCard)
       : '<p class="inempty">ما في شي بيستنى موافقتك هلّق. أول ما يوصل حجز أو سائق أو مكتب، بينزل هون لحاله.</p>';
@@ -1641,7 +1641,7 @@
       : offer ? 'في عرض هلّق ' + r + ' يوم ' + D.fmtDate(offer.date) + ' بـ' + offer.price + ' د.أ. احجز من هون: ' + offerLink(offer)
       : n.kind === 'seat' ? 'في مقاعد ' + r + (n.date ? ' يوم ' + D.fmtDate(n.date) : '') + '. احجز من هون: ' + SITE
       : 'في عروض جديدة ' + r + '. شوفها من هون: ' + SITE;
-    return 'مرحبا ' + first + '، معك عطريقك. طلبت ننبّهك ' + (NKIND[n.kind] || '') + '. ' + body;
+    return 'مرحبا ' + first + '، معك سفّرني. طلبت ننبّهك ' + (NKIND[n.kind] || '') + '. ' + body;
   }
   function paintAlerts() {
     var open = alerts.filter(function (n) { return n.status !== 'done'; });
@@ -1726,9 +1726,9 @@
   });
 
   /* ---------- alerts ---------- */
-  $('#ntfySub').href = 'ntfy://ntfy.sh/' + ALERT_TOPIC + '?display=' + encodeURIComponent('طلبات وصّل وعطريقك');
+  $('#ntfySub').href = 'ntfy://ntfy.sh/' + ALERT_TOPIC + '?display=' + encodeURIComponent('طلبات وصّل وسفّرني');
   $('#alertTest').addEventListener('click', function () {
-    fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: ALERT_TOPIC, title: 'عطريقك · تجربة', message: 'هيك بيوصلك تنبيه الحجز الجديد.', priority: 4, tags: ['oncoming_automobile'] }) })
+    fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: ALERT_TOPIC, title: 'سفّرني · تجربة', message: 'هيك بيوصلك تنبيه الحجز الجديد.', priority: 4, tags: ['oncoming_automobile'] }) })
       .then(function (r) { $('#alertMsg').textContent = r.ok ? 'انبعت. لازم يوصلك هلّق عالموبايل.' : 'ما انبعت. جرّب كمان مرة.'; })
       .catch(function () { $('#alertMsg').textContent = 'ما انبعت. تأكد من النت.'; });
   });
