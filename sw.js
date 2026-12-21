@@ -1,7 +1,7 @@
 /* سفّرني بدون نت: the pages and their files stay on the phone, and so do the last crossing states and the last
    copy of every booking page that was opened. At the border, where the signal drops, the traveller still has
    his booking, the driver's number and the papers guide. Online, everything is fetched fresh first. */
-var V = 'atareeqak-v1', DATA = 'atareeqak-data-v1', LIBS = 'atareeqak-libs-v1';
+var V = 'saffirni-v2', DATA = 'atareeqak-data-v1', LIBS = 'atareeqak-libs-v1';
 var CORE = ['./', 'index.html', 'track.html', 'follow.html', 'guide.html', 'profile.html', 'terms.html', 'privacy.html',
   'assets/darb.css?v=5', 'assets/darb.js?v=5', 'assets/map.js?v=5', 'assets/roads.js?v=5', 'assets/live-map.js?v=5', 'assets/live-trip.js?v=5',
   'assets/icons.svg', 'assets/mark.svg', 'favicon.svg', 'icon-192.png', 'manifest.webmanifest'];
