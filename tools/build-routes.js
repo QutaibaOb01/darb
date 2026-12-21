@@ -24,7 +24,7 @@ function page(a, b) {
   const k = D.routeKey(a, b), m = D.routeMeta(a, b), xs = D.crossingsFor(a, b), P = D.DEFAULTS.prices[k] || {}, PP = D.DEFAULTS.parcelPrices[k] || {};
   const via = xs.map(id => D.CROSSINGS[id].name).join(' ثم '), hours = D.hoursText(m.h), dest = C[b].country;
   const types = D.TYPE_ORDER.filter(t => +P[t] > 0), seat = Math.min(...['gmcSeat', 'carSeat', 'bus'].map(t => +P[t]).filter(v => v > 0));
-  const title = 'سفر ' + fromName(a) + ' ' + toName(b) + ' براً: السعر والمعبر والمدة · عطريقك';
+  const title = 'سفر ' + fromName(a) + ' ' + toName(b) + ' براً: السعر والمعبر والمدة · سفّرني';
   const desc = fromName(a) + ' ' + toName(b) + ' بـ' + hours + ' عبر ' + via + '، ' + m.km + ' كم. ' + types.map(t => D.TYPES[t].name + ' من ' + P[t] + ' د.أ').join('، ') + '. حالة المعبر هلّق والأوراق المطلوبة، واحجز عالواتساب.';
   const url = SITE + D.routePage(a, b), back = D.routePage(b, a).replace('routes/', '');
   const papers = D.PAPERS[dest] || {};
@@ -38,7 +38,7 @@ function page(a, b) {
     ['بقدر أبعت غرض ' + fromName(a) + ' ' + toName(b) + '؟', 'إي. ظرف من ' + PP.env + ' د.أ، غرض صغير من ' + PP.small + ' د.أ، شنتة أو كرتونة من ' + PP.large + ' د.أ. المستلم بيوصله رابط يتابع فيه الغرض عالطريق.']
   ];
   const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'عطريقك', item: SITE }, { '@type': 'ListItem', position: 2, name: D.routeName(a, b), item: url }] }];
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'سفّرني', item: SITE }, { '@type': 'ListItem', position: 2, name: D.routeName(a, b), item: url }] }];
   const others = routes.filter(r => r[0] === a && r[1] !== b).map(r => '<li><a href="' + D.routePage(r[0], r[1]).replace('routes/', '') + '">' + esc(fromName(r[0]) + ' ' + toName(r[1])) + '</a></li>').join('');
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -48,9 +48,9 @@ function page(a, b) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#0D3B4C">
+<meta name="theme-color" content="#1F2A44">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(fromName(a) + ' ' + toName(b) + ' براً · عطريقك')}">
+<meta property="og:title" content="${esc(fromName(a) + ' ' + toName(b) + ' براً · سفّرني')}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}og.png">
 <meta property="og:url" content="${url}">
@@ -102,14 +102,14 @@ function page(a, b) {
 <div id="sprite"></div>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="../" aria-label="عطريقك، الصفحة الرئيسية"><img class="brand-mark" src="../assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">عطريقك</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
+    <a class="brand" href="../" aria-label="سفّرني، الصفحة الرئيسية"><img class="brand-mark" src="../assets/mark.svg" alt="" width="40" height="40"><span><span class="brand-word">سفّرني</span><span class="brand-sub">سفر بري، والأردن بالنص</span></span></a>
     <nav class="nav" aria-label="الأقسام"><a href="../#book">احجز</a><a href="../#routes">الخطوط والمعابر</a><a href="../guide.html">دليل المعابر</a><a href="../profile.html">المكاتب والسائقين</a><a href="../partners.html">اشتغل معنا</a></nav>
-    <a class="wa-btn" data-wa="مرحبا عطريقك، بدي أسأل عن ${esc(D.routeName(a, b))}" href="https://wa.me/${D.DEFAULTS.wa}" target="_blank" rel="noopener"><span>احكينا</span></a>
+    <a class="wa-btn" data-wa="مرحبا سفّرني، بدي أسأل عن ${esc(D.routeName(a, b))}" href="https://wa.me/${D.DEFAULTS.wa}" target="_blank" rel="noopener"><span>احكينا</span></a>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
   </div>
 </header>
 <main class="wrap">
-  <p class="crumbs"><a href="../">عطريقك</a> ← <a href="../#routes">الخطوط</a> ← ${esc(D.routeName(a, b))}</p>
+  <p class="crumbs"><a href="../">سفّرني</a> ← <a href="../#routes">الخطوط</a> ← ${esc(D.routeName(a, b))}</p>
   <h1><i></i>${esc(fromName(a) + ' ' + toName(b))}</h1>
   <p class="lead2">سفر بري ${esc(fromName(a) + ' ' + toName(b))} بجمس أو سيارة عادية أو باص، مقعد أو السيارة كلها، من نقطة انطلاق أو من باب البيت. الطريق ${m.km} كم عبر ${esc(via)}، وبتاخد تقريباً ${esc(hours)}.</p>
   <div class="grid">
@@ -154,7 +154,7 @@ function page(a, b) {
     </aside>
   </div>
 </main>
-<footer class="foot"><div class="wrap"><p class="fine" style="margin-top:0;border-top:0;padding-top:0">عطريقك منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. المعلومات عن المعابر والفيزا للتوضيح وبتتغير، تأكد منها قبل السفر. <a href="../terms.html">الشروط</a>، <a href="../privacy.html">الخصوصية</a>.</p></div></footer>
+<footer class="foot"><div class="wrap"><p class="fine" style="margin-top:0;border-top:0;padding-top:0">سفّرني منصة حجز بتوصلك بمكاتب سفريات. الرحلة نفسها بيقدمها المكتب. المعلومات عن المعابر والفيزا للتوضيح وبتتغير، تأكد منها قبل السفر. <a href="../terms.html">الشروط</a>، <a href="../privacy.html">الخصوصية</a>.</p></div></footer>
 <script src="../assets/darb.js?v=5"></script>
 <script>
 (function () {
