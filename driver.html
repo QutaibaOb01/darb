@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>صفحة السائق · عطريقك</title>
+<title>صفحة السائق · سفّرني</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#062430">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -116,7 +116,7 @@
 <body>
 <header class="dtop">
   <div class="wrap narrow">
-    <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="34" height="34"><span class="brand-word">عطريقك</span></a>
+    <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="34" height="34"><span class="brand-word">سفّرني</span></a>
     <span class="tag">صفحة السائق</span>
     <div class="who" id="who" hidden><span id="whoName"></span><button type="button" id="outBtn">اطلع</button></div>
   </div>
@@ -131,15 +131,15 @@
     <p>ادخل بحساب Google اللي سجّلناه إلك. بتشوف الرحلات اللي إجتك وبترد عليها، وبتعطي أهل المسافر موقعك وإنت عالطريق.</p>
     <button class="btn btn-white" type="button" id="inBtn">ادخل بحساب Google</button>
     <p class="err-box" id="inErr" hidden></p>
-    <p class="fine">لسا ما سجّلناك؟ <a href="partners.html#driver">سجّل كسائق</a>، أو <a data-wa="مرحبا عطريقك، أنا سائق وبدي أشتغل معكم" href="https://wa.me/962798313778" target="_blank" rel="noopener">ابعتلنا إيميلك عالواتساب</a>.</p>
+    <p class="fine">لسا ما سجّلناك؟ <a href="partners.html#driver">سجّل كسائق</a>، أو <a data-wa="مرحبا سفّرني، أنا سائق وبدي أشتغل معكم" href="https://wa.me/962798313778" target="_blank" rel="noopener">ابعتلنا إيميلك عالواتساب</a>.</p>
   </section>
 
   <section class="state-msg" id="stranger" hidden>
     <h1>هالإيميل مش مسجّل عنا</h1>
     <p id="strangerP">فايت بـ<b class="num" id="strangerEmail"></b>، وما في سائق بهالإيميل. إذا سجّلناك بإيميل تاني، اطلع وادخل فيه. وإذا لسا، سجّل من هون، وأول ما نوافق بتطلعلك رحلاتك.</p>
-    <p id="strangerBlocked" hidden>ما قدرنا نفتح رحلاتك هلّق. احكي عطريقك ليتأكدوا من إعدادات الصفحة، وجرّب كمان شوي.</p>
+    <p id="strangerBlocked" hidden>ما قدرنا نفتح رحلاتك هلّق. احكي سفّرني ليتأكدوا من إعدادات الصفحة، وجرّب كمان شوي.</p>
     <a class="btn btn-go" id="strangerJoin" href="partners.html#driver">سجّل كسائق بهالإيميل</a>
-    <a class="btn btn-wa" id="strangerWa" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكي عطريقك</a>
+    <a class="btn btn-wa" id="strangerWa" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكي سفّرني</a>
     <button class="btn btn-ghost" type="button" id="strangerOut">اطلع وجرّب حساب تاني</button>
   </section>
 
@@ -233,12 +233,12 @@
       $('#stranger h1').textContent = blocked ? 'صفحة السائقين لسا عم تتجهّز' : 'هالإيميل مش مسجّل عنا';
       $('#strangerP').hidden = blocked; $('#strangerBlocked').hidden = !blocked; $('#strangerJoin').hidden = blocked;
       $('#strangerJoin').href = 'partners.html?email=' + encodeURIComponent(email) + '#driver';
-      $('#strangerWa').href = D.waLink(blocked ? 'مرحبا عطريقك، صفحة السائق ما فتحت معي. إيميلي: ' + email : 'مرحبا عطريقك، أنا سائق وبدي أشتغل معكم. إيميلي: ' + email);
+      $('#strangerWa').href = D.waLink(blocked ? 'مرحبا سفّرني، صفحة السائق ما فتحت معي. إيميلي: ' + email : 'مرحبا سفّرني، أنا سائق وبدي أشتغل معكم. إيميلي: ' + email);
       return;
     }
     show('#app');
     var p = profile || {};
-    $('#meCard').innerHTML = '<div><h1>' + D.esc(p.name || user.displayName || '') + '</h1><span>' + D.esc([vehName(p.veh), p.office || (profile ? 'سائق عمومي' : '')].filter(Boolean).join(' · ')) + (p.trips ? ' · ' + p.trips + ' رحلات مع عطريقك' : '') + '</span></div>' +
+    $('#meCard').innerHTML = '<div><h1>' + D.esc(p.name || user.displayName || '') + '</h1><span>' + D.esc([vehName(p.veh), p.office || (profile ? 'سائق عمومي' : '')].filter(Boolean).join(' · ')) + (p.trips ? ' · ' + p.trips + ' رحلات مع سفّرني' : '') + '</span></div>' +
       (p.plate ? '<span class="lt-plate"><small>رقم السيارة</small><b>' + D.esc(p.plate) + '</b></span>' : '') +
       (p.on === false ? '<span style="grid-column:1/-1;color:#FFC24D">إنت موقّف هلّق، ما رح يجيك دور لحد ما ترجع. احكينا إذا رجعت.</span>' : '');
     var live = jobs.filter(function (j) { var s = stateOf(j); return (s === 'accepted' || s === 'moving') && (j.date >= D.todayYMD(-2) || s === 'moving'); }).sort(byDate);
@@ -293,20 +293,20 @@
     var me = (profile && profile.name) || j.driverName || '', link = D.SITE_URL + 'follow.html#' + (j.live || '');
     var parcel = j.kind === 'parcel', rcv = D.waNum(c.family);
     if (parcel) {
-      var hiS = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق عطريقك، جاي آخد الغرض ' + dayText(j.date) + (j.depart ? ' الساعة ' + j.depart : '') + '. خبّرني وين بالزبط.';
-      var hiR = 'مرحبا ' + (c.pName || '') + '، أنا ' + me + ' سائق عطريقك، معي غرض إلك من ' + (c.name || '') + ' ' + routeOf(j) + '. ' + (j.live ? 'من هالرابط بتشوف وين صرت: ' + link + '. ' : '') + 'بحكيك لما أوصل.';
+      var hiS = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق سفّرني، جاي آخد الغرض ' + dayText(j.date) + (j.depart ? ' الساعة ' + j.depart : '') + '. خبّرني وين بالزبط.';
+      var hiR = 'مرحبا ' + (c.pName || '') + '، أنا ' + me + ' سائق سفّرني، معي غرض إلك من ' + (c.name || '') + ' ' + routeOf(j) + '. ' + (j.live ? 'من هالرابط بتشوف وين صرت: ' + link + '. ' : '') + 'بحكيك لما أوصل.';
       return '<article class="job" id="job-' + D.esc(j.tk) + '" data-tk="' + D.esc(j.tk) + '" data-state="' + s + '">' +
         head(j, s === 'moving' ? '<span class="chipst go">عالطريق</span>' : '<span class="chipst ok">غرض</span>') + facts(j) +
-        '<div class="contact"><h3>اللي باعت الغرض</h3>' + (c.loading ? '<span>عم نجيب الاسم والرقم…</span>' : (person('', c.name, cust, hiS) || '<span>ما وصلنا رقمه، احكي عطريقك.</span>')) + '</div>' +
-        '<div class="contact"><h3>المستلم</h3>' + (c.loading ? '<span>…</span>' : (person('', c.pName, rcv, hiR) || '<span>ما وصلنا رقم المستلم، احكي عطريقك.</span>')) + '</div>' +
+        '<div class="contact"><h3>اللي باعت الغرض</h3>' + (c.loading ? '<span>عم نجيب الاسم والرقم…</span>' : (person('', c.name, cust, hiS) || '<span>ما وصلنا رقمه، احكي سفّرني.</span>')) + '</div>' +
+        '<div class="contact"><h3>المستلم</h3>' + (c.loading ? '<span>…</span>' : (person('', c.pName, rcv, hiR) || '<span>ما وصلنا رقم المستلم، احكي سفّرني.</span>')) + '</div>' +
         (s === 'moving' ? '<div class="share" data-share="' + D.esc(j.tk) + '"><div class="share-info"></div><div class="map" data-map></div><div class="share-foot"></div></div>' : '') +
         cardActs(j, s) + '</article>';
     }
-    var hiCust = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق عطريقك لرحلتك ' + routeOf(j) + ' ' + dayText(j.date) + (j.depart ? '، الانطلاق ' + j.depart : '') + '. هاد رقمي، احكيني إذا بدك شي.';
-    var hiFam = 'مرحبا، أنا ' + me + ' سائق عطريقك، جايب ' + (c.name || 'المسافر') + ' ' + routeOf(j) + '. هلّق ببعتلكم موقعي المباشر هون عالواتساب' + (j.live ? '، ومن هالرابط كمان بتشوفوا وين صرنا وإيمتى منوصل: ' + link : '.');
+    var hiCust = 'مرحبا ' + (c.name || '') + '، أنا ' + me + ' سائق سفّرني لرحلتك ' + routeOf(j) + ' ' + dayText(j.date) + (j.depart ? '، الانطلاق ' + j.depart : '') + '. هاد رقمي، احكيني إذا بدك شي.';
+    var hiFam = 'مرحبا، أنا ' + me + ' سائق سفّرني، جايب ' + (c.name || 'المسافر') + ' ' + routeOf(j) + '. هلّق ببعتلكم موقعي المباشر هون عالواتساب' + (j.live ? '، ومن هالرابط كمان بتشوفوا وين صرنا وإيمتى منوصل: ' + link : '.');
     var h = '<article class="job" id="job-' + D.esc(j.tk) + '" data-tk="' + D.esc(j.tk) + '" data-state="' + s + '">' +
       head(j, s === 'moving' ? '<span class="chipst go">عالطريق</span>' : '<span class="chipst ok">رحلتك</span>') + facts(j) +
-      '<div class="contact"><h3>المسافر</h3>' + (c.loading ? '<span>عم نجيب الاسم والرقم…</span>' : (person('', c.name, cust, hiCust) || '<span>ما وصلنا رقمه، احكي عطريقك.</span>')) +
+      '<div class="contact"><h3>المسافر</h3>' + (c.loading ? '<span>عم نجيب الاسم والرقم…</span>' : (person('', c.name, cust, hiCust) || '<span>ما وصلنا رقمه، احكي سفّرني.</span>')) +
       (c.pin ? '<a class="btn btn-go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.pin) + '" style="min-height:52px">دلّني عالبيت</a>' : '') + '</div>';
     /* WhatsApp live location to the family, from his own phone: the steps, then the chat opens ready */
     var famLabel = fam ? 'أهل المسافر' : '';
@@ -324,7 +324,7 @@
   /* ---------- answering ---------- */
   function jobOf(el) { var c = el.closest('[data-tk]'); return c ? jobs.filter(function (j) { return j.tk === c.dataset.tk; })[0] : null; }
   function ping(j, verb, extra) {
-    D.alertOwner('عطريقك · ' + (j.driverName || 'السائق') + ' ' + verb + ' ' + j.code, routeOf(j) + '، ' + D.fmtDate(j.date) + (extra ? '، ' + extra : ''));
+    D.alertOwner('سفّرني · ' + (j.driverName || 'السائق') + ' ' + verb + ' ' + j.code, routeOf(j) + '، ' + D.fmtDate(j.date) + (extra ? '، ' + extra : ''));
   }
   function answer(j, resp, reason) {
     busy[j.tk] = true; paint();

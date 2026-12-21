@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تابع الرحلة · عطريقك</title>
+<title>تابع الرحلة · سفّرني</title>
 <meta name="description" content="وين صارت الرحلة: السائق وسيارته ورقمها، موقعه عالطريق، والوصول تقريباً.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#062430">
-<meta property="og:title" content="تابع الرحلة مع عطريقك">
+<meta property="og:title" content="تابع الرحلة مع سفّرني">
 <meta property="og:description" content="مين السائق، وين صار عالطريق، وإيمتى بيوصلوا.">
 <meta property="og:image" content="https://qutaibaob01.github.io/darb/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -53,14 +53,14 @@
 <body>
 <div class="stage" id="stage">
   <header class="ftop">
-    <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="36" height="36"><span class="brand-word">عطريقك</span></a>
+    <a class="brand" href="./"><img class="brand-mark" src="assets/mark.svg" alt="" width="36" height="36"><span class="brand-word">سفّرني</span></a>
     <span class="ftag"><span class="dotlive"></span>متابعة رحلة</span>
   </header>
   <div class="state-msg" id="fLoading"><p>عم نجيب الرحلة…</p></div>
   <div class="state-msg" id="fMissing" hidden>
     <h1>ما لقينا هالرحلة</h1>
     <p>يمكن الرابط ناقص. اطلب من اللي بعتلك ياه يبعته كمان مرة، أو احكينا.</p>
-    <a class="btn btn-wa" data-wa="مرحبا عطريقك، رابط متابعة الرحلة ما فتح معي" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكينا</a>
+    <a class="btn btn-wa" data-wa="مرحبا سفّرني، رابط متابعة الرحلة ما فتح معي" href="https://wa.me/962798313778" target="_blank" rel="noopener">احكينا</a>
   </div>
   <div class="map" id="fMap" hidden></div>
   <aside class="panel" id="panel" hidden>
@@ -102,7 +102,7 @@
     $('#fCode').textContent = L.code || '';
     $('#fRoute').textContent = D.routeName(ends[0], ends[1]);
     $('#fWhen').textContent = [D.fmtDate(L.date), L.depart || WHEN[L.when] || ''].filter(Boolean).join('، ');
-    document.title = D.routeName(ends[0], ends[1]) + ' · تابع الرحلة · عطريقك';
+    document.title = D.routeName(ends[0], ends[1]) + ' · تابع الرحلة · سفّرني';
     map = D.LiveMap($('#fMap'), { traffic: 3, only: ends, legend: false, switches: true, padding: pad, label: 'طريق الرحلة' });
     map.select(ends[0], ends[1]);
     trip = D.LiveTrip($('#fLive'), tk, { map: map, share: false });

@@ -1,4 +1,4 @@
-/* عطريقك بدون نت: the pages and their files stay on the phone, and so do the last crossing states and the last
+/* سفّرني بدون نت: the pages and their files stay on the phone, and so do the last crossing states and the last
    copy of every booking page that was opened. At the border, where the signal drops, the traveller still has
    his booking, the driver's number and the papers guide. Online, everything is fetched fresh first. */
 var V = 'atareeqak-v1', DATA = 'atareeqak-data-v1', LIBS = 'atareeqak-libs-v1';

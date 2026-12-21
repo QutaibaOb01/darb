@@ -1,14 +1,14 @@
 {
-  "name": "عطريقك · سفر بري بين الأردن وسوريا ولبنان والسعودية",
-  "short_name": "عطريقك",
+  "name": "سفّرني · سفر بري بين الأردن وسوريا ولبنان والسعودية",
+  "short_name": "سفّرني",
   "description": "احجز سفرك البري بين عمّان والزرقاء وإربد والشام وبيروت والقريات، وشوف حالة المعابر قبل ما تطلع.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F1F5F7",
-  "theme_color": "#0D3B4C",
+  "background_color": "#F4EEE2",
+  "theme_color": "#1F2A44",
   "icons": [
     {
       "src": "icon-192.png",
