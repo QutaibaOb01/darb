@@ -1,4 +1,4 @@
-/* عطريقك: the realistic map. NASA satellite imagery of the region (Blue Marble with relief and sea floor by day,
+/* سفّرني: the realistic map. NASA satellite imagery of the region (Blue Marble with relief and sea floor by day,
    the Black Marble city lights by night, blended by where the sun really is over Amman), mountains shaded from
    elevation tiles and lit from the real sun, the twelve routes on their real roads, the three crossings with
    their state, and GMCs, ordinary cars and buses driving the routes, queueing and stopping at the crossings.

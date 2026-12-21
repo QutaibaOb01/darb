@@ -1,4 +1,4 @@
-/* عطريقك: what every page shares. The network (six cities, three crossings, Jordan in the middle),
+/* سفّرني: what every page shares. The network (six cities, three crossings, Jordan in the middle),
    the settings the dashboard publishes (crossing status, prices, pickup points, WhatsApp, CliQ),
    the Firestore REST calls the public pages make, and small formatting helpers. */
 (function () {
@@ -386,7 +386,7 @@
   /* ---------- "tell me when": an offer on my road, or my crossing opening again ---------- */
   function notifyMe(rec) {
     var id = 'n' + rand(16, 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789');
-    return putDoc('alerts', id, Object.assign({ status: 'new', createdAt: new Date().toISOString() }, rec)).then(function () { alertOwner('عطريقك · طلب تنبيه', (CITIES[rec.from] ? routeName(rec.from, rec.to) : '') + (rec.kind === 'open' ? '، لما يفتح المعبر' : '، عرض')); return id; });
+    return putDoc('alerts', id, Object.assign({ status: 'new', createdAt: new Date().toISOString() }, rec)).then(function () { alertOwner('سفّرني · طلب تنبيه', (CITIES[rec.from] ? routeName(rec.from, rec.to) : '') + (rec.kind === 'open' ? '، لما يفتح المعبر' : '، عرض')); return id; });
   }
 
   /* ---------- works with no signal at the border: the service worker keeps the pages and the last data ---------- */

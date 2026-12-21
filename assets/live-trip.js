@@ -1,4 +1,4 @@
-/* عطريقك: a trip while it is on the road, for the traveller's page and for the family's link.
+/* سفّرني: a trip while it is on the road, for the traveller's page and for the family's link.
    Reads the live record (by its secret key) every few seconds, shows who is driving, in what, with which plate
    and for which office, where he is now, how much road is left and roughly when they arrive, and moves the
    driver on the map. No names of travellers, no numbers, no prices: the family's link can be passed around. */
@@ -61,7 +61,7 @@
         }
       }
       if (opts.share && L && status !== 'cancelled') {
-        var txt = 'تابعوا رحلتي مع عطريقك ' + D.routeName(L.fromCity, L.toCity) + ': من هالرابط بتشوفوا مين السائق ووين صار وإيمتى بوصل. ' + followUrl(tk);
+        var txt = 'تابعوا رحلتي مع سفّرني ' + D.routeName(L.fromCity, L.toCity) + ': من هالرابط بتشوفوا مين السائق ووين صار وإيمتى بوصل. ' + followUrl(tk);
         h += '<div class="lt-share"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">خلّي أهلك يتابعوا</a>' +
           '<button class="btn btn-quiet" type="button" data-copy="' + D.esc(followUrl(tk)) + '">انسخ الرابط</button></div>';
       }

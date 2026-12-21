@@ -3,18 +3,18 @@
    and a living map in the colours of the land and the sea. Petrol and amber are the name's colours: the ع drawn as a road.
    Four faces: Lalezar for the name and the big headlines, Kufam for signs, Handjet for the LED boards, Readex Pro for reading. */
 :root {
-  --ink: #0D3B4C;
-  --ink-2: #134B5F;
-  --night: #062430;
+  --ink: #1F2A44;
+  --ink-2: #2B3A5C;
+  --night: #141C30;
   --paper: #FFFFFF;
   --mist: #F1F5F7;
   --line: #D5E0E5;
   --line-soft: #E6EDF0;
   --text-2: #2E4A57;
   --muted: #587180;
-  --sign: #145E78;
-  --sign-deep: #0F4D63;
-  --sign-soft: #E2EFF4;
+  --sign: #1F2A44;
+  --sign-deep: #141C30;
+  --sign-soft: #F4EEE2;
   --lane: #FFB627;
   --lane-deep: #E59A00;
   --sand: #F2DFB9;
@@ -147,7 +147,7 @@ label.f, .f { display: block; }
 .map { position: relative; overflow: hidden; border-radius: var(--r-l); background: var(--m-sea, #2A86BE); isolation: isolate;
   --m-sea: #2780B8; --m-sea2: #4FA9D9; --m-wave: rgba(255, 255, 255, .14); --m-land: #F2DEB6; --m-grain: rgba(140, 100, 40, .10);
   --m-relief: #EBD3A4; --m-basalt: #DECAA6; --m-dune: #DDB877; --m-water: #3A96CD; --m-road-case: #7E6746; --m-road: #FFFFFF;
-  --m-label: #0D3B4C; --m-halo: #F2DEB6; --m-faint: #9D845A; --m-sky: rgba(255, 255, 255, 0); --m-booth: #0D3B4C; }
+  --m-label: #1F2A44; --m-halo: #F2DEB6; --m-faint: #9D845A; --m-sky: rgba(255, 255, 255, 0); --m-booth: #1F2A44; }
 .map[data-tod="dawn"] { --m-sea: #3A6AA2; --m-sea2: #8AA9CF; --m-land: #F1D2BD; --m-relief: #EAC7B1; --m-basalt: #DDBDAE; --m-dune: #DDA68E; --m-water: #5E8BC0;
   --m-halo: #F1D2BD; --m-faint: #9E7568; --m-label: #3A1F2B; --m-sky: rgba(255, 150, 120, .45); --m-road-case: #8B5F57; }
 .map[data-tod="dusk"] { --m-sea: #2C477F; --m-sea2: #6170A6; --m-land: #EDBE8D; --m-relief: #E3B07F; --m-basalt: #D4A57D; --m-dune: #D08F55; --m-water: #4B6AA6;
